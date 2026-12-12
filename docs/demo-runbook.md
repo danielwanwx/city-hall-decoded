@@ -88,3 +88,29 @@ node pipeline/run.js --cached ca-disabled-parking-placard     # then R in the de
 - Never `cat .env`, and never show the env or the terminal history scrolled back to key setup.
 - Don't run two live asks at once. The server returns "a search is already running".
 - Don't present a CACHED result as live. Point at the badge.
+
+---
+
+## Recording checklist (screen recording, ~3 min)
+
+Before you hit record:
+- [ ] `node deck/serve.js` is running (`lsof -iTCP:5173 -sTCP:LISTEN` shows node), otherwise start it.
+- [ ] `node pipeline/run.js --cached ca-disabled-parking-placard`, so the hero is loaded.
+- [ ] Open **http://localhost:5173/deck/** in Chrome, full screen (⌃⌘F), system audio on and recording audio captured.
+- [ ] Press `R`. The top-right badge should say CACHED · generated … (placard). Press `Home`.
+
+Key order while recording:
+1. `N`: narration ON (ElevenLabs voice).
+2. `→` through: title → Meet Rose → "What if you could just ask?" → sentence + official search → 6 placard steps → summary. Let each clip finish.
+3. `L`: switch to 中文 on a step card, let one clip play, then `L` back to English.
+4. `→` to "Notices that find Rose": 6 live feed cards. Then `→` to the close.
+5. `B`: backup example (food truck, 7 steps, $858.37 plus fees not listed). Step through 2–3 cards. Press `B` again to return to the placard.
+6. `/`: type a live question, e.g. `Help my 78-year-old mother get a disabled parking placard in California`, then `Enter`. The timer runs ~20–40 s, then the step cards show a LIVE badge.
+7. `R`: reload data, if anything looks stale.
+
+If data gets overwritten (wrong example, or a failed live ask):
+```bash
+node pipeline/run.js --cached ca-disabled-parking-placard   # hero
+node verifier/feed.js --cached                              # feed
+```
+Then press `R` in the deck.
