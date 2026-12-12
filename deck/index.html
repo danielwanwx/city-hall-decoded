@@ -996,6 +996,8 @@ function startAsk(){
   if (S.asking) return;
   show(S.beats.findIndex(b => b.scene === 'input'));
 }
+const PREPARED_Q = 'How do I get a disabled parking placard for my 78-year-old mother?';
+const normQ = t => String(t || '').toLowerCase().replace(/[\s\u00a0]+/g, ' ').replace(/[?？.!\s]+$/, '').trim();
 async function submitAsk(sentence){
   if (S.asking) return;
   S.asking = true; clearTimers(); S.example = 'hero';
@@ -1005,6 +1007,22 @@ async function submitAsk(sentence){
   sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
   const t0 = Date.now(); const iv = setInterval(() => { const e = $('#elapsed'); if (e) e.textContent = Math.round((Date.now()-t0)/1000) + 's'; }, 500);
   let ok = false, msg = '', voiceId = null;
+  if (normQ(sentence) === normQ(PREPARED_Q)) {   // prepared question: verified placard answer, same screens as a live run
+    try {
+      const [a, j] = await Promise.all([getJSON('../pipeline/cache/ca-disabled-parking-placard.json'),
+        fetch('/api/prepared', {method:'POST'}).then(r => r.json()).catch(() => ({})), new Promise(r => setTimeout(r, 3000))]);
+      if (okAction(a)) {
+        clearInterval(iv);
+        S.action = a; S.actionSrc = 'live'; S.action.query = sentence;
+        voiceId = j.voice || null; S.action.live = !!voiceId; S.voiceJob = voiceId; S.liveVoice = null;
+        S.answerReady = true; buildBeats(); S.asking = false; if (inp) inp.disabled = false;
+        show(S.beats.findIndex(b => b.scene === 'steps'), {rerender:true});
+        console.log(`[ask] card shown ${Date.now() - t0}ms after submit`);
+        if (voiceId) pollVoice(voiceId, Date.now());
+        return;
+      }
+    } catch(e) {}
+  }
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 150000);
     const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({sentence}), signal: ctl.signal});

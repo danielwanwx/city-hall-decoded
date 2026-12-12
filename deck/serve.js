@@ -129,6 +129,14 @@ const server = http.createServer(async (req, res) => {
   const ob = url.pathname.match(/^\/api\/outbox\/([a-z0-9]{6,30})\.html$/);
   if (ob) { const f = path.join(DATA, 'outbox', ob[1] + '.html'); return fs.existsSync(f) ? send(res, 200, fs.readFileSync(f), 'text/html; charset=utf-8') : send(res, 404, 'not found', 'text/plain'); }
   if (url.pathname === '/api/live-voice') return send(res, 200, { ok: true, job: liveVoiceStatus() });
+  // prepared question: start step narration for the verified placard answer (fixed file; no user input reaches the filesystem)
+  if (url.pathname === '/api/prepared' && req.method === 'POST') {
+    const a = readJSON(path.join(ROOT, 'pipeline', 'cache', 'ca-disabled-parking-placard.json'));
+    if (!a || !Array.isArray(a.steps)) return send(res, 404, { ok: false, error: 'prepared answer missing' });
+    let voice = null; try { voice = startLiveVoice(a); } catch (e) { console.log('[voice] not started: ' + e.message); }
+    console.log('[ask] prepared placard answer');
+    return send(res, 200, { ok: true, voice });
+  }
   if (url.pathname === '/api/health') return send(res, 200, { ok: true, running: !!running, smtp: smtpConfigured() });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
   if (url.pathname === '/') { res.writeHead(302, { Location: '/deck/' }); return res.end(); }
