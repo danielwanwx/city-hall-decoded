@@ -355,7 +355,10 @@ body.present .fc{--c:var(--accent)}
 #askbox input:disabled{color:var(--ink);background:transparent}
 #askbox .caret{display:none}
 #askbox #typed{flex:1;display:flex;min-width:0}
-#askbox #typed input{width:100%;min-width:0}
+#askbox #typed textarea{display:block;width:100%;min-width:0;border:0;outline:0;resize:none;overflow:hidden;background:transparent;font:inherit;color:inherit;line-height:1.2;padding:0;margin:0}
+#askbox #typed textarea::placeholder{color:#9aa8bb;font-weight:500}
+#askbox #typed textarea:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+#askbox{padding-top:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*1.6)}
 .chip{font:inherit;font-size:calc(var(--u)*1.5);font-weight:600;cursor:pointer;color:#e6eefa;padding:calc(var(--u)*.7) calc(var(--u)*1.6)}
 .chip:hover{background:rgba(91,155,255,.18);border-color:var(--accent-lt)}
 #searching{height:auto;min-height:calc(var(--u)*8)}
@@ -636,21 +639,24 @@ function enterInput(sub, fresh){
   if (S.asking) return;
   armAsk();
 }
+function fitAsk(inp){ inp.style.height = 'auto'; inp.style.height = inp.scrollHeight + 'px'; }
 function armAsk(value){
   if (!$('#askinput')) {
-    $('#typed').innerHTML = '<input id="askinput" autocomplete="off" spellcheck="false">';
+    $('#typed').innerHTML = '<textarea id="askinput" rows="1" autocomplete="off" spellcheck="false"></textarea>';
     const inp = $('#askinput');
+    inp.addEventListener('input', () => fitAsk(inp));   // wrap + grow: the whole question is always visible
     inp.addEventListener('keydown', e => {
       const empty = !inp.value.trim();
       if (empty && /^(ArrowRight|PageDown|ArrowLeft|PageUp)$/.test(e.key)) { inp.blur(); return; }   // clicker / arrows still navigate
       e.stopPropagation();
       if (e.key === 'Escape') inp.blur();
-      if (e.key === 'Enter' && !empty) submitAsk(inp.value.trim());
+      if (e.key === 'Enter') { e.preventDefault(); if (!empty) submitAsk(inp.value.trim()); }
     });
   }
   const inp = $('#askinput');
   inp.placeholder = S.lang === 'zh' ? '例如：怎么申请街区派对许可？' : 'e.g. How do I get a block party permit?';
   if (value != null) inp.value = value;
+  fitAsk(inp);
   if (!$('#search-err').textContent) $('#searching').classList.remove('show');   // keep a visible error, otherwise a clean box
   later(() => { if (S.scene === 'input' && !S.asking) inp.focus(); }, 80);
 }
@@ -953,7 +959,7 @@ function startAsk(){
 async function submitAsk(sentence){
   if (S.asking) return;
   S.asking = true; clearTimers(); S.example = 'hero';
-  const inp = $('#askinput'); if (inp) { inp.value = sentence; inp.blur(); inp.disabled = true; }
+  const inp = $('#askinput'); if (inp) { inp.value = sentence.replace(/\s+/g, ' '); inp.blur(); inp.disabled = true; fitAsk(inp); }
   const sr = $('#searching'); $('#search-st').textContent = L().searchingLive; $('#search-err').textContent = '';
   $('#domains').innerHTML = `<span class="dom" id="elapsed" style="animation-delay:0s">0s</span>`;
   sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
