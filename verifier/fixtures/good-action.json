@@ -1,0 +1,4 @@
+{"goal":"Open a food truck","city":"Irvine, CA","summary_plain":"Three steps, $500 plus fees not listed.","total_cost_usd":500,"total_time":"Varies","steps":[
+{"title":"Health permit","agency":"OC Health","where":"Online","bring":["Plan"],"fee_usd":500,"wait":"2 weeks","action_label":"Apply","source_url":"https://www.ochealthinfo.com/x","quote":"Permit fee is $500.","title_zh":"卫生许可","source_domain":"ochealthinfo.com"},
+{"title":"Business license","agency":"City","where":"City Hall","bring":[],"fee_usd":null,"wait":"Check official source","action_label":"Apply","source_url":"https://www.cityofirvine.gov/y","quote":"All businesses need a license."}],
+"verified_steps":2,"generated_at":"2026-12-12T18:40:00.000Z","mode":"live","query":"I want to open a food truck"}

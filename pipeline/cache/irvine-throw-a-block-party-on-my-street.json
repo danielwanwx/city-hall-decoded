@@ -1,0 +1,140 @@
+{
+  "query": "I want to throw a block party on my street in Irvine",
+  "goal": "Throw a block party on my street",
+  "goal_zh": "在我家街道举办街区派对",
+  "city": "Irvine, CA",
+  "summary_plain": "A block party that closes part of a street needs a City of Irvine special event permit, plus a road-closure (encroachment) permit and a traffic plan. If you have tents or serve food, you may also need fire and county health approvals. Listed fees total $297, plus fees not listed.",
+  "summary_plain_zh": "如果街区派对需要封闭部分街道，必须向尔湾市申请特别活动许可，并办理道路封闭（占道）许可和交通计划。如果有帐篷或提供食物，还可能需要消防和县卫生部门的批准。 已列明费用合计 $297，另有未列明费用。",
+  "total_cost_usd": 297,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Submit a special event permit application",
+      "title_zh": "提交特别活动许可申请",
+      "agency": "City of Irvine Facility Reservations",
+      "where": "Online through the City of Irvine special event application site, or call Facility Reservations at 949-724-6620",
+      "where_zh": "通过尔湾市特别活动申请网站在线提交，或致电 Facility Reservations 949-724-6620",
+      "bring": [
+        "Completed Special Event Permit Application (Application Fee form, Application, Checklist, Questionnaire)",
+        "Signed Indemnification Agreement"
+      ],
+      "bring_zh": [
+        "填写完整的特别活动许可申请（申请费表、申请表、检查清单、问卷）",
+        "已签署的赔偿协议"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply online",
+      "action_label_zh": "在线申请",
+      "source_url": "https://cityofirvine.gov/facility-reservations/special-event-permit-application",
+      "source_domain": "cityofirvine.gov",
+      "quote": "For a minor special event, which would be an event consisting of less than 1,500 people and impact multiple departments, you are required to submit a special event permit application no less than 30 days prior to the event."
+    },
+    {
+      "title": "Get insurance and meet the Special Events Coordinator",
+      "title_zh": "办理保险并会见特别活动协调员",
+      "agency": "Irvine Police Department",
+      "where": "Submit documents to the Irvine Police Department, Special Events Coordinator, 1 Civic Center Plaza, Irvine, CA 92606; 949-724-7000",
+      "where_zh": "向尔湾警察局特别活动协调员提交文件，地址 1 Civic Center Plaza, Irvine, CA 92606；电话 949-724-7000",
+      "bring": [
+        "Certificate of Insurance and Policy Endorsement naming the City of Irvine as an additional insured, not less than $1,000,000",
+        "Signed Indemnification Agreement"
+      ],
+      "bring_zh": [
+        "保险证明及保单批注，将尔湾市列为额外被保险人，金额不低于 $1,000,000",
+        "已签署的赔偿协议"
+      ],
+      "fee_usd": 150,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Contact Special Events",
+      "action_label_zh": "联系特别活动协调员",
+      "source_url": "https://www.cityofirvine.gov/sites/default/files/irvine/repository/80-10_extended.pdf",
+      "source_domain": "cityofirvine.gov",
+      "quote": "A $150 (non-refundable) application fee will be charged upon receipt of the application."
+    },
+    {
+      "title": "Get a road closure encroachment permit and traffic plan",
+      "title_zh": "办理道路封闭占道许可和交通计划",
+      "agency": "City of Irvine Community Development Department",
+      "where": "Obtain an Encroachment Permit from the City's Community Development Department and submit a Map and Traffic Control Plan",
+      "where_zh": "向尔湾市社区发展部申请占道许可，并提交地图和交通管制计划",
+      "bring": [
+        "Map and Traffic Control Plan showing road and lane closures, delineation, and detour routes"
+      ],
+      "bring_zh": [
+        "显示道路和车道封闭、分隔及绕行路线的地图和交通管制计划"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Request encroachment permit",
+      "action_label_zh": "申请占道许可",
+      "source_url": "https://www.cityofirvine.gov/sites/default/files/irvine/repository/80-10_extended.pdf",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Obtain an Encroachment Permit from the City's Community Development Department; Submit a Map and Traffic Control Plan showing road and lane closures, delineation, and detour routes;"
+    },
+    {
+      "title": "Post closure signs and notify neighbors and agencies",
+      "title_zh": "张贴封路告示并通知邻居和相关机构",
+      "agency": "City of Irvine Police Department",
+      "where": "Post approved signs on the affected streets; ask the Police Department for the required number and placement",
+      "where_zh": "在受影响街道张贴获批告示；向警察局询问所需数量和位置",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Contact Police Dept",
+      "action_label_zh": "联系警察局",
+      "source_url": "https://www.cityofirvine.gov/sites/default/files/irvine/repository/80-10_extended.pdf",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Post approved signs advising motorists of the dates and times of road closures, at minimum 14 days prior to event; and Notify Orange County Fire Department, Orange County Transit District, local businesses, churches, and residents."
+    },
+    {
+      "title": "Get a fire permit if you use tents or open flames",
+      "title_zh": "如使用帐篷或明火，办理消防许可",
+      "agency": "Orange County Fire Authority (OCFA)",
+      "where": "Apply online through the OCFA Public Services Portal and click \"Have a Special Event\"",
+      "where_zh": "通过 OCFA 公共服务门户在线申请，点击“Have a Special Event”",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply online",
+      "action_label_zh": "在线申请",
+      "source_url": "https://ocfa.org/about-us/departments/community-risk-reduction/prevention-field-services",
+      "source_domain": "ocfa.org",
+      "quote": "Apply for the permit at least two weeks in advance of the event."
+    },
+    {
+      "title": "Get a county food permit if food is served by vendors",
+      "title_zh": "如有摊贩提供食物，办理县食品许可",
+      "agency": "Orange County Health Care Agency, Environmental Health",
+      "where": "Apply through the OC Environmental Health online portal or in person at 1241 E. Dyer Rd, Suite 120, Santa Ana, CA 92705",
+      "where_zh": "通过 OC 环境卫生在线门户申请，或亲自前往 1241 E. Dyer Rd, Suite 120, Santa Ana, CA 92705",
+      "bring": [
+        "TFF application packet",
+        "Event Organizer application, vendor list, site map, and City approval (if two or more food vendors)"
+      ],
+      "bring_zh": [
+        "临时食品设施（TFF）申请包",
+        "活动组织者申请、摊贩名单、场地图和市政府批准（如有两个或以上食品摊贩）"
+      ],
+      "fee_usd": 147,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply for food permit",
+      "action_label_zh": "申请食品许可",
+      "source_url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+      "source_domain": "ochealthinfo.com",
+      "quote": "Category I Permit Fee (Prepackaged Food & Food Sampling) | $147 | $179 | $333 |"
+    }
+  ],
+  "verified_steps": 6,
+  "generated_at": "2026-12-12T18:52:25.489Z",
+  "mode": "cached"
+}

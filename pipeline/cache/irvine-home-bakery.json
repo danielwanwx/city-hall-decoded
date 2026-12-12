@@ -1,0 +1,134 @@
+{
+  "query": "I want to start a home bakery in Irvine",
+  "goal": "Start a home bakery",
+  "goal_zh": "开办家庭烘焙店",
+  "city": "Irvine, CA",
+  "summary_plain": "Check that your home meets Irvine's home business rules, then register or get a permit as a Cottage Food Operation with Orange County. Get a seller's permit from the state and then apply for your Irvine business license. Listed fees total $303.37, plus fees not listed.",
+  "summary_plain_zh": "先确认您的住所符合尔湾的家庭营业标准，然后向奥兰治县申请家庭食品经营（Cottage Food）登记或许可。再向州政府申请卖家许可证，最后申请尔湾商业执照。 已列明费用合计 $303.37，另有未列明费用。",
+  "total_cost_usd": 303.37,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Check zoning and home business rules",
+      "title_zh": "确认分区规定和家庭营业标准",
+      "agency": "City of Irvine Planning Team",
+      "where": "Call 949-724-6308 or email planning@cityofirvine.org",
+      "where_zh": "致电 949-724-6308 或发送电子邮件至 planning@cityofirvine.org",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Contact Planning",
+      "action_label_zh": "联系规划部门",
+      "source_url": "https://cityofirvine.gov/community-development/business-licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Do I need a license for a home business? Yes. You must meet the Home Occupation Standards to ensure your business is compatible with your residential neighborhood."
+    },
+    {
+      "title": "Confirm your products and sales class",
+      "title_zh": "确认产品和销售类别",
+      "agency": "California Department of Public Health",
+      "where": "Review the Approved Cottage Food List and Class A/Class B rules on the CDPH site",
+      "where_zh": "在 CDPH 网站查看获批家庭食品清单及 A/B 类规定",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Review CDPH rules",
+      "action_label_zh": "查看州规定",
+      "source_url": "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CFORequirements.aspx",
+      "source_domain": "cdph.ca.gov",
+      "quote": "Cottage food products, the foods that are allowed in the CFO program, are non-potentially hazardous and must comply with the Approved Cottage Food List (PDF)."
+    },
+    {
+      "title": "Apply for Cottage Food registration or permit",
+      "title_zh": "申请家庭食品经营登记或许可",
+      "agency": "OC Environmental Health",
+      "where": "Fill out the Cottage Food Operation Packet; get it at the office or download it",
+      "where_zh": "填写 Cottage Food Operation 申请包，可在办公室领取或下载",
+      "bring": [
+        "Cottage Food Operation Packet",
+        "Up to ten product labels"
+      ],
+      "bring_zh": [
+        "Cottage Food Operation 申请包",
+        "最多十个产品标签"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Download CFO packet",
+      "action_label_zh": "下载申请包",
+      "source_url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/cottage-food",
+      "source_domain": "ochealthinfo.com",
+      "quote": "An application review fee must be submitted along with the “Cottage Food Operation Packet” (CFO Packet) and includes the review of up to ten (10) product labels."
+    },
+    {
+      "title": "Pay the Cottage Food review fee",
+      "title_zh": "缴纳家庭食品审核费",
+      "agency": "OC Environmental Health",
+      "where": "Pay online, by mail, or in person at 1241 E. Dyer Rd., Suite 120, Santa Ana",
+      "where_zh": "可在线、邮寄或亲自前往 1241 E. Dyer Rd., Suite 120, Santa Ana 缴费",
+      "bring": [
+        "Invoice"
+      ],
+      "bring_zh": [
+        "发票"
+      ],
+      "fee_usd": 225,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "See fee schedule",
+      "action_label_zh": "查看费用表",
+      "source_url": "https://www.ochealthinfo.com/sites/healthcare/files/2024-05/Fee_Schedule-Food_Pool_and_Special_Services.pdf",
+      "source_domain": "ochealthinfo.com",
+      "quote": "Cottage Food Operations: Initial Review & Approval - Up to 10 food labels (Class A & Class B) $54 $215 $221 $225"
+    },
+    {
+      "title": "Get a seller's permit",
+      "title_zh": "申请卖家许可证",
+      "agency": "California Department of Tax and Fee Administration",
+      "where": "Apply with CDTFA at cdtfa.ca.gov or call 1-800-400-7115",
+      "where_zh": "通过 cdtfa.ca.gov 向 CDTFA 申请，或致电 1-800-400-7115",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Visit CDTFA",
+      "action_label_zh": "访问 CDTFA",
+      "source_url": "https://cdtfa.ca.gov/formspubs/pub73.pdf",
+      "source_domain": "cdtfa.ca.gov",
+      "quote": "You must get a seller’s permit if you: • Are engaged in business in California, and • Intend to sell or lease tangible personal property that would ordinarily be subject to sales tax if sold at retail."
+    },
+    {
+      "title": "Apply for your Irvine business license",
+      "title_zh": "申请尔湾商业执照",
+      "agency": "City of Irvine Community Development",
+      "where": "Apply online through the PRISM portal",
+      "where_zh": "通过 PRISM 在线平台申请",
+      "bring": [
+        "Federal EIN",
+        "State professional licenses, if any (PDF or photo)"
+      ],
+      "bring_zh": [
+        "联邦雇主识别号 (EIN)",
+        "州专业执照（如有，PDF或照片）"
+      ],
+      "fee_usd": 78.37,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply on PRISM",
+      "action_label_zh": "在 PRISM 申请",
+      "source_url": "https://cityofirvine.gov/community-development/business-licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Small Teams (< 10 Employees) | $78.37* | $78.37*"
+    }
+  ],
+  "verified_steps": 6,
+  "generated_at": "2026-12-12T18:43:25.276Z",
+  "mode": "cached"
+}

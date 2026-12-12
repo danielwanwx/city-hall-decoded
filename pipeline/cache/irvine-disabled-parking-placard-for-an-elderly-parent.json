@@ -1,0 +1,132 @@
+{
+  "query": "Help my 78-year-old mother get a disabled parking placard in California",
+  "goal": "Get a disabled parking placard for an elderly parent",
+  "goal_zh": "为年长的父母办理残障停车牌",
+  "city": "Irvine, CA",
+  "summary_plain": "Your mother needs a licensed medical provider to certify her disability on the DMV's REG 195 form. Then you send the form with proof of her name and birth date to the California DMV, online, by mail, or at a DMV office. Listed fees: $0 (no charge), plus fees not listed.",
+  "summary_plain_zh": "您的母亲需要让持牌医疗专业人员在DMV的REG 195表格上证明其残障情况，然后连同姓名和出生日期证明一起，通过网上、邮寄或到DMV办公室提交给加州DMV。 已列明费用：$0（免费），另有未列明费用。",
+  "total_cost_usd": 0,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Check that your mother qualifies",
+      "title_zh": "确认您的母亲符合资格",
+      "agency": "California DMV",
+      "where": "Review the eligibility rules on the DMV disabled person parking page (dmv.ca.gov) or call 1-800-777-0133",
+      "where_zh": "查看DMV残障停车页面（dmv.ca.gov）上的资格规定，或致电1-800-777-0133",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Check eligibility",
+      "action_label_zh": "查看资格",
+      "source_url": "https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/disabled-person-parking-placards-plates",
+      "source_domain": "dmv.ca.gov",
+      "quote": "You have a diagnosed disease that substantially impairs or interferes with mobility."
+    },
+    {
+      "title": "Get the REG 195 form and choose the permanent placard",
+      "title_zh": "获取REG 195表格并选择永久停车牌",
+      "agency": "California DMV",
+      "where": "Download the Application for Disabled Person Placard or Plates (REG 195) from dmv.ca.gov, or pick it up at a DMV office",
+      "where_zh": "从dmv.ca.gov下载REG 195表格，或到DMV办公室领取",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Get REG 195 form",
+      "action_label_zh": "获取REG 195表格",
+      "source_url": "https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/disabled-person-parking-placards-plates",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Permanent parking placard for permanent disabilities. Valid for two years. Expires on June 30 of every odd-numbered year."
+    },
+    {
+      "title": "Have a medical provider certify the disability",
+      "title_zh": "请医疗专业人员证明残障情况",
+      "agency": "California DMV",
+      "where": "Take the REG 195 to a licensed medical professional who knows your mother's condition, to complete Sections 5 and 6A",
+      "where_zh": "带REG 195表格去找了解您母亲病情的持牌医疗专业人员，填写第5至6A部分",
+      "bring": [
+        "REG 195 form with Sections 1-4 completed and signed"
+      ],
+      "bring_zh": [
+        "已填写并签名第1-4部分的REG 195表格"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "See medical provider",
+      "action_label_zh": "联系医疗人员",
+      "source_url": "https://www.dmv.ca.gov/portal/file/disabled-person-parking-placard-and-license-plates-ffvr-7-pdf",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Have a licensed medical professional that has knowledge of the disease and/or disability complete and sign Section 5—6A of the REG 195."
+    },
+    {
+      "title": "Gather proof of name and birth date",
+      "title_zh": "准备姓名和出生日期证明",
+      "agency": "California DMV",
+      "where": "Make copies of acceptable ID to upload in the online application",
+      "where_zh": "复印可接受的证件，以便上传到在线申请中",
+      "bring": [
+        "Copy of state-issued driver's license or ID card, U.S. birth certificate, or valid U.S. passport or passport card"
+      ],
+      "bring_zh": [
+        "州颁发的驾照或身份证、美国出生证明或有效美国护照/护照卡的复印件"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Gather documents",
+      "action_label_zh": "准备文件",
+      "source_url": "https://www.dmv.ca.gov/portal/dmv-virtual-office/dpp-application",
+      "source_domain": "dmv.ca.gov",
+      "quote": "A state-issued driver’s license (DL) or identification (ID) card"
+    },
+    {
+      "title": "Submit the application to the DMV",
+      "title_zh": "向DMV提交申请",
+      "agency": "California DMV",
+      "where": "Online at dmv.ca.gov/portal/dpp-application, or mail the original to the address on the form",
+      "where_zh": "在线提交（dmv.ca.gov/portal/dpp-application），或邮寄原件至表格上的地址",
+      "bring": [
+        "Completed and signed REG 195",
+        "Copy of driver's license, ID card, or other identity document"
+      ],
+      "bring_zh": [
+        "已填写并签名的REG 195",
+        "驾照、身份证或其他身份证件复印件"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply online",
+      "action_label_zh": "在线申请",
+      "source_url": "https://www.dmv.ca.gov/portal/file/disabled-person-parking-placard-and-license-plates-ffvr-7-pdf",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Submit the original completed and signed application at dmv.ca.gov/portal/dpp-application or mail it to the address on the form."
+    },
+    {
+      "title": "Confirm there is no fee for a permanent placard",
+      "title_zh": "确认永久停车牌免费",
+      "agency": "California DMV",
+      "where": "Check the fee on the REG 195 form, Section 2",
+      "where_zh": "查看REG 195表格第2部分的费用说明",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": 0,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Review fees",
+      "action_label_zh": "查看费用",
+      "source_url": "https://www.dmv.ca.gov/portal/uploads/2024/07/REG-195-R11-2023-AS-WWW-002.pdf",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Permanent DP Parking Placard (No Fee)"
+    }
+  ],
+  "verified_steps": 6,
+  "generated_at": "2026-12-12T19:11:34.521Z",
+  "mode": "cached"
+}

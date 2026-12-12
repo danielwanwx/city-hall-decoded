@@ -1,0 +1,133 @@
+{
+  "query": "I just adopted a dog in Irvine. How do I get a dog license?",
+  "goal": "Get a dog license",
+  "goal_zh": "办理狗证",
+  "city": "Irvine, CA",
+  "summary_plain": "In Irvine, your dog needs a license and a current rabies vaccination. Get your rabies certificate ready, then apply online or at the Irvine Animal Care Center without bringing your dog. No fees are listed in the official sources — check each agency.",
+  "summary_plain_zh": "在尔湾，您的狗必须有狗证并接种最新的狂犬病疫苗。请准备好狂犬病疫苗证明，然后在线申请或前往 Irvine Animal Care Center 办理，不需要带狗到场。 官方来源未列明费用——请向各机构确认。",
+  "total_cost_usd": null,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Confirm your dog must be licensed",
+      "title_zh": "确认您的狗需要办理狗证",
+      "agency": "City of Irvine",
+      "where": "Irvine Animal Care Center, 6443 Oak Canyon, Irvine, CA 92618; phone 949-724-7740",
+      "where_zh": "Irvine Animal Care Center，6443 Oak Canyon, Irvine, CA 92618；电话 949-724-7740",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "View licensing rules",
+      "action_label_zh": "查看办证规定",
+      "source_url": "https://cityofirvine.gov/irvine-animal-care-center/licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "The State of California and the City of Irvine require all dogs four months of age and older to be licensed and current on their rabies vaccination."
+    },
+    {
+      "title": "License your dog within 15 days of adopting",
+      "title_zh": "领养后15天内为狗办证",
+      "agency": "OC Animal Care (Orange County)",
+      "where": "OC Animal Care licensing line 714-935-6848; Irvine residents apply through the City of Irvine",
+      "where_zh": "OC Animal Care 办证电话 714-935-6848；尔湾居民通过 City of Irvine 办理",
+      "bring": [
+        "Proof of a California approved rabies vaccination"
+      ],
+      "bring_zh": [
+        "加州认可的狂犬病疫苗证明"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Check county rules",
+      "action_label_zh": "查看县规定",
+      "source_url": "https://animalcare.oc.gov/licensing/how-obtain-pet-license",
+      "source_domain": "animalcare.oc.gov",
+      "quote": "Residents owning or having custody of any dog must license the dog within 15 days of acquisition or within 15 days after the license becomes due."
+    },
+    {
+      "title": "Gather your licensing documents",
+      "title_zh": "准备办证文件",
+      "agency": "City of Irvine",
+      "where": "Collect these items before applying online or at the Irvine Animal Care Center",
+      "where_zh": "在线申请或前往 Irvine Animal Care Center 前先备齐这些文件",
+      "bring": [
+        "Valid photo identification such as a driver's license",
+        "Current rabies vaccination certificate",
+        "Spay or neuter certificate, as applicable",
+        "Qualifying documentation for senior/disabled rates, as applicable",
+        "Your address and contact information",
+        "Licensing fee"
+      ],
+      "bring_zh": [
+        "有效的带照片身份证件，如驾照",
+        "最新的狂犬病疫苗证明",
+        "绝育证明（如适用）",
+        "老年人/残障优惠资格证明（如适用）",
+        "您的地址和联系方式",
+        "办证费用"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "See what to bring",
+      "action_label_zh": "查看所需材料",
+      "source_url": "https://cityofirvine.gov/index.php/irvine-animal-care-center/licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "A current rabies vaccination certificate."
+    },
+    {
+      "title": "Apply online or at the Animal Care Center",
+      "title_zh": "在线或到动物护理中心申请",
+      "agency": "Irvine Animal Care Center",
+      "where": "Online pet licensing, or visit the Irvine Animal Care Center during operating hours. Do not bring your pet.",
+      "where_zh": "在线办理，或在营业时间前往 Irvine Animal Care Center。请勿带宠物。",
+      "bring": [
+        "Valid photo ID",
+        "Current rabies vaccination certificate",
+        "Spay or neuter certificate, if applicable",
+        "Licensing fee"
+      ],
+      "bring_zh": [
+        "有效照片身份证件",
+        "最新的狂犬病疫苗证明",
+        "绝育证明（如适用）",
+        "办证费用"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply online",
+      "action_label_zh": "在线申请",
+      "source_url": "https://cityofirvine.gov/index.php/irvine-animal-care-center/licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Choose ONLINE PET LICENSING (Open in new window) or visit the Irvine Animal Care Center during Operating Hours and our customer care team will assist you. Please do not bring your pet to the center."
+    },
+    {
+      "title": "Pick the license length that fits your rabies shot",
+      "title_zh": "根据疫苗有效期选择证件期限",
+      "agency": "City of Irvine",
+      "where": "Choose the license period when you apply, online or at the center",
+      "where_zh": "申请时选择证件期限，在线或在中心办理",
+      "bring": [
+        "Current rabies vaccination certificate"
+      ],
+      "bring_zh": [
+        "最新的狂犬病疫苗证明"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Check vaccine date",
+      "action_label_zh": "核对疫苗日期",
+      "source_url": "https://cityofirvine.gov/index.php/irvine-animal-care-center/licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "You may purchase up to a 3-year license, however, the license will not be valid beyond the rabies vaccination expiration date."
+    }
+  ],
+  "verified_steps": 5,
+  "generated_at": "2026-12-12T18:49:14.984Z",
+  "mode": "cached"
+}

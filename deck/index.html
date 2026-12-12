@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Hall Decoded — Government, translated.</title>
+<style>
+:root{
+  --u: min(1vw, 1.7778vh);           /* 1u = 1% of a 16:9 stage width */
+  --navy:#0A1C36; --navy2:#11294D; --ink:#0E1B2C; --paper:#F7F3E8; --paper2:#EFE8D6;
+  --gold:#F2B705; --teal:#14A37F; --red:#E04848; --blue:#2E7BEA; --orange:#F07B1A; --muted:#8CA0BC;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans: "Inter","SF Pro Display","Segoe UI",system-ui,-apple-system,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050d1a;color:#fff;font-family:var(--sans);overflow:hidden}
+body.paused *, body.paused *::before, body.paused *::after{animation-play-state:paused!important}
+#stage{position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*56.25);transform:translate(-50%,-50%);
+  background:radial-gradient(120% 90% at 20% 0%, #163563 0%, var(--navy) 55%, #071427 100%);overflow:hidden}
+.scene{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility 0s linear .45s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+a{color:inherit}
+
+/* ---------- chrome ---------- */
+#badge{position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*1.2);z-index:50;font-size:calc(var(--u)*.85);letter-spacing:.08em;
+  padding:calc(var(--u)*.35) calc(var(--u)*.8);border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#cfe0f5;font-weight:600}
+#badge i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.5em;vertical-align:.02em;background:var(--muted)}
+#badge.live i{background:#2ee59d;box-shadow:0 0 10px #2ee59d}
+#badge.cached i{background:var(--gold)}
+#hint{position:absolute;left:calc(var(--u)*1.4);bottom:calc(var(--u)*.9);z-index:50;font-size:calc(var(--u)*.72);color:rgba(255,255,255,.38);letter-spacing:.03em}
+#hint b{color:rgba(255,255,255,.6);font-weight:600}
+#flags{position:absolute;right:calc(var(--u)*1.4);bottom:calc(var(--u)*.9);z-index:50;font-size:calc(var(--u)*.72);color:rgba(255,255,255,.5)}
+#flags span{margin-left:1em} #flags .on{color:var(--gold)}
+#toast{position:absolute;left:50%;top:calc(var(--u)*1.2);transform:translateX(-50%);z-index:60;font-size:calc(var(--u)*1);padding:calc(var(--u)*.5) calc(var(--u)*1.2);
+  border-radius:8px;background:rgba(0,0,0,.7);opacity:0;transition:opacity .3s}
+#toast.show{opacity:1}
+#progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);z-index:50;transition:width .4s}
+.brand{position:absolute;left:calc(var(--u)*1.4);top:calc(var(--u)*1.2);font-weight:800;letter-spacing:.14em;font-size:calc(var(--u)*.85);color:rgba(255,255,255,.55);z-index:40}
+.brand em{font-style:normal;color:var(--gold)}
+
+/* ---------- scene 1: opening ---------- */
+#frags{position:absolute;inset:0;z-index:1}
+#s-open .frag{position:absolute;width:calc(var(--u)*22);padding:calc(var(--u)*.9) calc(var(--u)*1);background:#fbfaf6;color:#222;font-family:"Times New Roman",Times,serif;
+  font-size:calc(var(--u)*.78);line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.45);border-top:calc(var(--u)*.35) solid #c9c2b0;
+  opacity:0;transition:left .9s cubic-bezier(.6,-0.2,.7,.2), top .9s cubic-bezier(.6,-0.2,.7,.2), transform .9s ease, opacity .8s ease .15s}
+#s-open .frag small{display:block;font-family:var(--sans);font-size:calc(var(--u)*.55);color:#8a8475;margin-top:.6em;letter-spacing:.06em;text-transform:uppercase}
+#s-open .frag.fine{font-size:calc(var(--u)*.6)}
+#s-open.on .frag{animation:fragIn .7s ease forwards}
+@keyframes fragIn{from{opacity:0;transform:var(--t0)}to{opacity:.96;transform:var(--t1)}}
+#s-open.collapse .frag{animation:none;opacity:0!important;left:39%!important;top:44%!important;transform:scale(.08) rotate(0deg)!important}
+#s-open .headline{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:5;pointer-events:none}
+#s-open .headline h1{display:inline-block;font-size:calc(var(--u)*4.4);font-weight:850;letter-spacing:-.02em;line-height:1.05;padding:calc(var(--u)*1.2) calc(var(--u)*2.4);
+  background:rgba(7,20,39,.86);border-radius:calc(var(--u)*1);backdrop-filter:blur(4px);max-width:80%}
+#s-open .headline h1 .sub{display:block;font-size:.42em;font-weight:500;color:#b9c9df;margin-top:.5em;letter-spacing:0}
+#s-open .h2{opacity:0;transform:scale(.9);transition:all .6s .55s} #s-open.collapse .h2{opacity:1;transform:none}
+#s-open .h1{transition:opacity .35s} #s-open.collapse .h1{opacity:0}
+#s-open .h2,#s-open .h1{position:absolute;left:0;right:0;top:50%;translate:0 -50%}
+#s-open .h2 h1{background:none;font-size:calc(var(--u)*5.6)}
+#s-open .h2 h1 .q{color:var(--gold)}
+
+/* ---------- scene 1b: elderly story ---------- */
+#s-story{display:grid;grid-template-columns:calc(var(--u)*30) 1fr;gap:calc(var(--u)*4);align-items:center;padding:0 calc(var(--u)*5)}
+#s-story .who{text-align:center}
+#s-story .avatar{width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:50%;margin:0 auto calc(var(--u)*1.6);background:linear-gradient(160deg,#f2d6b3,#d9a77a);
+  display:grid;place-items:center;font-size:calc(var(--u)*8);box-shadow:0 0 0 calc(var(--u)*.5) rgba(255,255,255,.12)}
+#s-story .kicker{font-size:calc(var(--u)*1);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:calc(var(--u)*.8)}
+#s-story h2{font-size:calc(var(--u)*3);font-weight:850;line-height:1.1;letter-spacing:-.02em}
+#s-story .sub{font-size:calc(var(--u)*1.6);color:#cfdcee;margin-top:calc(var(--u)*1)}
+#s-story .miss{display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+#s-story .m{display:flex;align-items:center;gap:calc(var(--u)*1.4);background:var(--paper);color:var(--ink);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.3) calc(var(--u)*1.8);
+  border-left:calc(var(--u)*.6) solid var(--c);position:relative;opacity:0;transform:translateX(30px)}
+#s-story.on .m{animation:up .5s ease forwards}
+#s-story .m i{font-style:normal;flex:none;display:grid;place-items:center;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:var(--c);color:#fff;font-size:calc(var(--u)*2)}
+#s-story .m b{display:block;font-size:calc(var(--u)*2);font-weight:850}
+#s-story .m span{display:block;font-size:calc(var(--u)*1.3);color:#56657a;margin-top:.2em}
+#s-story .m .x{position:absolute;right:calc(var(--u)*1.6);top:50%;translate:0 -50%;border:calc(var(--u)*.25) solid var(--red);color:var(--red);font-weight:900;letter-spacing:.12em;
+  font-size:calc(var(--u)*1.2);padding:.2em .6em;border-radius:.3em;transform:rotate(-8deg);text-transform:uppercase}
+#s-story .m .x.thunk{animation:thunk .45s cubic-bezier(.2,1.6,.4,1) both}
+#s-story .foot{font-size:calc(var(--u)*1.7);font-weight:700;color:var(--gold);margin-top:calc(var(--u)*.6)}
+
+/* ---------- scene 2: input ---------- */
+#s-input{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s-input .label{font-size:calc(var(--u)*1.3);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.4)}
+#askbox{width:calc(var(--u)*72);min-height:calc(var(--u)*7.4);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.2);display:flex;align-items:center;
+  padding:0 calc(var(--u)*2.2);font-size:calc(var(--u)*3);font-weight:650;box-shadow:0 0 0 calc(var(--u)*.4) rgba(242,183,5,.35),0 30px 80px rgba(0,0,0,.5)}
+#askbox .caret{display:inline-block;width:3px;height:1.1em;background:var(--blue);margin-left:2px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+#askbox input{flex:1;border:0;outline:0;font:inherit;color:inherit;background:transparent}
+@keyframes blink{50%{opacity:0}}
+#chips{display:flex;gap:calc(var(--u)*1);margin-top:calc(var(--u)*2.2);flex-wrap:wrap;justify-content:center;max-width:calc(var(--u)*80)}
+.chip{font-size:calc(var(--u)*1.25);padding:calc(var(--u)*.55) calc(var(--u)*1.3);border-radius:99px;border:2px solid rgba(255,255,255,.25);color:#dbe6f5;
+  opacity:0;transform:translateY(10px)}
+#s-input.on .chip{animation:up .5s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+#searching{margin-top:calc(var(--u)*2.6);height:calc(var(--u)*12);text-align:center;opacity:0;transition:opacity .4s}
+#searching.show{opacity:1}
+#searching .st{font-size:calc(var(--u)*1.6);font-weight:700;margin-bottom:calc(var(--u)*1);color:var(--gold)}
+#searching .st .dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#domains{display:flex;gap:calc(var(--u)*1.1);justify-content:center;flex-wrap:wrap}
+.dom{font-size:calc(var(--u)*1.3);font-family:ui-monospace,Menlo,monospace;padding:calc(var(--u)*.45) calc(var(--u)*1);border-radius:8px;background:rgba(255,255,255,.07);
+  opacity:0;transform:scale(.9)}
+#searching.show .dom{animation:up .4s ease forwards}
+.dom b{color:var(--teal)}
+#searching .err{color:#ffb3b3;font-size:calc(var(--u)*1.2);margin-top:calc(var(--u)*.8)}
+
+/* ---------- scene 3: steps ---------- */
+#s-steps .top{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);top:calc(var(--u)*3.2);display:flex;align-items:center;gap:calc(var(--u)*2)}
+#s-steps .goal{font-size:calc(var(--u)*1.7);font-weight:750;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-steps .goal span{color:var(--muted);font-weight:500;margin-right:.5em}
+#rail{display:flex;gap:calc(var(--u)*.6)}
+#rail .r{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:calc(var(--u)*1.1);
+  border:2px solid rgba(255,255,255,.25);color:rgba(255,255,255,.5);transition:all .3s}
+#rail .r.done{background:var(--teal);border-color:var(--teal);color:#fff}
+#rail .r.cur{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.15)}
+#card{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);top:calc(var(--u)*7.4);bottom:calc(var(--u)*3);background:var(--paper);color:var(--ink);
+  border-radius:calc(var(--u)*1.4);display:grid;grid-template-columns:calc(var(--u)*17) 1fr;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+#card .left{background:var(--navy2);color:#fff;padding:calc(var(--u)*2) calc(var(--u)*1.6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative}
+#card .num{font-size:calc(var(--u)*11);font-weight:900;line-height:.9;letter-spacing:-.04em;color:var(--gold)}
+#card .of{font-size:calc(var(--u)*1.1);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.stamp{border:calc(var(--u)*.28) solid var(--gold);color:var(--gold);border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.6) calc(var(--u)*.8);text-align:center;
+  transform:rotate(-6deg);font-weight:850;letter-spacing:.06em;text-transform:uppercase;font-size:calc(var(--u)*.95);line-height:1.15;max-width:100%;word-break:break-word}
+.stamp small{display:block;font-size:.72em;font-weight:600;letter-spacing:.04em;opacity:.85;margin-top:.3em;text-transform:none}
+.stamp.thunk{animation:thunk .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thunk{0%{opacity:0;transform:rotate(-6deg) scale(2.2)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+.verified{font-size:calc(var(--u)*.95);color:#7ef0c8;font-weight:700;text-align:center}
+#card .right{padding:calc(var(--u)*2) calc(var(--u)*2.6) calc(var(--u)*1.8);display:flex;flex-direction:column;min-height:0;font-size:calc(var(--u)*1*var(--fs,1))}
+#card h2{font-size:2.5em;line-height:1.1;font-weight:850;letter-spacing:-.015em;margin-bottom:.55em}
+#card .agency{font-size:1.15em;color:#56657a;font-weight:600;margin:-.4em 0 1em}
+.fields{display:grid;grid-template-columns:auto 1fr;column-gap:1.2em;row-gap:.65em;align-items:baseline}
+.fields .k{font-size:.95em;font-weight:800;letter-spacing:.12em;color:#7a8597;text-transform:uppercase;white-space:nowrap}
+.fields .v{font-size:1.5em;line-height:1.3;font-weight:550}
+.fee-num{font-weight:900;color:#0b7a5c}
+.fee-null{color:#a0562a;font-weight:700}
+.bring{display:flex;flex-wrap:wrap;gap:.35em .45em}
+.bring span{font-size:.78em;background:var(--paper2);border:1px solid #ddd3bd;border-radius:.4em;padding:.15em .55em;font-weight:600}
+.cta-row{display:flex;align-items:center;gap:1.2em;margin-top:auto;padding-top:1em}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:1.45em;padding:.5em 1.1em;border-radius:.45em;text-decoration:none;white-space:nowrap;
+  box-shadow:0 .25em 0 #1a56ab}
+.quote{flex:1;border-left:.35em solid var(--gold);background:#fff;padding:.7em 1em;border-radius:.3em;font-family:var(--serif);font-size:1.22em;line-height:1.35;color:#24303f}
+.quote q{font-style:italic}
+.quote .src{display:block;margin-top:.45em;font-family:var(--sans);font-size:.72em;font-weight:700;color:var(--blue);word-break:break-all}
+.quote .src::before{content:'↗ ';}
+#card.anim .reveal{opacity:0;transform:translateY(14px);animation:up .45s ease forwards}
+
+/* ---------- scene 4: summary ---------- */
+#s-summary{display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--u)*5)}
+#s-summary .kicker{font-size:calc(var(--u)*1.3);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:calc(var(--u)*.6)}
+#s-summary h2{font-size:calc(var(--u)*3.3);font-weight:850;margin-bottom:calc(var(--u)*2.2);letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:calc(var(--u)*1.8)}
+.tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2) calc(var(--u)*2);opacity:0;transform:translateY(20px)}
+#s-summary.on .tile{animation:up .55s ease forwards}
+.tile .k{font-size:calc(var(--u)*1.05);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tile .big{font-size:calc(var(--u)*5.4);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:calc(var(--u)*.6) 0 calc(var(--u)*.4)}
+.tile .big.mid{font-size:calc(var(--u)*2.6);line-height:1.15}
+.tile .sm{font-size:calc(var(--u)*1.35);color:#cfdcee;line-height:1.3}
+.tile.cost .big{color:var(--gold)} .tile.ver .big{color:#3fe0aa}
+.tile .warn{color:#ffb36b;font-weight:700}
+#stamps{display:flex;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.6);flex-wrap:wrap}
+#stamps .stamp{font-size:calc(var(--u)*1);transform:rotate(-3deg)}
+#s-summary .plain{font-size:calc(var(--u)*1.4);color:#cfdcee;margin-top:calc(var(--u)*1.8);max-width:90%}
+
+/* ---------- scene 5: feed ---------- */
+#s-feed{padding:calc(var(--u)*3.2) calc(var(--u)*3) calc(var(--u)*3)}
+#s-feed h2{font-size:calc(var(--u)*2.6);font-weight:850;letter-spacing:-.02em}
+#s-feed h2 span{color:var(--muted);font-weight:500;font-size:.6em;margin-left:.6em}
+#feedgrid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:calc(var(--u)*1.3);margin-top:calc(var(--u)*1.6);height:calc(100% - var(--u)*5)}
+.fc{background:var(--paper);color:var(--ink);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.2) calc(var(--u)*1.4);display:flex;flex-direction:column;border-top:calc(var(--u)*.55) solid var(--c);
+  opacity:0;transform:translateY(24px) scale(.97);min-height:0;overflow:hidden;font-size:calc(var(--u)*1*var(--fs,1))}
+#s-feed.on .fc{animation:up .5s ease forwards}
+.fc .type{display:flex;align-items:center;gap:.5em;font-size:.95em;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.fc .type i{font-style:normal;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--c);color:#fff;font-size:1.05em;letter-spacing:0}
+.fc h3{font-size:1.6em;line-height:1.15;font-weight:850;margin:.45em 0 .35em}
+.fc .ww{font-size:1em;color:#495a70;font-weight:650;margin-bottom:.4em}
+.fc .why{font-size:1.12em;line-height:1.3;margin-bottom:.6em}
+.fc .why b{color:var(--c)}
+.fc .btn{font-size:1em;align-self:flex-start;box-shadow:none;background:var(--c);margin-bottom:.6em}
+.fc .quote{font-size:.88em;flex:none;margin-top:auto}
+.t-event{--c:#2E7BEA} .t-alert{--c:#D63D3D} .t-deadline{--c:#D9820F} .t-road{--c:#7A5AF0}
+
+/* ---------- scene 6: close ---------- */
+#s-close{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s-close h1{font-size:calc(var(--u)*7.2);font-weight:900;letter-spacing:-.035em;line-height:1}
+#s-close h1 em{font-style:normal;color:var(--gold)}
+#s-close p{font-size:calc(var(--u)*2);color:#cfdcee;margin-top:calc(var(--u)*2)}
+#s-close .fine{font-size:calc(var(--u)*1.1);color:var(--muted);margin-top:calc(var(--u)*3);letter-spacing:.06em}
+#s-close.on h1{animation:pop .9s cubic-bezier(.2,1.3,.4,1) both}
+#s-close.on p{animation:up .6s .5s ease both;opacity:0;transform:translateY(10px)}
+#s-close.on .fine{animation:up .6s .9s ease both;opacity:0;transform:translateY(10px)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.lang-zh #s-close h1{font-size:calc(var(--u)*6.4)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="brand">CITY HALL <em>DECODED</em></div>
+  <div id="badge"><i></i><span>SAMPLE</span></div>
+  <div id="toast"></div>
+
+  <section class="scene" id="s-open">
+    <div id="frags"></div>
+    <div class="headline h1"><h1 id="open-h1"></h1></div>
+    <div class="headline h2"><h1 id="open-h2"></h1></div>
+  </section>
+
+  <section class="scene" id="s-story"></section>
+
+  <section class="scene" id="s-input">
+    <div class="label" id="input-label"></div>
+    <div id="askbox"><span id="typed"></span><span class="caret"></span></div>
+    <div id="chips"></div>
+    <div id="searching"><div class="st"><span id="search-st"></span><span class="dots"></span></div><div id="domains"></div><div class="err" id="search-err"></div></div>
+  </section>
+
+  <section class="scene" id="s-steps">
+    <div class="top"><div class="goal" id="goal"></div><div id="rail"></div></div>
+    <div id="card"></div>
+  </section>
+
+  <section class="scene" id="s-summary"></section>
+
+  <section class="scene" id="s-feed">
+    <h2 id="feed-h"></h2>
+    <div id="feedgrid"></div>
+  </section>
+
+  <section class="scene" id="s-close">
+    <h1 id="close-h"></h1>
+    <p id="close-p"></p>
+    <div class="fine" id="close-fine"></div>
+  </section>
+
+  <div id="hint"></div>
+  <div id="flags"></div>
+  <div id="progress"></div>
+</div>
+
+<script src="sample-data.js"></script>
+<script src="narration-script.js"></script>
+<script src="audio/manifest.js" onerror="void 0"></script>
+<script>
+window.addEventListener('error', e => { const t = document.getElementById('toast'); if (t) { t.textContent = 'JS error: ' + e.message; t.classList.add('show'); } console.error(e.error || e.message); });
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHD = window.CHD;
+
+/* ---------------- strings ---------------- */
+const UI = {
+  en: {
+    open1: 'City Hall publishes everything.<span class="sub">Buried in PDFs, municipal codes, and fee schedules.</span>',
+    open2: 'What if you could <span class="q">just ask?</span>',
+    story: { kicker: 'Illustrative scenario', h: 'Meet Rose. She’s 78 and has lived in Irvine for 30 years.', sub: 'The city talks to her every week. She never hears it.',
+      items: [['event','📅','Senior center events','Posted in an online PDF calendar'],['alert','⚠','Police & safety alerts','Posted on social media she doesn’t use'],['deadline','⏰','Benefit & program deadlines','Buried in agency web pages and fee schedules']],
+      missed: 'Missed', foot: 'It’s all public. None of it reaches her.' },
+    inputLabel: 'One sentence. That’s it.',
+    chips: ['Permits','Community events','Public-safety notices','Deadlines','Local rules'],
+    searching: 'Searching official sources', searchingLive: 'Searching official sources live',
+    checking: 'Checking every quote word-for-word',
+    step: 'Step', of: 'of', where: 'Where', bring: 'Bring', fee: 'Fee', wait: 'Wait',
+    feeNull: 'Check official source', nothing: '—', verified: '✓ Quote found in source',
+    goalLbl: 'Goal',
+    noCharge: 'No charge.', sumKicker: 'Your plan', totalCost: 'Listed fees', plusFees: '+ fees not listed', noFees: 'Not listed',
+    noFeesSm: 'No fee appears in the official sources. Check each agency.',
+    allFees: 'All fees found in official sources.',
+    totalTime: 'Total time', verifiedK: 'Verified',
+    verifiedSm: (n, t) => `${n} of ${t} steps verified against official sources`,
+    feedH: 'Notices that find Rose', feedSub: 'plain language · read aloud (N) · sourced',
+    types: {event:'Event', alert:'Alert', deadline:'Deadline', road:'Road'},
+    why: 'Why it matters:',
+    close1: 'Government, <em>translated.</em>', close2: 'A caseworker in every resident’s pocket.',
+    closeFine: 'Every step quoted from an official source. We never invent fees, deadlines, or alerts.',
+    hint: '<b>← →</b> navigate · <b>Space</b> pause · <b>A</b> autoplay · <b>L</b> 中文 · <b>N</b> narration · <b>/</b> ask live · <b>B</b> backup example',
+    sample: 'SAMPLE', live: 'LIVE', cached: 'CACHED', gen: 'generated',
+    askFail: 'Live search failed — showing cached result',
+    askOk: 'Live result loaded',
+  },
+  zh: {
+    open1: '市政府公开了一切信息。<span class="sub">但都埋在PDF、市政法规和收费表里。</span>',
+    open2: '如果你只需<span class="q">问一句话？</span>',
+    story: { kicker: '示意场景', h: '这是罗丝。她78岁，在尔湾住了30年。', sub: '市政府每周都在发布信息，她却从来收不到。',
+      items: [['event','📅','长者中心活动','发布在网上的PDF日历里'],['alert','⚠','警方与安全警示','发布在她不用的社交媒体上'],['deadline','⏰','福利与项目截止日期','埋在各机构网页和收费表里']],
+      missed: '错过', foot: '信息都是公开的，却没有一条到达她手中。' },
+    inputLabel: '只需一句话。',
+    chips: ['许可证','社区活动','公共安全通知','截止日期','本地规定'],
+    searching: '正在搜索官方来源', searchingLive: '正在实时搜索官方来源',
+    checking: '逐字核对每一句引文',
+    step: '第', of: '/', where: '地点', bring: '携带', fee: '费用', wait: '等待',
+    feeNull: '请查看官方来源', nothing: '—', verified: '✓ 引文已在来源中找到',
+    goalLbl: '目标',
+    noCharge: '免费。', sumKicker: '你的计划', totalCost: '已列明费用', plusFees: '+ 另有未列明费用', noFees: '未列明',
+    noFeesSm: '官方来源未列出费用，请向各机构确认。',
+    allFees: '所有费用均来自官方来源。',
+    totalTime: '总时间', verifiedK: '已核实',
+    verifiedSm: (n, t) => `${t} 个步骤中 ${n} 个已与官方来源核实`,
+    feedH: '主动找到罗丝的通知', feedSub: '白话 · 语音朗读 (N) · 有出处',
+    types: {event:'活动', alert:'警示', deadline:'截止', road:'道路'},
+    why: '为什么重要：',
+    close1: '政府，<em>翻译成你的语言。</em>', close2: '每位居民口袋里的个案助理。',
+    closeFine: '每一步都引自官方来源。我们从不编造费用、截止日期或警示。',
+    hint: '<b>← →</b> 切换 · <b>Space</b> 暂停 · <b>A</b> 自动播放 · <b>L</b> English · <b>N</b> 旁白 · <b>/</b> 实时提问 · <b>B</b> 备用示例',
+    sample: '示例', live: '实时', cached: '缓存', gen: '生成于',
+    askFail: '实时搜索失败——显示缓存结果',
+    askOk: '已载入实时结果',
+  }
+};
+const TYPE_ICON = {event:'📅', alert:'⚠', deadline:'⏰', road:'🚧'};
+
+/* ---------------- state ---------------- */
+const S = {
+  action: window.SAMPLE_ACTION, feed: window.SAMPLE_FEED,
+  actionSrc: 'sample', feedSrc: 'sample',
+  example: 'hero', lang: 'en', autoplay: false, paused: false, narrate: false,
+  beat: 0, beats: [], scene: null, timers: [], asking: false
+};
+const L = () => UI[S.lang];
+const P = (o, k) => CHD.pick(o, k, S.lang);
+const isHttp = /^https?:$/.test(location.protocol);
+
+/* ---------------- validation (lenient: shape only) ---------------- */
+function okAction(a){ return a && Array.isArray(a.steps) && a.steps.length > 0 && a.steps.every(s => s && s.title && s.source_url && s.quote); }
+function okFeed(f){ return f && Array.isArray(f.items) && f.items.length > 0 && f.items.every(i => i && i.title_plain && i.source_url && i.quote); }
+
+async function getJSON(url){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+  try { const r = await fetch(url + '?t=' + Date.now(), {cache:'no-store', signal: ctl.signal}); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function loadAction(){
+  if (S.example === 'backup') { S.action = window.SAMPLE_ACTION_BACKUP || window.SAMPLE_ACTION; S.actionSrc = 'sample'; }
+  if (!isHttp) return false;
+  const urls = S.example === 'backup' ? ['../pipeline/cache/irvine-food-truck.json']
+    : ['../shared/action-output.json', '../pipeline/cache/ca-disabled-parking-placard.json', '../pipeline/cache/irvine-food-truck.json'];
+  for (const u of urls) {
+    try { const a = await getJSON(u); if (okAction(a)) { S.action = a; S.actionSrc = a.mode === 'live' ? 'live' : 'cached'; return true; } } catch(e) {}
+  }
+  return false;
+}
+async function loadFeed(){
+  if (!isHttp) return false;
+  for (const u of ['../shared/feed-output.json', '../verifier/cache/feed-irvine.json']) {
+    try { const f = await getJSON(u); if (okFeed(f)) { S.feed = f; S.feedSrc = f.mode === 'live' ? 'live' : 'cached'; return true; } } catch(e) {}
+  }
+  return false;
+}
+
+/* ---------------- beats ---------------- */
+function buildBeats(){
+  const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'open',sub:1,id:'open-1'},{scene:'input',sub:0,id:'input-0'},{scene:'input',sub:1,id:'input-1'}];
+  S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i}));
+  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'close',sub:0,id:'close'});
+  S.beats = b;
+}
+const DUR = {story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
+
+/* ---------------- chrome ---------------- */
+function fmtTime(iso){ try { const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString(S.lang==='zh'?'zh-CN':'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){ return ''; } }
+function updateBadge(){
+  const b = S.beats[S.beat]; const isFeed = b && b.scene === 'feed';
+  const src = isFeed ? S.feedSrc : S.actionSrc; const data = isFeed ? S.feed : S.action;
+  const el = $('#badge'); el.className = src;
+  const lbl = {sample:L().sample, live:L().live, cached:L().cached}[src];
+  const t = fmtTime(data.generated_at);
+  el.querySelector('span').textContent = lbl + (t ? ' · ' + L().gen + ' ' + t : '');
+}
+function updateChrome(){
+  $('#hint').innerHTML = L().hint;
+  $('#flags').innerHTML = `<span class="${S.autoplay?'on':''}">AUTO ${S.autoplay?'ON':'OFF'}</span><span class="${S.narrate?'on':''}">NARR ${S.narrate?'ON':'OFF'}</span><span>${S.lang==='zh'?'中文':'EN'}</span>${S.paused?'<span class="on">❚❚ PAUSED</span>':''}`;
+  $('#progress').style.width = ((S.beat+1)/S.beats.length*100) + '%';
+  document.documentElement.classList.toggle('lang-zh', S.lang === 'zh');
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : 'en';
+  updateBadge();
+}
+let toastT;
+function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2200); }
+
+/* timers that respect pause */
+function later(fn, ms){ const t = {fn, left: ms, start: Date.now(), id: null}; t.id = S.paused ? null : setTimeout(() => run(t), ms); S.timers.push(t); return t; }
+function run(t){ S.timers = S.timers.filter(x => x !== t); t.fn(); }
+function clearTimers(){ S.timers.forEach(t => clearTimeout(t.id)); S.timers = []; }
+function pauseTimers(){ S.timers.forEach(t => { if (t.id != null) { clearTimeout(t.id); t.left -= Date.now() - t.start; t.id = null; } }); }
+function resumeTimers(){ S.timers.forEach(t => { t.start = Date.now(); t.id = setTimeout(() => run(t), Math.max(0, t.left)); }); }
+
+/* ---------------- scene: open ---------------- */
+function buildFrags(){
+  const box = $('#frags'); box.innerHTML = '';
+  const frags = (window.SAMPLE_FRAGMENTS || []).slice(0, 22);
+  // deterministic pseudo-random scatter
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  frags.forEach((f, i) => {
+    const d = document.createElement('div');
+    d.className = 'frag' + (i % 3 === 0 ? ' fine' : '');
+    const x = rnd() * 84 - 4, y = rnd() * 86 - 4, r = (rnd() - .5) * 26;
+    d.style.left = x + '%'; d.style.top = y + '%';
+    d.style.setProperty('--t0', `translate(${(rnd()-.5)*200}px, ${(rnd()-.5)*200}px) rotate(${r*2}deg) scale(1.3)`);
+    d.style.setProperty('--t1', `rotate(${r}deg)`);
+    d.style.animationDelay = (i * 0.06) + 's';
+    d.style.zIndex = i;
+    d.innerHTML = esc(f.text) + `<small>${esc(f.source)}</small>`;
+    box.appendChild(d);
+  });
+}
+function enterOpen(sub, entering){
+  $('#open-h1').innerHTML = L().open1; $('#open-h2').innerHTML = L().open2;
+  const el = $('#s-open');
+  if (sub === 1 && entering) { el.classList.remove('collapse'); later(() => el.classList.add('collapse'), 1100); }
+  else el.classList.toggle('collapse', sub === 1);
+}
+function enterStory(){
+  const t = L().story;
+  $('#s-story').innerHTML = `
+    <div class="who"><div class="avatar">👵</div><div class="kicker">${esc(t.kicker)}</div><h2>${esc(t.h)}</h2><div class="sub">${esc(t.sub)}</div></div>
+    <div class="miss">${t.items.map(([ty, ic, h, sm], i) => `<div class="m t-${ty}" style="animation-delay:${.3+i*.35}s"><i>${ic}</i><div><b>${esc(h)}</b><span>${esc(sm)}</span></div>
+      <div class="x thunk" style="animation-delay:${.8+i*.35}s">${esc(t.missed)}</div></div>`).join('')}
+      <div class="foot">${esc(t.foot)}</div></div>`;
+}
+
+/* ---------------- scene: input ---------------- */
+let typeTimer = null;
+function queryText(){ return (S.lang === 'zh' && S.action.query_zh) || S.action.query || P(S.action, 'goal'); }
+function enterInput(sub, fresh){
+  $('#input-label').textContent = L().inputLabel;
+  if (fresh || !$('#chips').children.length) $('#chips').innerHTML = L().chips.map((c,i) => `<span class="chip" style="animation-delay:${.15+i*.08}s">${esc(c)}</span>`).join('');
+  const q = queryText(); const el = $('#typed');
+  if (S.asking) return;
+  if (sub === 0 && fresh) {
+    el.textContent = ''; let i = 0;
+    const tick = () => { if (i <= q.length) { el.textContent = q.slice(0, i++); later(tick, 38 + Math.random()*40); } };
+    later(tick, 350);
+  } else el.textContent = q;
+  const sr = $('#searching');
+  if (sub === 1) {
+    $('#search-st').textContent = L().searching; $('#search-err').textContent = '';
+    const ds = CHD.domains(S.action);
+    $('#domains').innerHTML = ds.map((d,i) => `<span class="dom" style="animation-delay:${.2+i*.22}s">${esc(d)} <b>✓</b></span>`).join('') +
+      `<span class="dom" style="animation-delay:${.2+ds.length*.22}s">${esc(L().checking)} <b>✓</b></span>`;
+    sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
+  } else sr.classList.remove('show');
+}
+
+/* ---------------- scene: steps ---------------- */
+function feeHTML(s){
+  return typeof s.fee_usd === 'number' ? `<span class="fee-num">${CHD.money(s.fee_usd)}</span>` : `<span class="fee-null">${esc(L().feeNull)}</span>`;
+}
+function domainOf(s){ if (s.source_domain) return s.source_domain; try { return new URL(s.source_url).hostname.replace(/^www\./,''); } catch(e){ return ''; } }
+function enterSteps(i, animate){
+  const steps = S.action.steps, s = steps[i], n = steps.length;
+  $('#goal').innerHTML = `<span>${esc(L().goalLbl)}:</span>${esc(P(S.action,'goal'))}`;
+  $('#rail').innerHTML = steps.map((_,k) => `<div class="r ${k<i?'done':''} ${k===i?'cur':''}">${k<i?'✓':k+1}</div>`).join('');
+  const bring = (S.lang==='zh' && Array.isArray(s.bring_zh) && s.bring_zh.length ? s.bring_zh : s.bring) || [];
+  const wait = P(s,'wait') || L().feeNull;
+  const where = P(s,'where');
+  const stepLbl = S.lang==='zh' ? `${L().step} ${i+1} 步 / 共 ${n} 步` : `${L().step} ${i+1} ${L().of} ${n}`;
+  const card = $('#card');
+  card.classList.remove('anim'); void card.offsetWidth;
+  card.innerHTML = `
+    <div class="left">
+      <div class="of">${esc(stepLbl)}</div>
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <div class="stamp thunk" style="animation-delay:.35s">${esc(domainOf(s))}<small>${esc(s.agency||'')}</small></div>
+      <div class="verified reveal" style="animation-delay:.9s">${esc(L().verified)}</div>
+    </div>
+    <div class="right">
+      <h2 class="reveal" style="animation-delay:.05s">${esc(P(s,'title'))}</h2>
+      <div class="fields">
+        ${where ? `<div class="k reveal" style="animation-delay:.25s">${L().where}</div><div class="v reveal" style="animation-delay:.25s">${esc(where)}</div>` : ''}
+        ${bring.length ? `<div class="k reveal" style="animation-delay:.4s">${L().bring}</div><div class="v bring reveal" style="animation-delay:.4s">${bring.map(b=>`<span>${esc(b)}</span>`).join('')}</div>` : ''}
+        <div class="k reveal" style="animation-delay:.55s">${L().fee}</div><div class="v reveal" style="animation-delay:.55s">${feeHTML(s)}</div>
+        <div class="k reveal" style="animation-delay:.65s">${L().wait}</div><div class="v reveal" style="animation-delay:.65s">${esc(wait)}</div>
+      </div>
+      <div class="cta-row reveal" style="animation-delay:.8s">
+        <a class="btn" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(P(s,'action_label') || 'Open source')} →</a>
+        <div class="quote"><q>${esc(s.quote)}</q><a class="src" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(s.source_url)}</a></div>
+      </div>
+    </div>`;
+  if (animate !== false) card.classList.add('anim'); else card.querySelectorAll('.thunk').forEach(e => e.classList.remove('thunk'));
+  fitBox(card.querySelector('.right'), 1.5);
+}
+/* shrink font scale until content fits (never hide quote/url) */
+function fitBox(el, max){
+  let fs = max || 1; el.style.setProperty('--fs', fs);
+  while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && fs > 0.55) { fs -= 0.04; el.style.setProperty('--fs', fs.toFixed(2)); }
+}
+
+/* ---------------- scene: summary ---------------- */
+function enterSummary(){
+  const a = S.action, steps = a.steps, t = CHD.totals(a);
+  const nver = a.verified_steps != null ? a.verified_steps : steps.length;
+  let costBig, costSm;
+  if (t.total == null) { costBig = `<div class="big mid">${esc(L().noFees)}</div>`; costSm = `<div class="sm">${esc(L().noFeesSm)}</div>`; }
+  else { costBig = `<div class="big" data-count="${t.total}">$0</div>`; costSm = `<div class="sm">${t.total === 0 ? esc(L().noCharge) + ' ' : ''}${t.anyNull ? `<span class="warn">${esc(L().plusFees)}</span>` : esc(L().allFees)}</div>`; }
+  const agencies = []; const seen = new Set();
+  steps.forEach(s => { const d = domainOf(s); if (!seen.has(d)) { seen.add(d); agencies.push(d); } });
+  $('#s-summary').innerHTML = `
+    <div class="kicker">${esc(L().sumKicker)}</div>
+    <h2>${esc(P(a,'goal'))}</h2>
+    <div class="tiles">
+      <div class="tile cost" style="animation-delay:.05s"><div class="k">${esc(L().totalCost)}</div>${costBig}${costSm}</div>
+      <div class="tile" style="animation-delay:.2s"><div class="k">${esc(L().totalTime)}</div><div class="big mid">${esc(P(a,'total_time') || L().feeNull)}</div></div>
+      <div class="tile ver" style="animation-delay:.35s"><div class="k">${esc(L().verifiedK)}</div><div class="big">${nver}/${steps.length}</div><div class="sm">${esc(L().verifiedSm(nver, steps.length))}</div></div>
+    </div>
+    ${P(a,'summary_plain') ? `<div class="plain">${esc(P(a,'summary_plain'))}</div>` : ''}
+    <div id="stamps">${agencies.map((d,i) => `<div class="stamp thunk" style="animation-delay:${.7+i*.15}s">${esc(d)}</div>`).join('')}</div>`;
+  const big = $('#s-summary [data-count]');
+  if (big) { const target = +big.dataset.count; let k = 0; const N = 18;
+    const step = () => { k++; const p = k / N; big.textContent = p < 1 ? CHD.money(Math.round(target * (1 - Math.pow(1-p, 3)))) : CHD.money(target); if (p < 1) later(step, 50); };
+    later(step, 200); }
+}
+
+/* ---------------- scene: feed ---------------- */
+function enterFeed(){
+  $('#feed-h').innerHTML = `${esc(L().feedH)}<span>${esc(L().feedSub)} · ${esc(S.feed.city || '')}</span>`;
+  const items = S.feed.items.slice(0, 6);
+  const g = $('#feedgrid'); g.style.setProperty('--cols', items.length <= 4 ? Math.max(2, items.length) : 3);
+  g.style.gridTemplateRows = items.length > 3 ? '1fr 1fr' : '1fr';
+  g.innerHTML = items.map((it, i) => {
+    const ty = ['event','alert','deadline','road'].includes(it.type) ? it.type : 'event';
+    const when = P(it,'when'), where = P(it,'where');
+    return `<div class="fc t-${ty}" style="animation-delay:${.1+i*.14}s">
+      <div class="type"><i>${TYPE_ICON[ty]}</i>${esc(L().types[ty])}${it.deadline ? ` · ${esc(it.deadline)}` : ''}</div>
+      <h3>${esc(P(it,'title_plain'))}</h3>
+      <div class="ww">${[when, where].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="why"><b>${esc(L().why)}</b> ${esc(P(it,'why_it_matters') || P(it,'what'))}</div>
+      <a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it,'action_label') || 'Open source')} →</a>
+      <div class="quote"><q>${esc(it.quote)}</q><a class="src" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(it.source_domain || it.source_url)}</a></div>
+    </div>`; }).join('');
+  g.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15));
+}
+
+/* ---------------- scene: close ---------------- */
+function enterClose(){ $('#close-h').innerHTML = L().close1; $('#close-p').textContent = L().close2; $('#close-fine').textContent = L().closeFine; }
+
+/* ---------------- navigation ---------------- */
+function show(idx, opts){
+  opts = opts || {};
+  idx = Math.max(0, Math.min(S.beats.length - 1, idx));
+  const prevScene = S.scene, prevBeat = S.beat;
+  S.beat = idx; const b = S.beats[idx];
+  clearTimers();
+  const sceneChanged = b.scene !== prevScene;
+  if (sceneChanged || opts.rerender) {
+    document.querySelectorAll('.scene').forEach(s => s.classList.remove('on'));
+    const el = $('#s-' + b.scene); void el.offsetWidth; el.classList.add('on');
+    S.scene = b.scene;
+  }
+  const fresh = sceneChanged || opts.rerender || idx !== prevBeat;
+  if (b.scene === 'open') enterOpen(b.sub, sceneChanged);
+  if (b.scene === 'story') enterStory();
+  if (b.scene === 'input') enterInput(b.sub, sceneChanged || !!opts.rerender);
+  if (b.scene === 'steps') enterSteps(b.sub, !opts.still);
+  if (b.scene === 'summary') enterSummary();
+  if (b.scene === 'feed') enterFeed();
+  if (b.scene === 'close') enterClose();
+  updateChrome();
+  speak(b);
+  scheduleAuto();
+}
+function next(){ if (S.beat < S.beats.length - 1) show(S.beat + 1); }
+function prev(){ if (S.beat > 0) show(S.beat - 1); }
+
+/* ---------------- autoplay + narration ---------------- */
+let autoT = null, narrDone = true;
+function scheduleAuto(){
+  if (autoT) { autoT.left = -1; S.timers = S.timers.filter(t => t !== autoT); clearTimeout(autoT.id); autoT = null; }
+  if (!S.autoplay || S.beat >= S.beats.length - 1) return;
+  const b = S.beats[S.beat];
+  const tick = () => { if (S.narrate && !narrDone) { autoT = later(tick, 400); return; } next(); };
+  autoT = later(tick, DUR[b.scene] || 6000);
+}
+let audio = null;
+function stopSpeech(){ if (audio) { audio.pause(); audio = null; } if (window.speechSynthesis) speechSynthesis.cancel(); narrDone = true; }
+function speak(b){
+  stopSpeech();
+  if (!S.narrate) return;
+  const lines = CHD.buildNarration(S.action, S.feed, S.lang);
+  const line = lines.find(l => l.id === b.id); if (!line) return;
+  narrDone = false;
+  const man = window.NARRATION_MANIFEST || {};
+  if (man[line.key]) {
+    audio = new Audio('audio/' + man[line.key]);
+    audio.onended = () => { narrDone = true; };
+    audio.onerror = () => { audio = null; tts(line); };
+    audio.play().catch(() => { audio = null; tts(line); });
+  } else tts(line);
+}
+function tts(line){
+  if (!window.speechSynthesis) { narrDone = true; return; }
+  const u = new SpeechSynthesisUtterance(line.text);
+  u.lang = S.lang === 'zh' ? 'zh-CN' : 'en-US'; u.rate = 1.02;
+  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(S.lang === 'zh' ? 'zh' : 'en'));
+  if (vs.length) u.voice = vs.find(v => /Samantha|Daniel|Tingting|Google/.test(v.name)) || vs[0];
+  u.onend = u.onerror = () => { narrDone = true; };
+  speechSynthesis.speak(u);
+}
+function setPaused(p){
+  S.paused = p; document.body.classList.toggle('paused', p);
+  if (p) { pauseTimers(); if (audio) audio.pause(); if (window.speechSynthesis) speechSynthesis.pause(); }
+  else { resumeTimers(); if (audio) audio.play().catch(()=>{}); if (window.speechSynthesis) speechSynthesis.resume(); }
+  updateChrome();
+}
+
+/* ---------------- live ask (/api/ask via serve.js) ---------------- */
+function startAsk(){
+  if (!isHttp) { toast('Live ask needs serve.js (http://localhost:5173/deck/)', 3000); return; }
+  if (S.asking) return;
+  const inputBeat = S.beats.findIndex(b => b.scene === 'input' && b.sub === 0);
+  show(inputBeat);
+  S.asking = true; clearTimers();
+  const box = $('#typed'); box.innerHTML = '<input id="askinput" autocomplete="off" spellcheck="false" placeholder="I want to …">';
+  const inp = $('#askinput'); inp.focus();
+  inp.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Escape') { S.asking = false; show(inputBeat, {rerender:true}); }
+    if (e.key === 'Enter' && inp.value.trim()) submitAsk(inp.value.trim(), inputBeat);
+  });
+}
+async function submitAsk(sentence, inputBeat){
+  $('#typed').textContent = sentence;
+  const sr = $('#searching'); $('#search-st').textContent = L().searchingLive; $('#search-err').textContent = '';
+  $('#domains').innerHTML = `<span class="dom" id="elapsed" style="animation-delay:0s">0s</span>`;
+  sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
+  const t0 = Date.now(); const iv = setInterval(() => { const e = $('#elapsed'); if (e) e.textContent = Math.round((Date.now()-t0)/1000) + 's'; }, 500);
+  let ok = false, msg = '';
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 150000);
+    const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({sentence}), signal: ctl.signal});
+    clearTimeout(to);
+    const j = await r.json().catch(() => ({}));
+    ok = r.ok && j.ok; msg = j.error || '';
+  } catch(e) { msg = e.name === 'AbortError' ? 'timed out' : 'server unreachable'; }
+  clearInterval(iv);
+  const before = S.action;
+  const loaded = ok && await loadAction();
+  if (loaded && S.action !== before) {
+    S.action.query = S.action.query || sentence;
+    buildBeats(); S.asking = false; toast(L().askOk);
+    show(S.beats.findIndex(b => b.scene === 'steps'), {rerender:true});
+  } else {
+    $('#search-err').textContent = L().askFail + (msg ? ' (' + msg + ')' : '');
+    await loadAction(); buildBeats(); S.asking = false;
+    later(() => show(S.beats.findIndex(b => b.scene === 'steps'), {rerender:true}), 2600);
+  }
+}
+
+/* ---------------- keyboard ---------------- */
+document.addEventListener('keydown', e => {
+  if (S.asking || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+  else if (k === ' ') { e.preventDefault(); setPaused(!S.paused); }
+  else if (k === 'a' || k === 'A') { S.autoplay = !S.autoplay; toast('Autoplay ' + (S.autoplay ? 'ON' : 'OFF')); updateChrome(); scheduleAuto(); }
+  else if (k === 'l' || k === 'L') { S.lang = S.lang === 'en' ? 'zh' : 'en'; show(S.beat, {rerender:true, still:true}); }
+  else if (k === 'n' || k === 'N') { S.narrate = !S.narrate; toast('Narration ' + (S.narrate ? 'ON' : 'OFF')); if (S.narrate) speak(S.beats[S.beat]); else stopSpeech(); updateChrome(); }
+  else if (k === '/' || k === '?') { e.preventDefault(); startAsk(); }
+  else if (k === 'Home') show(0);
+  else if (k === 'End') show(S.beats.length - 1);
+  else if (k === 'r' || k === 'R') { reload(true); }
+  else if (k === 'b' || k === 'B') { S.example = S.example === 'hero' ? 'backup' : 'hero'; if (S.example === 'hero') S.action = window.SAMPLE_ACTION, S.actionSrc = 'sample';
+    toast(S.example === 'backup' ? 'Backup example: food truck' : 'Main example'); reloadExample(); }
+});
+document.addEventListener('click', e => { if (e.target.closest('a')) return; });
+
+async function reloadExample(){
+  await loadAction(); buildBeats();
+  const i = S.beats.findIndex(b => b.scene === 'input'); show(Math.max(0, S.beat >= i ? i : S.beat), {rerender:true});
+}
+async function reload(announce){
+  const a = S.action, f = S.feed;
+  await Promise.all([loadAction(), loadFeed()]);
+  if (S.action !== a || S.feed !== f) {
+    const sc = S.beats[S.beat].scene; buildBeats();
+    let idx = S.beat; if (S.beats[idx].scene !== sc) idx = Math.max(0, S.beats.findIndex(b => b.scene === sc));
+    show(idx, {rerender:true, still:true});
+  }
+  if (announce) toast('Data: ' + S.actionSrc.toUpperCase() + ' / feed ' + S.feedSrc.toUpperCase());
+}
+
+/* ---------------- boot ---------------- */
+const H = new URLSearchParams(location.hash.slice(1));   // e.g. #b=6&lang=zh  (debug/presenter jump)
+if (H.get('lang') === 'zh') S.lang = 'zh';
+buildFrags(); buildBeats(); show(+H.get('b') || 0);
+reload(false);
+if (window.speechSynthesis) speechSynthesis.getVoices();
+window.addEventListener('resize', () => { const b = S.beats[S.beat]; if (b.scene === 'steps') fitBox($('#card .right'), 1.5); if (b.scene === 'feed') document.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15)); });
+window.__deck = S; // debug
+})();
+</script>
+</body>
+</html>

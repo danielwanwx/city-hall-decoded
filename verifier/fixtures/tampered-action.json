@@ -1,0 +1,140 @@
+{
+  "query": "I want to build an ADU in my backyard in Costa Mesa",
+  "goal": "Build an ADU in my backyard",
+  "goal_zh": "在我的后院建造一个ADU（附属住宅单元）",
+  "city": "Costa Mesa, CA",
+  "summary_plain": "Check Costa Mesa's ADU rules, then prepare a site plan and apply for your ADU building permit online through TESSA. You may also need fire department review and separate sewer and water approvals before and during construction. No fees are listed in the official sources — check each agency.",
+  "summary_plain_zh": "先了解Costa Mesa的ADU规定，然后准备场地平面图，并通过TESSA在线申请ADU建筑许可。施工前和施工期间，您可能还需要消防部门审查以及单独的污水和供水审批。 官方来源未列明费用——请向各机构确认。",
+  "total_cost_usd": 905,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Check Costa Mesa's local ADU rules",
+      "title_zh": "了解Costa Mesa的本地ADU规定",
+      "agency": "City of Costa Mesa Planning Division",
+      "where": "Review the City's Accessory Dwelling Units (ADU) page on costamesaca.gov",
+      "where_zh": "查看costamesaca.gov上市政府的ADU（附属住宅单元）页面",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "View ADU rules",
+      "action_label_zh": "查看ADU规定",
+      "source_url": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/planning/accessory-dwelling-units-adu",
+      "source_domain": "costamesaca.gov",
+      "quote": "The provisions that are unique to Costa Mesa are the allowable minimum size of 150 square feet, optional parking, and the objective design standards"
+    },
+    {
+      "title": "Confirm state ADU limits that protect you",
+      "title_zh": "了解保护您的州ADU规定",
+      "agency": "California Department of Housing and Community Development (HCD)",
+      "where": "Read the HCD ADU fact sheet online at hcd.ca.gov",
+      "where_zh": "在hcd.ca.gov阅读HCD的ADU情况说明",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "3 to 5 business days",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Read state rules",
+      "action_label_zh": "阅读州规定",
+      "source_url": "https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/adu.pdf",
+      "source_domain": "hcd.ca.gov",
+      "quote": "Generally, jurisdictions must approve ADU applications in residential and mixed-use zones ministerially as provided by state statutes."
+    },
+    {
+      "title": "Prepare your ADU site plan",
+      "title_zh": "准备ADU场地平面图",
+      "agency": "City of Costa Mesa Planning Division",
+      "where": "Prepare the site plan per the Site Plan Review Checklist on the City's Pre-Engineered ADUs page; submit through TESSA",
+      "where_zh": "按照市政府预制ADU页面上的场地平面图审查清单准备，并通过TESSA提交",
+      "bring": [
+        "Property address and Assessor’s Parcel Number (APN)",
+        "Proposed ADU location on the property, clearly marked and dimensioned",
+        "Setbacks from property lines, main dwelling, and other structures",
+        "Soils report (if the ADU is greater than 800 square feet)",
+        "Energy Title-24 Report"
+      ],
+      "bring_zh": [
+        "Property address and Assessor’s Parcel Number (APN)",
+        "Proposed ADU location on the property, clearly marked and dimensioned",
+        "Setbacks from property lines, main dwelling, and other structures",
+        "Soils report (if the ADU is greater than 800 square feet)",
+        "Energy Title-24 Report"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "See site plan checklist",
+      "action_label_zh": "查看场地平面图清单",
+      "source_url": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/planning/accessory-dwelling-units-adu/pre-engineered-adus",
+      "source_domain": "costamesaca.gov",
+      "quote": "Plans must be submitted 30 days before opening and the fee is $500."
+    },
+    {
+      "title": "Apply for your ADU building permit in TESSA",
+      "title_zh": "在TESSA申请ADU建筑许可",
+      "agency": "City of Costa Mesa Building Safety",
+      "where": "Online through the TESSA portal (permits.costamesaca.gov); choose Accessory Dwelling Unit (ADU) - New Construction",
+      "where_zh": "通过TESSA在线门户（permits.costamesaca.gov）申请；选择Accessory Dwelling Unit (ADU) - New Construction",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply in TESSA",
+      "action_label_zh": "在TESSA申请",
+      "source_url": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/building-safety/permit-types-submittal-requirements/building-permits",
+      "source_domain": "costamesaca.gov",
+      "quote": "All application information must be entered directly in TESSA. Paper forms or references to paper applications will be ignored, and incomplete applications will be returned."
+    },
+    {
+      "title": "Check if the fire department needs to review your plans",
+      "title_zh": "确认是否需要消防部门审查图纸",
+      "agency": "Orange County Fire Authority (OCFA)",
+      "where": "Submit building plans online at the OCFA Public Services Portal, or call 714-573-6100 for help",
+      "where_zh": "通过OCFA公共服务门户在线提交建筑图纸，或致电714-573-6100寻求协助",
+      "bring": [
+        "Plan Submittal Form (Residential Projects) to determine whether OCFA review is required"
+      ],
+      "bring_zh": [
+        "住宅项目的Plan Submittal Form，用于确定是否需要OCFA审查"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Open OCFA portal",
+      "action_label_zh": "打开OCFA门户",
+      "source_url": "https://ocfa.org/about-us/departments/community-risk-reduction/planning-development-services",
+      "source_domain": "ocfa.org",
+      "quote": "ADU: ADU on the same property as a house that already has fire sprinklers or a house that will have fire sprinklers added as a part of this project"
+    },
+    {
+      "title": "Get sewer and water approvals",
+      "title_zh": "办理污水和供水审批",
+      "agency": "Costa Mesa Sanitary District; Mesa Water/Irvine Water District",
+      "where": "Submit the sewer permit to Costa Mesa Sanitary District and the water improvement plan to Mesa Water/Irvine Water District",
+      "where_zh": "向Costa Mesa Sanitary District提交污水许可，向Mesa Water/Irvine Water District提交供水改善计划",
+      "bring": [
+        "Sewer Permit",
+        "Water Improvement Plan"
+      ],
+      "bring_zh": [
+        "Sewer Permit",
+        "Water Improvement Plan"
+      ],
+      "fee_usd": 125,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Submit utility permits",
+      "action_label_zh": "提交公用事业许可",
+      "source_url": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/planning/accessory-dwelling-units-adu/pre-engineered-adus",
+      "source_domain": "costamesaca.gov",
+      "quote": "Sewer Permit – Submit to Costa Mesa Sanitary District"
+    }
+  ],
+  "verified_steps": 6,
+  "generated_at": "2026-12-12T18:47:14.545Z",
+  "mode": "live"
+}

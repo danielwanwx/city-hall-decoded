@@ -1,0 +1,129 @@
+{
+  "goal_en": "Open a food truck in Irvine, CA",
+  "goal_zh": "在加州尔湾开一家餐车",
+  "city": "Irvine, CA",
+  "total_cost": "$780+",
+  "total_cost_label_en": "Listed fees; 5 step(s) have unlisted fees",
+  "total_cost_label_zh": "已列明费用；另有 5 个步骤费用未列明",
+  "total_time_en": "Varies by agency — see each step",
+  "total_time_zh": "各机构时间不同——请参见各步骤",
+  "steps": [
+    {
+      "title_en": "Confirm zoning with the City of Irvine Planning Team",
+      "title_zh": "向尔湾市规划部门确认分区规定",
+      "agency": "City of Irvine Planning Team",
+      "where_en": "Call 949-724-6308 or email planning@cityofirvine.org",
+      "where_zh": "致电 949-724-6308 或发送电子邮件至 planning@cityofirvine.org",
+      "bring_en": [],
+      "bring_zh": [],
+      "cost": "Not listed — confirm with City of Irvine Planning Team",
+      "wait_en": "Not listed — confirm with City of Irvine Planning Team",
+      "wait_zh": "未列明 — 请向 City of Irvine Planning Team 确认",
+      "quote": "The \"Zoning First\" Check: Contact our Planning Team at 949-724-6308 or planning@cityofirvine.org. They will confirm if your business is \"good to go\" at your chosen address.",
+      "source": "cityofirvine.gov",
+      "source_url": "https://cityofirvine.gov/sites/default/files/irvine/repository/business-license-application-checklist.pdf"
+    },
+    {
+      "title_en": "Get a California seller's permit",
+      "title_zh": "申请加州卖家许可证",
+      "agency": "California Department of Tax and Fee Administration (CDTFA)",
+      "where_en": "Register online through CDTFA Online Services (cdtfa.ca.gov), or call the Customer Service Center at 1-800-400-7115",
+      "where_zh": "通过 CDTFA 在线服务 (cdtfa.ca.gov) 在线注册，或致电客服中心 1-800-400-7115",
+      "bring_en": [],
+      "bring_zh": [],
+      "cost": "Not listed — confirm with California Department of Tax and Fee Administration (CDTFA)",
+      "wait_en": "Not listed — confirm with California Department of Tax and Fee Administration (CDTFA)",
+      "wait_zh": "未列明 — 请向 California Department of Tax and Fee Administration (CDTFA) 确认",
+      "quote": "Making sales of merchandise, goods, or other items in California without first getting a seller's permit violates the law and subjects you to fines and penalties.",
+      "source": "cdtfa.ca.gov",
+      "source_url": "https://cdtfa.ca.gov/formspubs/pub107"
+    },
+    {
+      "title_en": "Submit food truck plans to Orange County Environmental Health for plan check",
+      "title_zh": "向橙县环境卫生部门提交餐车图纸进行审核",
+      "agency": "County of Orange Health Care Agency, Environmental Health",
+      "where_en": "1241 E. Dyer Road, Suite 120, Santa Ana, CA 92705; plan submittal hours 8:00 a.m. to 3:30 p.m.; phone (714) 433-6416",
+      "where_zh": "1241 E. Dyer Road, Suite 120, Santa Ana, CA 92705；图纸提交时间为上午8:00至下午3:30；电话 (714) 433-6416",
+      "bring_en": [
+        "Two (2) copies of detailed plans/blueprints and specifications",
+        "Menu",
+        "Plumbing diagram and equipment specifications",
+        "Approval insignia by California Department of Housing and Community Development (HCD) for occupied vehicle with power, gas or electrical",
+        "Commissary agreement letter (must be submitted prior to issuance of a permit)"
+      ],
+      "bring_zh": [
+        "两(2)份详细的图纸/蓝图和规格说明",
+        "菜单",
+        "管道图和设备规格",
+        "加州住房与社区发展部(HCD)对带电力、燃气或电气的载人车辆出具的批准标志",
+        "共用厨房(commissary)协议函(须在发放许可证前提交)"
+      ],
+      "cost": "Not listed — confirm with County of Orange Health Care Agency, Environmental Health",
+      "wait_en": "Not listed — confirm with County of Orange Health Care Agency, Environmental Health",
+      "wait_zh": "未列明 — 请向 County of Orange Health Care Agency, Environmental Health 确认",
+      "quote": "Before beginning any construction or remodeling you must submit two (2) copies of detailed plans/blueprints and specifications to the Environmental Health office (see below for plan specifics).",
+      "source": "ochealthinfo.com",
+      "source_url": "https://www.ochealthinfo.com/sites/hca/files/import/data/files/14073.pdf"
+    },
+    {
+      "title_en": "Pay the Orange County mobile food facility health permit fee (category: Unpackaged Potentially Hazardous Food Mobile Food Facilities) and pass inspection",
+      "title_zh": "缴纳橙县流动食品设施卫生许可费(类别：未包装的潜在危险食品流动食品设施)并通过检查",
+      "agency": "Orange County Health Care Agency, Environmental Health Division",
+      "where_en": "1241 E. Dyer Road, Suite 120, Santa Ana, CA 92705; phone 714-433-6416",
+      "where_zh": "1241 E. Dyer Road, Suite 120, Santa Ana, CA 92705；电话 714-433-6416",
+      "bring_en": [],
+      "bring_zh": [],
+      "cost": "$780 (effective until 6/30/2027)",
+      "wait_en": "Not listed — confirm with Orange County Health Care Agency, Environmental Health Division",
+      "wait_zh": "未列明 — 请向 Orange County Health Care Agency, Environmental Health Division 确认",
+      "quote": "Unpackaged Potentially Hazardous Food Mobile Food Facilities $696 $744 $765 $780",
+      "source": "ochealthinfo.com",
+      "source_url": "https://www.ochealthinfo.com/sites/healthcare/files/2024-05/Fee_Schedule-Food_Pool_and_Special_Services.pdf"
+    },
+    {
+      "title_en": "Get California Food Handler Cards for paid food handlers",
+      "title_zh": "为有薪食品从业人员办理加州食品从业人员卡",
+      "agency": "Orange County Health Care Agency (card from an ANSI-accredited training provider)",
+      "where_en": "Online or in-person course from an ANSI ASTM 2659E accredited food handler training program; questions: 714-433-6000",
+      "where_zh": "通过 ANSI ASTM 2659E 认可的食品从业人员培训机构（可在线）；咨询电话：714-433-6000",
+      "bring_en": [],
+      "bring_zh": [],
+      "cost": "Not listed — confirm with Orange County Health Care Agency (card from an ANSI-accredited training provider)",
+      "wait_en": "Not listed — confirm with Orange County Health Care Agency (card from an ANSI-accredited training provider)",
+      "wait_zh": "未列明 — 请向 Orange County Health Care Agency (card from an ANSI-accredited training provider) 确认",
+      "quote": "Paid employees in a food facility or mobile food facility (catering or produce trucks, carts, etc.) involved in the preparation, storage, or service of food need a valid food handler card. Food handlers must obtain a Food Handler Card within 30 days after the date of hire.",
+      "source": "ochealthinfo.com",
+      "source_url": "https://www.ochealthinfo.com/about-hca/public-health-services/environmental-health-division/environment-food-safety/food-1"
+    },
+    {
+      "title_en": "Apply online for the City of Irvine business license",
+      "title_zh": "在线申请尔湾市营业执照",
+      "agency": "City of Irvine Community Development",
+      "where_en": "Online Business License Application; help at 949-724-7128 or businesslicense@cityofirvine.org, or in person at the Community Development Assistance Center at City Hall, Monday through Friday, 8 a.m. – 5 p.m. (Closed 12–1 p.m.)",
+      "where_zh": "在线营业执照申请；协助请致电 949-724-7128 或发邮件至 businesslicense@cityofirvine.org，或亲临市政厅社区发展援助中心，周一至周五上午8点至下午5点（中午12–1点关闭）",
+      "bring_en": [
+        "Digital copy of any required State of California license",
+        "Federal Employer Identification Number (EIN)",
+        "OC Health permit",
+        "CDTFA seller's permit number",
+        "DBA registration with the OC Clerk-Recorder, if your business name differs from your own",
+        "IRS Determination Letter, if a 501(c)(3) non-profit"
+      ],
+      "bring_zh": [
+        "任何所需加州执照的电子副本",
+        "联邦雇主识别号(EIN)",
+        "橙县卫生许可证",
+        "CDTFA 卖家许可证号码",
+        "如企业名称与本人姓名不同，需在橙县书记官-登记处(OC Clerk-Recorder)注册 DBA",
+        "如为501(c)(3)非营利组织，需提供IRS认定函"
+      ],
+      "cost": "Not listed — confirm with City of Irvine Community Development",
+      "wait_en": "Not listed — confirm with City of Irvine Community Development",
+      "wait_zh": "未列明 — 请向 City of Irvine Community Development 确认",
+      "quote": "Apply Online: Complete the Online Business License Application and submit with confidence.",
+      "source": "cityofirvine.gov",
+      "source_url": "https://cityofirvine.gov/sites/default/files/irvine/repository/business-license-application-checklist.pdf"
+    }
+  ],
+  "verified": "6 / 6"
+}

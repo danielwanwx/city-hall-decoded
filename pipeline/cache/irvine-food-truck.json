@@ -1,0 +1,153 @@
+{
+  "query": "I want to open a food truck in Irvine",
+  "goal": "Open a food truck",
+  "goal_zh": "开一家餐车",
+  "city": "Irvine, CA",
+  "summary_plain": "Check zoning with the City of Irvine, get your state seller's permit and Orange County health permit, then get your City business license. Make sure your food workers have food handler cards and plan for the fire inspection. Listed fees total $858.37, plus fees not listed.",
+  "summary_plain_zh": "先向尔湾市确认分区，办理州销售许可证和奥兰治县卫生许可，再申请市营业执照。确保食品从业人员持有食品处理员卡，并安排消防检查。 已列明费用合计 $858.37，另有未列明费用。",
+  "total_cost_usd": 858.37,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Verify zoning with Irvine Planning",
+      "title_zh": "向尔湾规划部门确认分区",
+      "agency": "City of Irvine Planning Team",
+      "where": "Call 949-724-6308 or email planning@cityofirvine.org",
+      "where_zh": "致电 949-724-6308 或发邮件至 planning@cityofirvine.org",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Contact Planning",
+      "action_label_zh": "联系规划部门",
+      "source_url": "https://cityofirvine.gov/community-development/business-licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Step 0: Verify Zoning — If you plan to locate your business in Irvine, contact the Planning Team at 949-724-6308 or planning@cityofirvine.org (Open in new window) to discuss zoning requirements."
+    },
+    {
+      "title": "Get a seller's permit",
+      "title_zh": "办理销售许可证",
+      "agency": "CA Dept. of Tax and Fee Administration (CDTFA)",
+      "where": "Register online at www.cdtfa.ca.gov or in person at any CDTFA office",
+      "where_zh": "在 www.cdtfa.ca.gov 在线注册，或到任何 CDTFA 办公室办理",
+      "bring": [
+        "Driver license number",
+        "Social security number (or substitute documents)",
+        "Bank account details and estimated income"
+      ],
+      "bring_zh": [
+        "驾照号码",
+        "社会安全号码（或替代文件）",
+        "银行账户信息和预计收入"
+      ],
+      "fee_usd": 0,
+      "wait": "We may be able to issue your permit the same day.",
+      "wait_zh": "可能当天发证",
+      "action_label": "Register online",
+      "action_label_zh": "在线注册",
+      "source_url": "https://cdtfa.ca.gov/formspubs/pub107/applying-for-a-sellers-permit.htm",
+      "source_domain": "cdtfa.ca.gov",
+      "quote": "There is no charge for a seller's permit. However, depending on your type of business and expected taxable sales, we may ask you for a security deposit. We may be able to issue your permit the same day."
+    },
+    {
+      "title": "Get an Orange County health permit for your truck",
+      "title_zh": "办理奥兰治县餐车卫生许可",
+      "agency": "OC Health Care Agency, Environmental Health",
+      "where": "Call 714-433-6416 to ask how to get a health permit in Orange County",
+      "where_zh": "致电 714-433-6416 咨询如何办理奥兰治县卫生许可",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": 780,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Call Environmental Health",
+      "action_label_zh": "致电环境卫生部门",
+      "source_url": "https://www.ochealthinfo.com/sites/healthcare/files/2024-05/Fee_Schedule-Food_Pool_and_Special_Services.pdf",
+      "source_domain": "ochealthinfo.com",
+      "quote": "Unpackaged Potentially Hazardous Food Mobile Food Facilities $696 $744 $765 $780"
+    },
+    {
+      "title": "Use an approved commissary",
+      "title_zh": "使用经批准的备餐厨房",
+      "agency": "OC Health Care Agency, Environmental Health",
+      "where": "Contact Environmental Health at 714-433-6416",
+      "where_zh": "联系环境卫生部门 714-433-6416",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Call 714-433-6416",
+      "action_label_zh": "致电 714-433-6416",
+      "source_url": "https://www.ochealthinfo.com/food/mobile",
+      "source_domain": "ochealthinfo.com",
+      "quote": "Orange County MFF operators must use a commissary approved by Orange County."
+    },
+    {
+      "title": "Get food handler cards for paid staff",
+      "title_zh": "为受薪员工办理食品处理员卡",
+      "agency": "OC Health Care Agency, Environmental Health",
+      "where": "Take an ANSI-accredited food handler course, which can be online",
+      "where_zh": "参加经 ANSI 认证的食品处理员课程，可在线学习",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Find a training course",
+      "action_label_zh": "查找培训课程",
+      "source_url": "https://www.ochealthinfo.com/about-hca/public-health-services/environmental-health-division/environment-food-safety/food-1",
+      "source_domain": "ochealthinfo.com",
+      "quote": "Food handlers must obtain a Food Handler Card within 30 days after the date of hire."
+    },
+    {
+      "title": "Apply for your Irvine business license",
+      "title_zh": "申请尔湾市营业执照",
+      "agency": "City of Irvine Community Development",
+      "where": "Apply online through the PRISM portal (prism.cityofirvine.gov)",
+      "where_zh": "通过 PRISM 在线平台申请 (prism.cityofirvine.gov)",
+      "bring": [
+        "Federal EIN",
+        "State professional licenses, if required (PDF or photo)"
+      ],
+      "bring_zh": [
+        "联邦雇主识别号 (EIN)",
+        "如需要，州专业执照（PDF 或照片）"
+      ],
+      "fee_usd": 78.37,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply online",
+      "action_label_zh": "在线申请",
+      "source_url": "https://cityofirvine.gov/community-development/business-licensing",
+      "source_domain": "cityofirvine.gov",
+      "quote": "Small Teams (< 10 Employees) | $78.37 | $78.37"
+    },
+    {
+      "title": "Request your fire clearance inspection",
+      "title_zh": "申请消防许可检查",
+      "agency": "Orange County Fire Authority (OCFA)",
+      "where": "Online customer portal: set up an account and click Request a Fire Clearance",
+      "where_zh": "在线客户平台：注册账户后点击“Request a Fire Clearance”",
+      "bring": [
+        "Form 850 from the licensing agency"
+      ],
+      "bring_zh": [
+        "发证机构提供的 850 表格"
+      ],
+      "fee_usd": 0,
+      "wait": "Request your inspection at least two weeks in advance.",
+      "wait_zh": "至少提前两周申请检查",
+      "action_label": "Request inspection",
+      "action_label_zh": "申请检查",
+      "source_url": "https://ocfa.org/about-us/departments/community-risk-reduction/prevention-field-services",
+      "source_domain": "ocfa.org",
+      "quote": "By state law, the final fire clearance inspection is exempt from fees."
+    }
+  ],
+  "verified_steps": 7,
+  "generated_at": "2026-12-12T18:58:59.160Z",
+  "mode": "cached"
+}

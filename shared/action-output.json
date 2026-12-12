@@ -1,0 +1,136 @@
+{
+  "query": "Help my 78-year-old mother get a disabled parking placard in California",
+  "goal": "Get a disabled parking placard for a 78-year-old",
+  "goal_zh": "为一位78岁的老人办理残障停车牌",
+  "city": "Irvine, CA",
+  "summary_plain": "Check that your mother qualifies, get her doctor to sign the DMV application, and send it in with proof of her name and birth date. DMV then mails the placard, which only she may use. Listed fees: $0 (no charge), plus fees not listed.",
+  "summary_plain_zh": "先确认您的母亲符合资格,请医生在DMV申请表上签字,再连同姓名和出生日期证明一起提交。DMV会邮寄停车牌,只有她本人可以使用。 已列明费用：$0（免费），另有未列明费用。",
+  "total_cost_usd": 0,
+  "total_time": "Varies by agency — check each step",
+  "total_time_zh": "因机构而异——请查看每个步骤",
+  "steps": [
+    {
+      "title": "Check that she qualifies for a placard",
+      "title_zh": "确认她是否符合申请资格",
+      "agency": "California DMV",
+      "where": "Read the eligibility rules on the DMV disabled person parking placards page (dmv.ca.gov)",
+      "where_zh": "在DMV网站(dmv.ca.gov)的残障停车牌页面查看资格要求",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Check eligibility",
+      "action_label_zh": "查看资格",
+      "source_url": "https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/disabled-person-parking-placards-plates",
+      "source_domain": "dmv.ca.gov",
+      "quote": "You are unable to move without the aid of an assistive device."
+    },
+    {
+      "title": "Get her medical provider to certify the disability",
+      "title_zh": "请医疗服务人员证明残障情况",
+      "agency": "California DMV",
+      "where": "Complete the REG 195 form, then have a licensed medical provider complete and sign the Medical Provider's Certification of Disability section",
+      "where_zh": "填写REG 195表格,请有执照的医疗服务人员填写并签署医疗证明部分",
+      "bring": [
+        "Application for Disabled Person Placard or Plates (REG 195)"
+      ],
+      "bring_zh": [
+        "残障人士停车牌或车牌申请表 (REG 195)"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Download REG 195",
+      "action_label_zh": "下载REG 195表格",
+      "source_url": "https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/disabled-person-parking-placards-plates",
+      "source_domain": "dmv.ca.gov",
+      "quote": "A licensed physician, surgeon, physician assistant, nurse practitioner, or certified nurse mid-wife that has knowledge of the disease and/or disability must complete and sign the Medical Provider’s Certification of Disability section of your application REG 195 (PDF)."
+    },
+    {
+      "title": "Gather proof of her legal name and birth date",
+      "title_zh": "准备她的法定姓名和出生日期证明",
+      "agency": "California DMV",
+      "where": "Make a copy of a valid driver license or ID card, or another document accepted by DMV, to submit with the application",
+      "where_zh": "复印有效的驾照或身份证,或DMV接受的其他文件,随申请一起提交",
+      "bring": [
+        "Copy of a valid driver license or ID card, or another acceptable proof of legal name and date of birth"
+      ],
+      "bring_zh": [
+        "有效驾照或身份证的复印件,或其他可接受的姓名和出生日期证明"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "See accepted documents",
+      "action_label_zh": "查看可接受文件",
+      "source_url": "https://www.dmv.ca.gov/portal/uploads/2024/07/REG-195-R11-2023-AS-WWW-002.pdf",
+      "source_domain": "dmv.ca.gov",
+      "quote": "California law requires applicants to provide a copy of proof of their legal name and date of birth. A valid driver license (DL) or identification (ID) card is acceptable"
+    },
+    {
+      "title": "Apply online for the permanent placard",
+      "title_zh": "在线申请永久停车牌",
+      "agency": "California DMV",
+      "where": "Online through the DMV Disabled Person Parking Placard Application; upload the signed REG 195 and proof of name and birth date. You can also apply by mail or in office.",
+      "where_zh": "通过DMV残障停车牌在线申请,上传已签字的REG 195表和姓名及出生日期证明。也可邮寄或到办事处申请。",
+      "bring": [
+        "Completed REG 195 signed by medical provider",
+        "State-issued driver's license or ID card, U.S. birth certificate, or valid U.S. passport or passport card"
+      ],
+      "bring_zh": [
+        "医疗服务人员已签字的REG 195表",
+        "州颁发的驾照或身份证、美国出生证明,或有效的美国护照或护照卡"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Apply online",
+      "action_label_zh": "在线申请",
+      "source_url": "https://www.dmv.ca.gov/portal/dmv-virtual-office/dpp-application",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Have a completed Application for Disabled Person Placard or Plates (REG 195) (PDF), signed by your medical provider. You will be asked to upload it in the online application process."
+    },
+    {
+      "title": "Choose the permanent placard (no fee)",
+      "title_zh": "选择永久停车牌(免费)",
+      "agency": "California DMV",
+      "where": "Check the Permanent DP Parking Placard box in Section 2 of the REG 195",
+      "where_zh": "在REG 195表第2部分勾选永久残障停车牌",
+      "bring": [],
+      "bring_zh": [],
+      "fee_usd": 0,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Fill out Section 2",
+      "action_label_zh": "填写第2部分",
+      "source_url": "https://www.dmv.ca.gov/portal/uploads/2020/12/reg195.pdf",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Permanent DP Parking Placard (No Fee) Disabled Person License Plates (No Fee), see Section 3."
+    },
+    {
+      "title": "Keep the ID card with her and use the placard correctly",
+      "title_zh": "随身携带身份卡并正确使用停车牌",
+      "agency": "California DMV",
+      "where": "After the placard arrives, keep the placard ID card with her whenever the placard is in use",
+      "where_zh": "收到停车牌后,使用停车牌时须随身携带停车牌身份卡",
+      "bring": [
+        "Placard ID card"
+      ],
+      "bring_zh": [
+        "停车牌身份卡"
+      ],
+      "fee_usd": null,
+      "wait": "Check official source",
+      "wait_zh": "请查看官方来源",
+      "action_label": "Read use rules",
+      "action_label_zh": "查看使用规则",
+      "source_url": "https://www.dmv.ca.gov/portal/uploads/2024/07/REG-195-R11-2023-AS-WWW-002.pdf",
+      "source_domain": "dmv.ca.gov",
+      "quote": "Your DP placard cannot be loaned to anyone, including family members or friends, even if that person is also disabled. (CVC §4461)"
+    }
+  ],
+  "verified_steps": 6,
+  "generated_at": "2026-12-12T18:59:58.452Z",
+  "mode": "cached"
+}
