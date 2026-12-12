@@ -363,6 +363,10 @@ body.present .fc{--c:var(--accent)}
 .chip:hover{background:rgba(91,155,255,.18);border-color:var(--accent-lt)}
 #searching{height:auto;min-height:calc(var(--u)*8)}
 #searching .err{font-size:calc(var(--u)*1.5)}
+/* notices slide = lead-in to the QR: what the city is posting now + the ask */
+#s-feed h2{display:flex;align-items:baseline;gap:calc(var(--u)*1.5)}
+#s-feed h2 .cta{margin-left:auto;font-style:normal;font-size:calc(var(--u)*1.9);font-weight:800;letter-spacing:0;color:var(--accent-lt);white-space:nowrap}
+.quote mark.qk{background:#FFF1A8;color:var(--ink);font-weight:800;padding:.02em .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style>
 </head>
 <body class="present">
@@ -471,7 +475,7 @@ const UI = {
     allFees: 'All fees found in official sources.',
     totalTime: 'Total time', verifiedK: 'Verified',
     verifiedSm: (n, t) => `${n} of ${t} steps verified against official sources`,
-    feedH: 'Notices that find Rose', feedSub: 'plain language · read aloud (N) · sourced',
+    feedH: 'Happening in Irvine right now', feedCta: 'Want these in your inbox?', feedSub: 'plain language · read aloud (N) · sourced',
     types: {event:'Event', alert:'Alert', deadline:'Deadline', road:'Road'},
     why: 'Why it matters:', more: 'More', less: 'Close', listen: 'Listen', stop: 'Stop',
     close1: 'Government, <em>translated.</em>', close2: 'A caseworker in every resident’s pocket.',
@@ -505,7 +509,7 @@ const UI = {
     allFees: '所有费用均来自官方来源。',
     totalTime: '总时间', verifiedK: '已核实',
     verifiedSm: (n, t) => `${t} 个步骤中 ${n} 个已与官方来源核实`,
-    feedH: '主动找到罗丝的通知', feedSub: '白话 · 语音朗读 (N) · 有出处',
+    feedH: '尔湾此刻正在发生', feedCta: '想直接收到这些通知吗？', feedSub: '白话 · 语音朗读 (N) · 有出处',
     types: {event:'活动', alert:'警示', deadline:'截止', road:'道路'},
     why: '为什么重要：', more: '更多', less: '收起', listen: '收听', stop: '停止',
     close1: '政府，<em>翻译成你的语言。</em>', close2: '每位居民口袋里的个案助理。',
@@ -559,10 +563,10 @@ async function loadFeed(){
 
 /* ---------------- beats ---------------- */
 function buildBeats(){
-  // live-first: title → story → Ask → (answer: only after a live answer, or R / B backups) → register QR → inbox → close
+  // live-first: title → story → Ask → (answer: only after a live answer, or R / B backups) → what the city is posting now → register QR → inbox → close
   const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'input',sub:0,id:'input-0'}];
   if (S.answerReady) { S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i})); b.push({scene:'summary',sub:0,id:'summary'}); }
-  b.push(...(S.qr && !AUD ? [{scene:'qr',sub:0,id:'qr'}] : [{scene:'register',sub:0,id:'register'}]),{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
+  b.push({scene:'feed',sub:0,id:'feed'}, ...(S.qr && !AUD ? [{scene:'qr',sub:0,id:'qr'}] : [{scene:'register',sub:0,id:'register'}]),{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
   S.beats = b;
 }
 const DUR = {input:36e5, qr:15000, register:15000, inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
@@ -698,7 +702,7 @@ function enterSteps(i, animate){
       </div>
       <div class="cta-row reveal" style="animation-delay:.8s">
         <a class="btn" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(P(s,'action_label') || 'Open source')} →</a>
-        <div class="quote"><q>${esc(s.quote)}</q><a class="src" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(s.source_url)}</a></div>
+        <div class="quote"><q>${markQuote(s)}</q><a class="src" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(s.source_url)}</a></div>
       </div>
     </div>`;
   card.onclick = e => { if (e.target.closest('a')) return; card.classList.toggle('peek'); fitBox(card.querySelector('.right'), 1.5); };
@@ -744,6 +748,42 @@ async function pollVoice(id, tCard){
     await new Promise(r => setTimeout(r, 1000));
   }
 }
+/* verified quote: highlight the phrase that proves the step (shared words with the step, fee, form code, agency);
+   fallback: numbers and dates. Works on any step JSON (live or cached); output is HTML-escaped. */
+const QSTOP = new Set('a an the and or of to for in on at by with your you she her his their is are be if that this from as it its any all can may must will per'.split(' '));
+function markQuote(s){
+  const q = String(s.quote || ''); if (!q) return '';
+  const low = q.toLowerCase(), ranges = [];
+  const addAll = (re) => { let m; re.lastIndex = 0; while ((m = re.exec(q))) { if (!m[0].trim()) { re.lastIndex++; continue; } ranges.push([m.index, m.index + m[0].length, re.prio || 1]); } };
+  const lit = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // 1) longest shared word run (>= 2 words, at least one content word) between the quote and the step's own fields
+  const src = [s.title, s.where, s.wait, ...(Array.isArray(s.bring) ? s.bring : [])].filter(Boolean).join(' | ').toLowerCase();
+  const words = [...q.matchAll(/[A-Za-z0-9$][A-Za-z0-9$'’.,-]*/g)].map(m => ({ w: m[0].toLowerCase().replace(/[.,]+$/, ''), i: m.index, e: m.index + m[0].replace(/[.,]+$/, '').length }));
+  let best = null;
+  for (let i = 0; i < words.length; i++) for (let j = i + 1; j < Math.min(words.length, i + 9); j++) {
+    const run = words.slice(i, j + 1), phrase = run.map(x => x.w).join(' ');
+    if (!src.includes(phrase)) break;
+    let a = 0, z = run.length - 1; while (a <= z && QSTOP.has(run[a].w)) a++; while (z >= a && QSTOP.has(run[z].w)) z--;   // trim filler words
+    const core = run.slice(a, z + 1);
+    if (core.length && core.some(x => !QSTOP.has(x.w) && x.w.length >= 4) && (core.length >= 2 || core[0].w.length >= 6) && (!best || core.length > best.n)) best = { n: core.length, a: core[0].i, b: core[core.length - 1].e };
+  }
+  if (best) ranges.push([best.a, best.b, 3]);
+  // numbers the step itself states (deadlines, counts) are the strongest proof: "30 days", "1,500 people"
+  const stepNums = new Set(([s.title, s.wait].filter(Boolean).join(' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, '')));
+  stepNums.forEach(n => { if (n.length) { const re = new RegExp('\\b' + lit(Number(n).toLocaleString('en-US')).replace(/,/g, ',?') + '(?:\\.\\d+)?\\s+(?:business\\s+|calendar\\s+)?(?:days?|weeks?|months?|years?|hours?|minutes?)\\b', 'g'); re.prio = 4; let m; while ((m = re.exec(q))) ranges.push([m.index, m.index + m[0].length, 4]); } });
+  // 2) exact facts: fee amount, form codes, agency name / acronym
+  if (typeof s.fee_usd === 'number' && s.fee_usd > 0) { const n = s.fee_usd.toLocaleString('en-US'); addAll(new RegExp('\\$\\s?' + lit(n) + '(?:\\.\\d{2})?|\\b' + lit(String(s.fee_usd)) + '(?:\\.\\d{2})?\\s?(?:dollars)?\\b', 'g')); }
+  addAll(/\b[A-Z]{2,5}[- ]?\d{1,4}[A-Z]?\b/g);
+  const ag = String(s.agency || ''); const acr = (ag.match(/\b[A-Z]{2,6}\b/g) || []);
+  [ag, ...acr].filter(t => t && t.length >= 2 && low.includes(t.toLowerCase())).forEach(t => addAll(new RegExp(lit(t), 'gi')));
+  // 3) fallback: numbers and dates
+  if (!ranges.length) addAll(/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{1,2}(?:,\s*\d{4})?|\$\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?(?:\s?(?:days?|weeks?|months?|years?|hours?|business days|%))?/gi);
+  // keep the strongest few, merge overlaps, render
+  const pick = ranges.sort((a, b) => b[2] - a[2] || (b[1] - b[0]) - (a[1] - a[0])).slice(0, 3).sort((a, b) => a[0] - b[0]);
+  const merged = []; for (const r of pick) { const l = merged[merged.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else merged.push([r[0], r[1]]); }
+  let out = '', at = 0; for (const [a, b] of merged) { out += esc(q.slice(at, a)) + '<mark class="qk">' + esc(q.slice(a, b)) + '</mark>'; at = b; }
+  return out + esc(q.slice(at));
+}
 /* shrink font scale until content fits (never hide quote/url) */
 function fitBox(el, max){
   let fs = max || 1; el.style.setProperty('--fs', fs);
@@ -777,7 +817,7 @@ function enterSummary(){
 
 /* ---------------- scene: feed ---------------- */
 function enterFeed(){
-  $('#feed-h').innerHTML = `${esc(L().feedH)}<span>${esc(L().feedSub)} · ${esc(S.feed.city || '')}</span>`;
+  $('#feed-h').innerHTML = `${esc(L().feedH)}<span>${esc(L().feedSub)} · ${esc(S.feed.city || '')}</span><em class="cta">${esc(L().feedCta)} →</em>`;
   const items = S.feed.items.slice(0, 6);
   const g = $('#feedgrid'); g.style.setProperty('--cols', items.length <= 4 ? Math.max(2, items.length) : 3);
   g.style.gridTemplateRows = items.length > 3 ? '1fr 1fr' : '1fr';
