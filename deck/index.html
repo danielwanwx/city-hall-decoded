@@ -398,6 +398,22 @@ body #stage #card.glass .sv-voices .listen{font-size:1.05em;font-weight:650;colo
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 body #stage #card.glass .sv-voices .listen.on{background:#fff;color:#0A1C36;border-color:#fff}
 body #stage #card.glass .sv-voices .listen.wait{background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.14)}
+
+/* step card motion: entrance fade + 12px rise (400ms), highlight sweep (600ms, +300ms), watermark crossfade */
+@keyframes gIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes wmIn{from{opacity:0}to{opacity:1}} @keyframes wmOut{from{opacity:1}to{opacity:0}}
+@keyframes qSweep{from{background-size:0% 100%;color:rgba(255,255,255,.9)}to{background-size:100% 100%;color:#0A1C36}}
+body #stage #card.glass .reveal{animation:none!important;opacity:1!important;transform:none!important}
+body #stage #card.glass.enter{animation:gIn .4s ease-out both}
+body #stage #card.glass.step .right{animation:gIn .4s ease-out both}
+body #stage #card.glass .wm.in{animation:wmIn .5s ease both}
+body #stage #card.glass .wm.out{animation:wmOut .5s ease both}
+body #stage #card.glass .quote mark.qk{background:linear-gradient(rgba(255,221,102,.95),rgba(255,221,102,.95)) no-repeat 0 0/100% 100%}
+body #stage #card.glass.enter .quote mark.qk,body #stage #card.glass.step .quote mark.qk{animation:qSweep .6s ease-out .3s both}
+@media (prefers-reduced-motion: reduce){
+  body #stage #card.glass,body #stage #card.glass .right,body #stage #card.glass .wm,body #stage #card.glass .quote mark.qk{animation:none!important}
+  body #stage #card.glass .wm.out{display:none}
+}
 </style>
 </head>
 <body class="present">
@@ -721,9 +737,12 @@ function enterSteps(i, animate){
   const say = [dot(where), fee].filter(Boolean).join(' ');
   const stepLbl = zh ? `${L().step} ${i+1} 步 / 共 ${n} 步` : `${L().step} ${i+1} ${L().of} ${n}`;
   const card = $('#card'); card.classList.add('glass');
-  card.classList.remove('anim'); void card.offsetWidth;
+  const num = String(i+1).padStart(2,'0'), prevWm = (card.querySelector('.wm:not(.out)') || {}).textContent;
+  const within = S.prevScene === 'steps' && prevWm != null;          // step → step (vs. entering the steps slide)
+  card.classList.remove('anim', 'enter', 'step'); void card.offsetWidth;
   card.innerHTML = `
-    <div class="wm" aria-hidden="true">${String(i+1).padStart(2,'0')}</div>
+    ${within && prevWm !== num && animate !== false ? `<div class="wm out" aria-hidden="true">${esc(prevWm)}</div>` : ''}
+    <div class="wm${within && animate !== false ? ' in' : ''}" aria-hidden="true">${num}</div>
     <div class="right">
       <div class="meta reveal" style="animation-delay:0s"><span>${esc(stepLbl)}</span><span class="dot">·</span><b>${esc(domainOf(s))}</b><span class="ok">${esc(L().verified)}</span></div>
       <h2 class="reveal" style="animation-delay:.05s">${esc(P(s,'title'))}</h2>
@@ -738,7 +757,7 @@ function enterSteps(i, animate){
       </div>
     </div>`;
   card.onclick = null; card.onmouseenter = card.onmouseleave = null;
-  if (animate !== false) card.classList.add('anim');
+  if (animate !== false) card.classList.add(within ? 'step' : 'enter');
   fitBox(card.querySelector('.right'), 1.3);
 }
 /* live answers: per-step voice buttons, filled in as background ElevenLabs clips arrive (card never waits) */
@@ -966,7 +985,7 @@ function enterClose(){ $('#close-h').innerHTML = L().close1; $('#close-p').textC
 function show(idx, opts){
   opts = opts || {};
   idx = Math.max(0, Math.min(S.beats.length - 1, idx));
-  const prevScene = S.scene, prevBeat = S.beat;
+  const prevScene = S.scene, prevBeat = S.beat; S.prevScene = prevScene;
   S.beat = idx; const b = S.beats[idx];
   clearTimers();
   const sceneChanged = b.scene !== prevScene;
