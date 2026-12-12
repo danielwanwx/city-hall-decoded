@@ -175,6 +175,10 @@ a{color:inherit}
 .fc .btn{font-size:1.5em;box-shadow:none;background:var(--c);margin:0}
 .fc .voices{display:flex;gap:.35em;flex-wrap:wrap}
 .fc .listen{font:inherit;font-size:1.3em;font-weight:850;color:#fff;background:#2E7BEA;border:0;border-radius:.45em;padding:.45em .9em;cursor:pointer;box-shadow:0 .2em 0 #1a56ab}
+.sv-voices{display:flex;gap:.5em;margin-top:1.1em;flex-wrap:wrap}
+.sv-voices .listen{font:inherit;font-size:1.05em;font-weight:850;color:#fff;background:#2E7BEA;border:0;border-radius:.45em;padding:.4em .8em;cursor:pointer;box-shadow:0 .2em 0 #1a56ab}
+.sv-voices .listen.on{background:#1f8a4c;box-shadow:0 .2em 0 #146236}
+.sv-voices .listen.wait{background:#9aa8bb;box-shadow:none;cursor:progress}
 .fc .listen.on{background:#1f8a4c;box-shadow:0 .2em 0 #146236}
 .fc .morebtn{font:inherit;font-size:1.15em;font-weight:800;color:#3d4d63;background:transparent;border:.12em solid #b9c5d4;border-radius:99px;padding:.3em .95em;cursor:pointer}
 .fc .more{display:none;margin-top:.6em}
@@ -559,6 +563,7 @@ function enterSteps(i, animate){
       <div class="num">${String(i+1).padStart(2,'0')}</div>
       <div class="stamp thunk" style="animation-delay:.35s">${esc(domainOf(s))}<small>${esc(s.agency||'')}</small></div>
       <div class="verified reveal" style="animation-delay:.9s">${esc(L().verified)}</div>
+      ${S.action.live ? `<div class="sv-voices" data-i="${i}">${stepVoiceBtns(i)}</div>` : ''}
     </div>
     <div class="right">
       <h2 class="reveal" style="animation-delay:.05s">${esc(P(s,'title'))}</h2>
@@ -577,6 +582,44 @@ function enterSteps(i, animate){
   card.onmouseenter = card.onmouseleave = () => requestAnimationFrame(() => fitBox(card.querySelector('.right'), 1.5));
   if (animate !== false) card.classList.add('anim'); else card.querySelectorAll('.thunk').forEach(e => e.classList.remove('thunk'));
   fitBox(card.querySelector('.right'), 1.5);
+}
+/* live answers: per-step voice buttons, filled in as background ElevenLabs clips arrive (card never waits) */
+function stepVoiceBtns(i){
+  const v = (S.liveVoice && S.liveVoice[i]) || {};
+  return VLANGS.map(([lg, lb]) => v[lg] ? `<button class="listen" type="button" data-lang="${lg}" data-file="${esc(v[lg].file)}">🔊 ${lb}</button>`
+    : `<button class="listen wait" type="button" data-lang="${lg}" disabled>… ${lb}</button>`).join('');
+}
+function refreshStepVoices(){
+  const box = document.querySelector('#card .sv-voices'); if (!box) return;
+  const playing = box.querySelector('.listen.on');
+  if (!playing) box.innerHTML = stepVoiceBtns(+box.dataset.i);
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.sv-voices .listen'); if (!btn || !btn.dataset.file) return;
+  e.stopPropagation();
+  const wasOn = btn.classList.contains('on');
+  stopSpeech(); refreshStepVoices();
+  if (wasOn) return;
+  const b = document.querySelector(`#card .sv-voices .listen[data-lang="${btn.dataset.lang}"]`); if (!b) return;
+  const lb = b.textContent.slice(2), done = () => { b.classList.remove('on'); b.textContent = '🔊 ' + lb; };
+  b.classList.add('on'); b.textContent = '■ ' + lb;
+  audio = new Audio('audio/' + b.dataset.file); audio.onended = audio.onerror = done; audio.play().catch(done);
+}, true);
+async function pollVoice(id, tCard){
+  const seen = new Set();
+  while (S.voiceJob === id) {
+    try {
+      const j = (await (await fetch('/api/live-voice', {cache:'no-store'})).json()).job;
+      if (!j || j.id !== id) return;
+      S.liveVoice = j.steps;
+      const man = window.NARRATION_MANIFEST = window.NARRATION_MANIFEST || {};
+      j.steps.forEach((st, i) => VLANGS.forEach(([lg]) => { const c = st[lg]; if (!c) return; if (c.deck_key) man[c.deck_key] = c.file;
+        if (!seen.has(c.key)) { seen.add(c.key); console.log(`[voice] step ${i+1} ${lg} ready ${Date.now() - tCard}ms after card (${c.cached ? 'cached' : 'new'})`); } }));
+      refreshStepVoices();
+      if (j.done) { console.log(`[voice] all clips done ${Date.now() - tCard}ms after card` + (j.errors.length ? ' errors: ' + j.errors.join('; ') : '')); return; }
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 1000));
+  }
 }
 /* shrink font scale until content fits (never hide quote/url) */
 function fitBox(el, max){
@@ -798,21 +841,24 @@ async function submitAsk(sentence, inputBeat){
   $('#domains').innerHTML = `<span class="dom" id="elapsed" style="animation-delay:0s">0s</span>`;
   sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
   const t0 = Date.now(); const iv = setInterval(() => { const e = $('#elapsed'); if (e) e.textContent = Math.round((Date.now()-t0)/1000) + 's'; }, 500);
-  let ok = false, msg = '';
+  let ok = false, msg = '', voiceId = null;
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 150000);
     const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({sentence}), signal: ctl.signal});
     clearTimeout(to);
     const j = await r.json().catch(() => ({}));
-    ok = r.ok && j.ok; msg = j.error || '';
+    ok = r.ok && j.ok; msg = j.error || ''; voiceId = j.voice || null;
   } catch(e) { msg = e.name === 'AbortError' ? 'timed out' : 'server unreachable'; }
   clearInterval(iv);
   const before = S.action;
   const loaded = ok && await loadAction();
   if (loaded && S.action !== before) {
     S.action.query = S.action.query || sentence;
+    S.action.live = !!voiceId; S.voiceJob = voiceId; S.liveVoice = null;
     buildBeats(); S.asking = false; toast(L().askOk);
     show(S.beats.findIndex(b => b.scene === 'steps'), {rerender:true});
+    console.log(`[ask] card shown ${Date.now() - t0}ms after submit`);
+    if (voiceId) pollVoice(voiceId, Date.now());
   } else {
     $('#search-err').textContent = L().askFail + (msg ? ' (' + msg + ')' : '');
     await loadAction(); buildBeats(); S.asking = false;

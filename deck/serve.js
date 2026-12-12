@@ -1,6 +1,7 @@
 // Zero-dependency static server for the deck. Serves the project root on http://localhost:5173
 // so the deck (/deck/) can read ../shared/*.json. Dotfiles (.env) and node_modules are never served.
-// POST /api/ask {sentence} → runs `node pipeline/run.js "<sentence>"` (owned by pipeline-worker).
+// POST /api/ask {sentence} → runs `node pipeline/run.js "<sentence>"` (owned by pipeline-worker), then starts background
+//   step narration (deck/live-voice.js); GET /api/live-voice reports which clips are ready.
 // Usage: node deck/serve.js   [PORT=5173]
 import http from 'node:http';
 import fs from 'node:fs';
@@ -9,6 +10,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { buildDigestEmail, sendMail, smtpConfigured } from './mailer.js';
+import { startLiveVoice, liveVoiceStatus } from './live-voice.js';
 try { await import('dotenv/config'); } catch { /* optional: SMTP_* may also come from the environment */ }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -83,7 +85,11 @@ function ask(req, res) {
       clearTimeout(timer); running = null;
       const ms = Date.now() - t0;
       console.log(`[ask] exit ${code}${signal ? ' ' + signal : ''} in ${ms}ms`);
-      if (code === 0) send(res, 200, { ok: true, ms });
+      if (code === 0) {
+        // card first: respond now, narrate the new steps in the background (EN + 中文 + Español)
+        let voice = null; try { voice = startLiveVoice(readJSON(path.join(ROOT, 'shared', 'action-output.json'))); } catch (e) { console.log('[voice] not started: ' + e.message); }
+        send(res, 200, { ok: true, ms, voice });
+      }
       else send(res, 502, { ok: false, ms, error: signal ? 'timed out' : 'pipeline exit ' + code, tail: tail.split('\n').slice(-5).join('\n') });
     });
   });
@@ -95,6 +101,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/register' && req.method === 'POST') return register(req, res);
   const ob = url.pathname.match(/^\/api\/outbox\/([a-z0-9]{6,30})\.html$/);
   if (ob) { const f = path.join(DATA, 'outbox', ob[1] + '.html'); return fs.existsSync(f) ? send(res, 200, fs.readFileSync(f), 'text/html; charset=utf-8') : send(res, 404, 'not found', 'text/plain'); }
+  if (url.pathname === '/api/live-voice') return send(res, 200, { ok: true, job: liveVoiceStatus() });
   if (url.pathname === '/api/health') return send(res, 200, { ok: true, running: !!running, smtp: smtpConfigured() });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
   if (url.pathname === '/') { res.writeHead(302, { Location: '/deck/' }); return res.end(); }
