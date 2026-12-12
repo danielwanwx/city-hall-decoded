@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { buildDigestEmail, sendMail, smtpConfigured } from './mailer.js';
 import { startLiveVoice, liveVoiceStatus } from './live-voice.js';
+import QRCode from 'qrcode';
 try { await import('dotenv/config'); } catch { /* optional: SMTP_* may also come from the environment */ }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -95,8 +96,34 @@ function ask(req, res) {
   });
 }
 
-const server = http.createServer((req, res) => {
+// Audience QR: the public tunnel URL lives in deck/.data/public-url.txt (or PUBLIC_URL) so it can change without a restart.
+function publicUrl() {
+  let u = process.env.PUBLIC_URL || '';
+  try { u = fs.readFileSync(path.join(DATA, 'public-url.txt'), 'utf8').trim() || u; } catch {}
+  return u.replace(/\/+$/, '');
+}
+// Requests arriving through the tunnel carry proxy headers; they may only browse + register, never run the pipeline.
+const viaTunnel = req => !!(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for']);
+const regHits = new Map();
+function rateLimited(req) {
+  const ip = req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress;
+  const now = Date.now(), hits = (regHits.get(ip) || []).filter(t => now - t < 10 * 60000);
+  hits.push(now); regHits.set(ip, hits);
+  return hits.length > 5;
+}
+
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (viaTunnel(req) && url.pathname.startsWith('/api/') && !['/api/register', '/api/health'].includes(url.pathname) && !url.pathname.startsWith('/api/outbox/'))
+    return send(res, 403, { ok: false, error: 'not available remotely' });
+  if (url.pathname === '/api/register' && req.method === 'POST' && viaTunnel(req) && rateLimited(req))
+    return send(res, 429, { ok: false, error: 'Too many sign-ups from this device — try again in a few minutes.' });
+  if (url.pathname === '/api/public-url') { const u = publicUrl(); return send(res, 200, { ok: !!u, url: u, register: u ? u + '/deck/#register' : '' }); }
+  if (url.pathname === '/api/qr.svg') {
+    const u = publicUrl(); if (!u) return send(res, 404, 'no public url', 'text/plain');
+    const svg = await QRCode.toString(u + '/deck/#register', { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0A1C36', light: '#ffffff' } });
+    return send(res, 200, svg, 'image/svg+xml');
+  }
   if (url.pathname === '/api/ask' && req.method === 'POST') return ask(req, res);
   if (url.pathname === '/api/register' && req.method === 'POST') return register(req, res);
   const ob = url.pathname.match(/^\/api\/outbox\/([a-z0-9]{6,30})\.html$/);
