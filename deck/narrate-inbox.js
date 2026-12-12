@@ -1,5 +1,5 @@
 // Pre-generates one ElevenLabs mp3 per notice for deck/inbox.html (server-side; key from .env, never sent to the browser).
-// Feeds: shared/feed-output.json, verifier/cache/feed-irvine.json, built-in SAMPLE_FEED. EN + ZH.
+// Feeds: shared/feed-output.json, verifier/cache/feed-irvine.json, built-in SAMPLE_FEED. EN + ZH + ES (es text from notices-es.js).
 // Writes deck/audio/inbox-<hash>.mp3 and deck/audio/inbox-manifest.js (window.INBOX_AUDIO). Missing clips → browser voice.
 // Usage: node deck/narrate-inbox.js
 import 'dotenv/config';
@@ -11,10 +11,11 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const AUDIO = path.join(HERE, 'audio');
-const VOICES = { en: 'TWutjvRaJqAX89preB4e', zh: 'W8lBaQb9YIoddhxfQNLP' };
+const VOICES = { en: 'TWutjvRaJqAX89preB4e', zh: 'W8lBaQb9YIoddhxfQNLP', es: 'TWutjvRaJqAX89preB4e' }; // es: multilingual flash model with the EN voice
 const MODEL = 'eleven_flash_v2_5';
 
 await import('./narration-script.js');
+await import('./notices-es.js');
 await import('./inbox-voice.js');
 const { inboxLine } = globalThis.CHD_INBOX;
 
@@ -27,7 +28,7 @@ const feeds = [readJSON(path.join(ROOT, 'shared', 'feed-output.json')), readJSON
 const key = process.env.ELEVENLABS_API_KEY;
 if (!key) { console.error('ELEVENLABS_API_KEY missing in .env; inbox will use browser speech instead.'); process.exit(1); }
 const jobs = new Map();
-for (const f of feeds) for (const it of f.items) for (const lang of ['en', 'zh']) { const l = inboxLine(it, lang); jobs.set(l.key, l); }
+for (const f of feeds) for (const it of f.items) for (const lang of ['en', 'zh', 'es']) { const l = inboxLine(it, lang); if (l.key) jobs.set(l.key, l); }
 
 const manPath = path.join(AUDIO, 'inbox-manifest.js');
 const manifest = {};

@@ -173,7 +173,8 @@ a{color:inherit}
 .fc .ww{font-size:1.7em;color:#1f2f45;font-weight:750;line-height:1.22;margin-bottom:.2em}
 .fc .acts{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:.5em}
 .fc .btn{font-size:1.5em;box-shadow:none;background:var(--c);margin:0}
-.fc .listen{font:inherit;font-size:1.5em;font-weight:850;color:#fff;background:#2E7BEA;border:0;border-radius:.45em;padding:.45em .9em;cursor:pointer;box-shadow:0 .2em 0 #1a56ab}
+.fc .voices{display:flex;gap:.35em;flex-wrap:wrap}
+.fc .listen{font:inherit;font-size:1.3em;font-weight:850;color:#fff;background:#2E7BEA;border:0;border-radius:.45em;padding:.45em .9em;cursor:pointer;box-shadow:0 .2em 0 #1a56ab}
 .fc .listen.on{background:#1f8a4c;box-shadow:0 .2em 0 #146236}
 .fc .morebtn{font:inherit;font-size:1.15em;font-weight:800;color:#3d4d63;background:transparent;border:.12em solid #b9c5d4;border-radius:99px;padding:.3em .95em;cursor:pointer}
 .fc .more{display:none;margin-top:.6em}
@@ -184,6 +185,29 @@ a{color:inherit}
 .fc .why b{color:var(--c)}
 .fc .quote{font-size:.95em}
 .t-event{--c:#2E7BEA} .t-alert{--c:#D63D3D} .t-deadline{--c:#D9820F} .t-road{--c:#7A5AF0}
+
+/* ---------- scene 5a: register ---------- */
+#s-register{display:flex;align-items:center;justify-content:center}
+#regform{width:calc(var(--u)*62);background:var(--paper);color:var(--ink);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2.6) calc(var(--u)*3.2);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+#regform h2{font-size:calc(var(--u)*3.2);font-weight:900;letter-spacing:-.02em;margin-bottom:calc(var(--u)*1.6)}
+.rl{display:block;margin-bottom:calc(var(--u)*1.3)}
+.rl>span{display:block;font-size:calc(var(--u)*1.05);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#56657a;margin-bottom:calc(var(--u)*.45)}
+.rl input[type=email],.rl input#reg-zip{width:100%;font:inherit;font-size:calc(var(--u)*2);font-weight:650;padding:calc(var(--u)*.7) calc(var(--u)*1);border:3px solid #cfd6e0;border-radius:calc(var(--u)*.6);background:#fff;color:var(--ink);outline:none}
+.rl input:focus{border-color:var(--blue)}
+.rrow{display:grid;grid-template-columns:1fr 1.2fr;gap:calc(var(--u)*1.6)}
+.seg{display:flex;gap:calc(var(--u)*.6)}
+.seg label,.topics label{display:flex;align-items:center;gap:.4em;font-size:calc(var(--u)*1.6);font-weight:750;padding:calc(var(--u)*.55) calc(var(--u)*1.1);border:3px solid #cfd6e0;border-radius:99px;cursor:pointer;background:#fff}
+.seg input,.topics input{width:calc(var(--u)*1.4);height:calc(var(--u)*1.4);accent-color:var(--blue)}
+.topics{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+#reg-submit{display:block;width:100%;margin-top:calc(var(--u)*1);font:inherit;font-size:calc(var(--u)*2.2);font-weight:900;color:#fff;background:var(--blue);border:0;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) 0;cursor:pointer;box-shadow:0 calc(var(--u)*.3) 0 #1a56ab}
+#reg-submit:disabled{opacity:.6}
+#reg-err{color:#c43030;font-weight:700;font-size:calc(var(--u)*1.3);margin-top:calc(var(--u)*.6);min-height:1.2em}
+#regdone{display:none;text-align:center;width:calc(var(--u)*80)}
+#s-register.done #regform{display:none} #s-register.done #regdone{display:block}
+#regdone h2{font-size:calc(var(--u)*3);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+#regdone p{font-size:calc(var(--u)*1.5);color:#cfdcee;margin:calc(var(--u)*1) 0 calc(var(--u)*1.4)}
+#reg-preview{display:none;width:100%;height:calc(var(--u)*38);border:0;border-radius:calc(var(--u)*1);background:#f6f8fc}
+#s-register.preview #reg-preview{display:block}
 
 /* ---------- scene 5b: inbox (embedded deck/inbox.html) ---------- */
 #s-inbox{padding:calc(var(--u)*3.6) calc(var(--u)*2.2) calc(var(--u)*2.6)}
@@ -231,7 +255,7 @@ body.present #s-summary .plain{display:none}
 body.present #s-feed h2{font-size:calc(var(--u)*3.1)}
 body.present #feedgrid{gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*2.2)}
 body.present .fc{--c:#2E7BEA;padding:calc(var(--u)*1.6) calc(var(--u)*1.9)}
-body.present .fc .listen{font-size:1.65em}
+body.present .fc .listen{font-size:1.45em}
 body.present #inboxframe{box-shadow:0 30px 90px rgba(0,0,0,.35)}
 </style>
 </head>
@@ -268,6 +292,21 @@ body.present #inboxframe{box-shadow:0 30px 90px rgba(0,0,0,.35)}
     <div id="feedgrid"></div>
   </section>
 
+  <section class="scene" id="s-register">
+    <form id="regform" autocomplete="on" onsubmit="return false">
+      <h2 id="reg-h"></h2>
+      <label class="rl"><span id="reg-l-email"></span><input id="reg-email" type="email" inputmode="email" placeholder="you@example.com" required></label>
+      <div class="rrow">
+        <label class="rl zip"><span id="reg-l-zip"></span><input id="reg-zip" inputmode="numeric" maxlength="5" placeholder="92618" value="92618"></label>
+        <div class="rl"><span id="reg-l-lang"></span><div class="seg"><label><input type="radio" name="reg-lang" value="en" checked><b>EN</b></label><label><input type="radio" name="reg-lang" value="zh"><b>中文</b></label></div></div>
+      </div>
+      <div class="rl"><span id="reg-l-topics"></span><div class="topics" id="reg-topics"></div></div>
+      <button id="reg-submit" type="submit"></button>
+      <div id="reg-err"></div>
+    </form>
+    <div id="regdone"><h2 id="reg-ok"></h2><p id="reg-sub"></p><iframe id="reg-preview" title="Generated email"></iframe></div>
+  </section>
+
   <section class="scene" id="s-inbox"><iframe id="inboxframe" title="Rose's inbox" tabindex="0"></iframe></section>
 
   <section class="scene" id="s-close">
@@ -284,6 +323,7 @@ body.present #inboxframe{box-shadow:0 30px 90px rgba(0,0,0,.35)}
 <script src="sample-data.js"></script>
 <script src="narration-script.js"></script>
 <script src="audio/manifest.js" onerror="void 0"></script>
+<script src="notices-es.js"></script>
 <script src="inbox-voice.js"></script>
 <script src="audio/inbox-manifest.js" onerror="void 0"></script>
 <script>
@@ -302,6 +342,11 @@ const UI = {
     story: { kicker: 'Illustrative scenario', h: 'Meet Rose. She’s 78 and has lived in Irvine for 30 years.', sub: 'The city talks to her every week. She never hears it.',
       items: [['event','📅','Senior center events','Posted in an online PDF calendar'],['alert','⚠','Police & safety alerts','Posted on social media she doesn’t use'],['deadline','⏰','Benefit & program deadlines','Buried in agency web pages and fee schedules']],
       missed: 'Missed', foot: 'It’s all public. None of it reaches her.' },
+    reg: { h: 'Get notices where you look', email: 'Email address', zip: 'ZIP code', lang: 'Language', topics: 'Send me',
+      t: {event:'Events', alert:'Alerts', deadline:'Deadlines', road:'Road work'}, btn: 'Start receiving notices', sending: 'Signing you up…',
+      okSent: e => `You’re in. Your first notice is on its way to ${e}.`, subSent: s => `Check your inbox for “${s}”.`,
+      okSaved: e => `You’re in. Your first notice for ${e} is ready.`, subSaved: 'Email not sent: no mail transport is configured on this machine. Here is the exact email that would arrive:',
+      needServer: 'Registration needs the deck server (node deck/serve.js).' },
     inputLabel: 'One sentence. That’s it.',
     chips: ['Permits','Community events','Public-safety notices','Deadlines','Local rules'],
     searching: 'Searching official sources', searchingLive: 'Searching official sources live',
@@ -330,6 +375,11 @@ const UI = {
     story: { kicker: '示意场景', h: '这是罗丝。她78岁，在尔湾住了30年。', sub: '市政府每周都在发布信息，她却从来收不到。',
       items: [['event','📅','长者中心活动','发布在网上的PDF日历里'],['alert','⚠','警方与安全警示','发布在她不用的社交媒体上'],['deadline','⏰','福利与项目截止日期','埋在各机构网页和收费表里']],
       missed: '错过', foot: '信息都是公开的，却没有一条到达她手中。' },
+    reg: { h: '在你常看的地方收到通知', email: '电子邮箱', zip: '邮政编码', lang: '语言', topics: '我想收到',
+      t: {event:'活动', alert:'警示', deadline:'截止日期', road:'道路施工'}, btn: '开始接收通知', sending: '正在登记…',
+      okSent: e => `登记成功。第一条通知正在发往 ${e}。`, subSent: s => `请查收邮件：“${s}”。`,
+      okSaved: e => `登记成功。${e} 的第一条通知已生成。`, subSaved: '邮件未发送：本机未配置邮件发送服务。以下是将要收到的邮件原样：',
+      needServer: '登记需要运行 deck 服务器（node deck/serve.js）。' },
     inputLabel: '只需一句话。',
     chips: ['许可证','社区活动','公共安全通知','截止日期','本地规定'],
     searching: '正在搜索官方来源', searchingLive: '正在实时搜索官方来源',
@@ -353,6 +403,7 @@ const UI = {
     askOk: '已载入实时结果',
   }
 };
+const VLANGS = [['en','EN'],['zh','中文'],['es','Español']];
 const TYPE_ICON = {event:'📅', alert:'⚠', deadline:'⏰', road:'🚧'};
 
 /* ---------------- state ---------------- */
@@ -397,10 +448,10 @@ async function loadFeed(){
 function buildBeats(){
   const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'open',sub:1,id:'open-1'},{scene:'input',sub:0,id:'input-0'},{scene:'input',sub:1,id:'input-1'}];
   S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i}));
-  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
+  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'register',sub:0,id:'register'},{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
   S.beats = b;
 }
-const DUR = {inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
+const DUR = {register:15000, inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
 
 /* ---------------- chrome ---------------- */
 function fmtTime(iso){ try { const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString(S.lang==='zh'?'zh-CN':'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){ return ''; } }
@@ -571,7 +622,7 @@ function enterFeed(){
       <div class="type"><i>${TYPE_ICON[ty]}</i>${esc(L().types[ty])}${it.deadline ? ` · ${esc(it.deadline)}` : ''}</div>
       <h3>${esc(P(it,'title_plain'))}</h3>
       ${when || where ? `<div class="ww">${[when ? '🕒 ' + esc(when) : '', where ? '📍 ' + esc(where) : ''].filter(Boolean).join(' · ')}</div>` : ''}
-      <div class="acts"><button class="listen" type="button" data-i="${i}">🔊 ${esc(L().listen)}</button><a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it,'action_label') || 'Open source')} →</a><button class="morebtn" type="button">${esc(L().more)} ▾</button></div>
+      <div class="acts"><span class="voices">${VLANGS.map(([lg, lb]) => `<button class="listen" type="button" data-i="${i}" data-lang="${lg}">🔊 ${lb}</button>`).join('')}</span><a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it,'action_label') || 'Open source')} →</a><button class="morebtn" type="button">${esc(L().more)} ▾</button></div>
       <div class="more">
         <div class="why"><b>${esc(L().why)}</b> ${esc(P(it,'why_it_matters') || P(it,'what'))}</div>
         <div class="quote"><q>${esc(it.quote)}</q><a class="src" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(it.source_domain || it.source_url)}</a></div>
@@ -591,6 +642,35 @@ function enterFeed(){
   };
 }
 
+/* ---------------- scene: register ---------------- */
+function enterRegister(fresh){
+  const R = L().reg;
+  $('#reg-h').textContent = R.h; $('#reg-l-email').textContent = R.email; $('#reg-l-zip').textContent = R.zip; $('#reg-l-lang').textContent = R.lang;
+  $('#reg-l-topics').textContent = R.topics; $('#reg-submit').textContent = R.btn;
+  if (fresh || !$('#reg-topics').children.length) {
+    $('#reg-topics').innerHTML = ['event','alert','deadline','road'].map(t => `<label><input type="checkbox" value="${t}" checked>${TYPE_ICON[t]} ${esc(R.t[t])}</label>`).join('');
+    $('#s-register').classList.remove('done', 'preview'); $('#reg-err').textContent = ''; $('#reg-submit').disabled = false;
+    const lr = document.querySelector(`input[name=reg-lang][value=${S.lang}]`); if (lr) lr.checked = true;
+    later(() => { try { $('#reg-email').focus(); } catch(e) {} }, 400);
+  }
+}
+async function submitRegister(){
+  const R = L().reg, email = $('#reg-email').value.trim();
+  const body = { email, zip: $('#reg-zip').value.trim(), lang: (document.querySelector('input[name=reg-lang]:checked') || {}).value || 'en',
+    topics: [...document.querySelectorAll('#reg-topics input:checked')].map(i => i.value) };
+  if (!isHttp) { $('#reg-err').textContent = R.needServer; return; }
+  $('#reg-submit').disabled = true; $('#reg-submit').textContent = R.sending; $('#reg-err').textContent = '';
+  let j = {};
+  try { const r = await fetch('/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}); j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status)); }
+  catch(e) { $('#reg-submit').disabled = false; $('#reg-submit').textContent = R.btn; $('#reg-err').textContent = e.message; return; }
+  const sc = $('#s-register'); sc.classList.add('done');
+  $('#reg-ok').textContent = j.sent ? R.okSent(email) : R.okSaved(email);
+  if (j.sent) { $('#reg-sub').textContent = R.subSent(j.subject); later(() => next(), 4500); }
+  else { $('#reg-sub').textContent = R.subSaved; $('#reg-preview').src = j.preview; sc.classList.add('preview'); }
+}
+document.getElementById('regform').addEventListener('submit', e => { e.preventDefault(); submitRegister(); });
+window.__register = (email, zip) => { $('#reg-email').value = email; if (zip) $('#reg-zip').value = zip; return submitRegister(); };
+
 /* ---------------- scene: inbox ---------------- */
 function enterInbox(fresh){
   const f = $('#inboxframe');
@@ -609,10 +689,14 @@ window.addEventListener('message', e => {
 /* per-card voice: ElevenLabs inbox clip (same line as the email poster), else browser speech */
 function playCard(it, btn){
   const wasOn = btn.classList.contains('on');
-  stopSpeech(); document.querySelectorAll('.fc .listen.on').forEach(x => { x.classList.remove('on'); x.textContent = '🔊 ' + L().listen; });
+  const label = b => '🔊 ' + (VLANGS.find(v => v[0] === b.dataset.lang) || [, L().listen])[1];
+  stopSpeech(); document.querySelectorAll('.fc .listen.on').forEach(x => { x.classList.remove('on'); x.textContent = label(x); });
   if (wasOn) return;
-  const line = window.CHD_INBOX.inboxLine(it, S.lang), file = (window.INBOX_AUDIO || {})[line.key];
-  const done = () => { btn.classList.remove('on'); btn.textContent = '🔊 ' + L().listen; };
+  const lg = btn.dataset.lang || S.lang;
+  let line = window.CHD_INBOX.inboxLine(it, lg);
+  if (!line.key) line = window.CHD_INBOX.inboxLine(it, 'en');   // no translation → English clip
+  const file = (window.INBOX_AUDIO || {})[line.key];
+  const done = () => { btn.classList.remove('on'); btn.textContent = label(btn); };
   btn.classList.add('on'); btn.textContent = '■ ' + L().stop;
   if (file) { audio = new Audio('audio/' + file); audio.onended = done; audio.onerror = () => { audio = null; tts(line); done(); }; audio.play().catch(() => { audio = null; tts(line); }); }
   else { tts(line); }
@@ -641,6 +725,7 @@ function show(idx, opts){
   if (b.scene === 'steps') enterSteps(b.sub, !opts.still);
   if (b.scene === 'summary') enterSummary();
   if (b.scene === 'feed') enterFeed();
+  if (b.scene === 'register') enterRegister(sceneChanged || !!opts.rerender);
   if (b.scene === 'inbox') enterInbox(sceneChanged || !!opts.rerender);
   if (b.scene === 'close') enterClose();
   updateChrome();
@@ -678,8 +763,9 @@ function speak(b){
 function tts(line){
   if (!window.speechSynthesis) { narrDone = true; return; }
   const u = new SpeechSynthesisUtterance(line.text);
-  u.lang = S.lang === 'zh' ? 'zh-CN' : 'en-US'; u.rate = 1.02;
-  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(S.lang === 'zh' ? 'zh' : 'en'));
+  const lg = line.lang || S.lang;
+  u.lang = lg === 'zh' ? 'zh-CN' : lg === 'es' ? 'es-US' : 'en-US'; u.rate = 1.02;
+  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lg));
   if (vs.length) u.voice = vs.find(v => /Samantha|Daniel|Tingting|Google/.test(v.name)) || vs[0];
   u.onend = u.onerror = () => { narrDone = true; };
   speechSynthesis.speak(u);
@@ -738,6 +824,7 @@ async function submitAsk(sentence, inputBeat){
 document.addEventListener('keydown', e => {
   if (S.asking || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
+  if (e.target && e.target.closest && e.target.closest('#regform')) { if (k === 'Escape') e.target.blur(); return; }
   if (S.beats[S.beat] && S.beats[S.beat].scene === 'inbox' && /^([1-6]|Escape| |p|P|Enter)$/.test(k)) {
     e.preventDefault(); try { $('#inboxframe').contentWindow.postMessage({chd:'inboxkey', key:k}, '*'); } catch(err) {} return;
   }

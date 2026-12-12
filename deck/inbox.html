@@ -77,6 +77,9 @@ body.reading .list{display:none}
 .why b{color:var(--c)}
 .quote{background:#fff;border-left:8px solid #F2B705;border-radius:12px;padding:22px 28px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.45}
 .quote a{display:block;margin-top:10px;font-family:var(--sans);font-style:normal;font-weight:800;font-size:20px;color:var(--blue)}
+.vlangs{display:flex;gap:12px;margin-top:18px}
+.vl{border:3px solid #c9d3e0;background:#fff;border-radius:99px;padding:10px 22px;font-size:22px;font-weight:850;color:#3d4d63}
+.vl.on{border-color:var(--blue);color:var(--blue)}
 .src{margin-top:16px;font-size:18px;color:var(--muted)}
 </style>
 </head>
@@ -101,6 +104,7 @@ body.reading .list{display:none}
 
 <script src="sample-data.js" onerror="void 0"></script>
 <script src="narration-script.js"></script>
+<script src="notices-es.js"></script>
 <script src="inbox-voice.js"></script>
 <script src="audio/inbox-manifest.js" onerror="void 0"></script>
 <script>
@@ -119,6 +123,7 @@ const T = {
 const EMBED = new URLSearchParams(location.search).get('embed') === '1';
 let lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
 let feed = window.SAMPLE_FEED || { items: [] };
+let voiceLang = 'en';
 let current = -1; const read = new Set();
 const L = () => T[lang];
 const P = (it, k) => CHD.pick(it, k, lang) || '';
@@ -168,6 +173,7 @@ function renderOpen() {
         <a class="big alt" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it, 'action_label') || L().source)} →</a>
         <button class="morebtn" id="more">${esc(L().more)}</button>
       </div>
+      <div class="vlangs" id="vlangs">${[['en','EN'],['zh','中文'],['es','Español']].map(([lg, lb]) => `<button class="vl ${lg === voiceLang ? 'on' : ''}" data-lang="${lg}">🔊 ${lb}</button>`).join('')}</div>
       <div class="more">
         <div class="why">${esc(P(it, 'what'))}</div>
         <div class="quote">“${esc(it.quote)}”<a href="${esc(it.source_url)}" target="_blank" rel="noopener">↗ ${esc(CHD_INBOX.domainOf(it))}</a></div>
@@ -176,6 +182,8 @@ function renderOpen() {
     </article>`;
   $('#back').onclick = closeMail;
   $('#play').onclick = () => (playing ? stop() : speak(it));
+  $('#vlangs').onclick = (e) => { const b = e.target.closest('.vl'); if (!b) return; voiceLang = b.dataset.lang;
+    document.querySelectorAll('#vlangs .vl').forEach(x => x.classList.toggle('on', x === b)); speak(it); };
   $('#more').onclick = () => { const p = $('#poster'); p.classList.toggle('open'); $('#more').textContent = p.classList.contains('open') ? L().less : L().more; };
 }
 
@@ -185,7 +193,8 @@ function setPlaying(on) { playing = on; const b = $('#play'); if (!b) return; b.
 function stop() { if (audio) { audio.pause(); audio = null; } if (window.speechSynthesis) speechSynthesis.cancel(); setPlaying(false); }
 function speak(it) {
   stop();
-  const line = CHD_INBOX.inboxLine(it, lang);
+  let line = CHD_INBOX.inboxLine(it, voiceLang);
+  if (!line.key) line = CHD_INBOX.inboxLine(it, 'en');
   const file = (window.INBOX_AUDIO || {})[line.key];
   setPlaying(true);
   if (file) {
@@ -197,12 +206,12 @@ function speak(it) {
 }
 function tts(line) {
   if (!window.speechSynthesis) { setPlaying(false); return; }
-  const u = new SpeechSynthesisUtterance(line.text); u.lang = lang === 'zh' ? 'zh-CN' : 'en-US'; u.rate = 0.95;
+  const u = new SpeechSynthesisUtterance(line.text); u.lang = line.lang === 'zh' ? 'zh-CN' : line.lang === 'es' ? 'es-US' : 'en-US'; u.rate = 0.95;
   u.onend = u.onerror = () => setPlaying(false);
   speechSynthesis.speak(u);
 }
 
-function openMail(i) { current = i; read.add(i); $('#nav-count').textContent = order().filter(k => !read.has(k)).length || ''; stop(); document.body.classList.add('reading'); renderOpen(); window.scrollTo(0, 0); }
+function openMail(i) { current = i; read.add(i); voiceLang = 'en'; $('#nav-count').textContent = order().filter(k => !read.has(k)).length || ''; stop(); document.body.classList.add('reading'); renderOpen(); window.scrollTo(0, 0); }
 function closeMail() { stop(); current = -1; document.body.classList.remove('reading'); renderList(); }
 function render() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -213,7 +222,7 @@ function render() {
 
 $('#list').addEventListener('click', (e) => { const r = e.target.closest('.row'); if (r) openMail(+r.dataset.i); });
 $('#list').addEventListener('keydown', (e) => { const r = e.target.closest('.row'); if (r && e.key === 'Enter') openMail(+r.dataset.i); });
-$('#lang').onclick = () => { stop(); lang = lang === 'en' ? 'zh' : 'en'; render(); };
+$('#lang').onclick = () => { stop(); lang = lang === 'en' ? 'zh' : 'en'; voiceLang = lang; render(); };
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && current >= 0) closeMail();
   else if ((e.key === 'l' || e.key === 'L') && EMBED) parent.postMessage({ chd: 'key', key: 'L' }, '*');

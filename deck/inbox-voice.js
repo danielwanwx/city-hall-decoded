@@ -18,6 +18,13 @@
     return k ? SENDERS[k][lang === 'zh' ? 'zh' : 'en'] : d;
   }
   function inboxLine(it, lang) {
+    if (lang === 'es') {
+      const t = (g.CHD_ES || {})[it.title_plain];
+      if (!t) return { text: '', lang, key: null, missing: true };
+      const d = (x) => String(x || '').replace(/[.。]\s*$/, '');
+      const text = (d(t.title_plain) + '. ' + (t.when ? 'Cuándo: ' + d(t.when) + '. ' : '') + (t.where ? 'Dónde: ' + d(t.where) + '. ' : '') + (t.why_it_matters ? d(t.why_it_matters) + '.' : '')).trim();
+      return { text, lang, key: 'inbox-' + g.CHD.fnv('inbox|es|' + text) };
+    }
     const P = (k) => g.CHD.pick(it, k, lang) || '';
     const title = P('title_plain'), when = P('when'), where = P('where'), why = P('why_it_matters');
     const dot = (x) => x.replace(/[.。]\s*$/, '');

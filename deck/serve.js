@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
+import { buildNoticeEmail, sendMail, smtpConfigured } from './mailer.js';
+try { await import('dotenv/config'); } catch { /* optional: SMTP_* may also come from the environment */ }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = +process.env.PORT || 5173;
@@ -16,6 +19,42 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   '.css': 'text/css; charset=utf-8', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.md': 'text/plain; charset=utf-8' };
 
 let running = null;
+const DATA = path.join(ROOT, 'deck', '.data');           // registrations + generated emails (never served statically, git-ignored)
+fs.mkdirSync(path.join(DATA, 'outbox'), { recursive: true });
+if (!fs.existsSync(path.join(DATA, '.gitignore'))) fs.writeFileSync(path.join(DATA, '.gitignore'), '*\n');
+const readJSON = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
+function currentFeed() {
+  for (const p of ['shared/feed-output.json', 'verifier/cache/feed-irvine.json']) { const f = readJSON(path.join(ROOT, p)); if (f && Array.isArray(f.items) && f.items.length) return f; }
+  return null;
+}
+function register(req, res) {
+  let raw = '';
+  req.on('data', c => { raw += c; if (raw.length > 4096) req.destroy(); });
+  req.on('end', async () => {
+    let b; try { b = JSON.parse(raw); } catch { return send(res, 400, { ok: false, error: 'bad json' }); }
+    const email = String(b.email || '').trim(), zip = String(b.zip || '').trim();
+    const lang = b.lang === 'zh' ? 'zh' : 'en';
+    const topics = (Array.isArray(b.topics) ? b.topics : []).filter(t => ['event', 'alert', 'deadline', 'road'].includes(t));
+    if (!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(email) || email.length > 120) return send(res, 400, { ok: false, error: 'Please enter a valid email address.' });
+    if (!/^\d{5}$/.test(zip)) return send(res, 400, { ok: false, error: 'Please enter a 5-digit ZIP code.' });
+    const feed = currentFeed(); if (!feed) return send(res, 503, { ok: false, error: 'no notice feed available' });
+    const id = Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+    const reg = { id, email, zip, lang, topics: topics.length ? topics : ['event', 'alert', 'deadline', 'road'], created_at: new Date().toISOString() };
+    fs.appendFileSync(path.join(DATA, 'registrations.jsonl'), JSON.stringify(reg) + '\n');
+    let mail;
+    try { mail = buildNoticeEmail({ feed, reg, deckDir: path.join(ROOT, 'deck'), from: process.env.SMTP_FROM || (process.env.SMTP_USER ? `City Hall Decoded <${process.env.SMTP_USER}>` : undefined) }); }
+    catch (e) { return send(res, 500, { ok: false, error: 'email generation failed: ' + e.message }); }
+    fs.writeFileSync(path.join(DATA, 'outbox', id + '.eml'), mail.raw);
+    fs.writeFileSync(path.join(DATA, 'outbox', id + '.html'), mail.html);
+    let sent = false, transport = 'none', reason = '';
+    if (smtpConfigured()) {
+      try { const r = await sendMail({ to: email, raw: mail.raw }); sent = true; transport = r.transport; }
+      catch (e) { reason = e.message; transport = 'SMTP ' + process.env.SMTP_HOST; }
+    } else reason = 'No mail transport configured on this machine (set SMTP_HOST, SMTP_PORT=465, SMTP_USER, SMTP_PASS in .env).';
+    console.log(`[register] ${id} zip=${zip} lang=${lang} → ${sent ? 'SENT via ' + transport : 'saved only (' + reason.slice(0, 80) + ')'}`);
+    send(res, 200, { ok: true, id, sent, transport, reason, subject: mail.subject, notice: mail.notice, voice_attached: mail.voice, preview: `/api/outbox/${id}.html` });
+  });
+}
 
 function send(res, code, body, type) {
   res.writeHead(code, { 'Content-Type': type || 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -53,7 +92,10 @@ function ask(req, res) {
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/api/ask' && req.method === 'POST') return ask(req, res);
-  if (url.pathname === '/api/health') return send(res, 200, { ok: true, running: !!running });
+  if (url.pathname === '/api/register' && req.method === 'POST') return register(req, res);
+  const ob = url.pathname.match(/^\/api\/outbox\/([a-z0-9]{6,30})\.html$/);
+  if (ob) { const f = path.join(DATA, 'outbox', ob[1] + '.html'); return fs.existsSync(f) ? send(res, 200, fs.readFileSync(f), 'text/html; charset=utf-8') : send(res, 404, 'not found', 'text/plain'); }
+  if (url.pathname === '/api/health') return send(res, 200, { ok: true, running: !!running, smtp: smtpConfigured() });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
   if (url.pathname === '/') { res.writeHead(302, { Location: '/deck/' }); return res.end(); }
   let rel;
