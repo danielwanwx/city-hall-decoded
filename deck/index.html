@@ -35,6 +35,7 @@ a{color:inherit}
   border-radius:8px;background:rgba(0,0,0,.7);opacity:0;transition:opacity .3s}
 #toast.show{opacity:1}
 #progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);z-index:50;transition:width .4s}
+#stage:has(#s-open.on) .brand{background:rgba(14,27,44,.92);color:rgba(255,255,255,.85);padding:.45em .8em;margin:-.45em -.8em;border-radius:.4em}
 .brand{position:absolute;left:calc(var(--u)*1.4);top:calc(var(--u)*1.2);font-weight:800;letter-spacing:.14em;font-size:calc(var(--u)*.85);color:rgba(255,255,255,.55);z-index:40}
 .brand em{font-style:normal;color:var(--gold)}
 
@@ -213,6 +214,25 @@ a{color:inherit}
 #reg-preview{display:none;width:100%;height:calc(var(--u)*38);border:0;border-radius:calc(var(--u)*1);background:#f6f8fc}
 #s-register.preview #reg-preview{display:block}
 
+/* ---------- scene 5a2: audience QR ---------- */
+#s-qr{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*5);padding:0 calc(var(--u)*6)}
+#qr-box{flex:none;width:calc(var(--u)*34);height:calc(var(--u)*34);background:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.4);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+#qr-box img{display:block;width:100%;height:100%;image-rendering:pixelated}
+#qr-txt h2{font-size:calc(var(--u)*4.2);font-weight:900;letter-spacing:-.02em;line-height:1.08}
+#qr-txt p{font-size:calc(var(--u)*2);color:#cfdcee;margin-top:calc(var(--u)*1.6);line-height:1.3}
+#qr-url{font-size:calc(var(--u)*1.2)!important;color:var(--gold)!important;margin-top:calc(var(--u)*2.4)!important;word-break:break-all}
+/* audience mode: a phone opened <public-url>/deck/#register → just the form, phone-sized */
+html.aud{--u:calc(100vw/40)}
+html.aud,html.aud body{overflow:auto;height:auto}
+html.aud #stage{position:relative;left:0;top:0;transform:none;width:100%;height:auto;min-height:100vh;overflow:visible}
+html.aud #hint,html.aud #flags,html.aud #progress,html.aud #badge{display:none}
+html.aud .scene:not(#s-register){display:none}
+html.aud #s-register{position:relative;inset:auto;min-height:100vh;padding:calc(var(--u)*5) 0}
+html.aud #regform{width:94vw;padding:5vw}
+html.aud #regdone{width:90vw}
+html.aud .rl input[type=email],html.aud .rl input#reg-zip{font-size:max(16px,calc(var(--u)*2))}
+html.aud .rrow{grid-template-columns:1fr}
+
 /* ---------- scene 5b: inbox (embedded deck/inbox.html) ---------- */
 #s-inbox{padding:calc(var(--u)*3.6) calc(var(--u)*2.2) calc(var(--u)*2.6)}
 #inboxframe{width:100%;height:100%;border:0;border-radius:calc(var(--u)*1);background:#f6f8fc;box-shadow:0 30px 90px rgba(0,0,0,.5)}
@@ -261,6 +281,73 @@ body.present #feedgrid{gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*2.2)}
 body.present .fc{--c:#2E7BEA;padding:calc(var(--u)*1.6) calc(var(--u)*1.9)}
 body.present .fc .listen{font-size:1.45em}
 body.present #inboxframe{box-shadow:0 30px 90px rgba(0,0,0,.35)}
+
+/* ================= production polish layer (subtraction + refinement) =================
+   1u = 16px on a 1600px stage. Scale: headlines >= 4u (64px), body >= 1.5u (24px), captions 1u (16px).
+   One accent (blue). Red only for the MISSED stamp. Cards: 16px radius, soft shadow, hairline border. */
+:root{--gold:#5B9BFF; --accent:#2E7BEA; --accent-lt:#5B9BFF; --card-r:calc(var(--u)*1); --card-sh:0 calc(var(--u)*.6) calc(var(--u)*2.4) rgba(3,10,24,.35); --card-bd:1px solid rgba(14,27,44,.08)}
+#hint,#flags{display:none!important}
+#progress{height:2px;background:var(--accent-lt);opacity:.6}
+#badge{font-size:calc(var(--u)*.75);letter-spacing:.06em;font-weight:600;padding:calc(var(--u)*.25) calc(var(--u)*.7);background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:rgba(207,224,245,.7)}
+#badge i{width:.55em;height:.55em}
+#badge.live i{background:var(--accent-lt);box-shadow:none} #badge.cached i,#badge.sample i{background:rgba(207,224,245,.5)}
+.brand{color:rgba(255,255,255,.7)} .brand em{color:var(--accent-lt)}
+/* title */
+#frags{opacity:.38;filter:saturate(.4) blur(.4px)}
+#s-open .headline h1{font-size:calc(var(--u)*4.4);max-width:calc(var(--u)*82);padding:calc(var(--u)*2) calc(var(--u)*3);border-radius:var(--card-r);background:rgba(8,20,40,.88);box-shadow:var(--card-sh)}
+#s-open .headline h1 .acc{color:var(--accent-lt)}
+#s-open .headline h1 .sub{font-size:calc(var(--u)*1.6);line-height:1.4;font-weight:500;color:#c6d4e8;margin-top:calc(var(--u)*1.2);letter-spacing:0}
+/* story */
+#s-story .miss{display:grid;grid-auto-rows:1fr}
+#s-story .m{border-radius:var(--card-r);box-shadow:var(--card-sh);border:var(--card-bd);border-left:0;padding-right:calc(var(--u)*12)}
+#s-story .m .x{font-size:calc(var(--u)*1.1);width:calc(var(--u)*8);text-align:center;border-width:calc(var(--u)*.2)}
+#s-story .m span{font-size:calc(var(--u)*1.5)}
+#s-story .kicker{font-size:calc(var(--u)*1)}
+/* question */
+#askbox{border-radius:var(--card-r);box-shadow:0 0 0 2px rgba(91,155,255,.55),var(--card-sh);padding-left:calc(var(--u)*1.6);gap:calc(var(--u)*1.2)}
+#askbox::before{content:'';flex:none;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238CA0BC' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")}
+.chip{font-size:calc(var(--u)*1.25);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)}
+#s-input .label{font-size:calc(var(--u)*1)}
+#searching .st{color:var(--accent-lt);font-size:calc(var(--u)*1.5)}
+.dom{font-family:var(--sans);font-size:calc(var(--u)*1.1);border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*1.1);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.dom b{color:var(--accent-lt)}
+/* steps */
+#card{border-radius:var(--card-r);box-shadow:var(--card-sh)}
+#rail .r.cur{color:#fff}
+#rail .r.done{background:rgba(255,255,255,.14);border-color:transparent}
+.stamp{border-width:2px;border-radius:calc(var(--u)*.5);transform:none;font-size:calc(var(--u)*1)}
+@keyframes thunk{0%{opacity:0;transform:scale(1.6)}100%{opacity:1;transform:none}}
+#stamps .stamp{transform:none}
+.verified{color:rgba(255,255,255,.75)}
+.quote{border-left-color:var(--accent);border-radius:calc(var(--u)*.5);box-shadow:inset 0 0 0 1px rgba(14,27,44,.08)}
+.fee-num{color:var(--ink)} .fee-null{color:#56657a}
+body.present #card .cta-row .btn,.btn{background:var(--accent);color:#fff;box-shadow:none;border-radius:calc(var(--u)*.6)}
+body.present #card h2{margin-bottom:.4em}
+body.present #card .fields{display:grid}
+body.present #card .fields > :not(.fee){display:none}
+body.present #card .fields .fee.v{font-size:1.9em}
+body.present #card .fields{margin-bottom:.9em}
+body.present #card .cta-row{align-items:stretch;margin-top:.4em}
+body.present #card .cta-row .btn{align-self:center}
+body.present #card .cta-row .quote{display:block;font-size:1.25em}
+body.present #card .cta-row .quote .src{display:none}
+body.present #card:hover .fields > :not(.fee),body.present #card.peek .fields > :not(.fee){display:block}
+body.present #card:hover .cta-row .quote .src,body.present #card.peek .cta-row .quote .src{display:block}
+/* summary */
+.tile{border-radius:var(--card-r)}
+.tile.cost .big{color:#fff;font-size:calc(var(--u)*6.4)}
+.tile .warn{color:#c6d4e8}
+.tile .k{font-size:calc(var(--u)*1)}
+/* notices */
+#feedgrid{grid-auto-rows:1fr}
+.fc{border-radius:var(--card-r);box-shadow:var(--card-sh);border:var(--card-bd);border-top:calc(var(--u)*.4) solid var(--accent)}
+body.present .fc{--c:var(--accent)}
+.fc .listen{box-shadow:none;border-radius:calc(var(--u)*.6);background:var(--accent)}
+.fc .listen.on{box-shadow:none;background:#1b4f9c}
+.sv-voices .listen{box-shadow:none;border-radius:calc(var(--u)*.6)}
+.sv-voices .listen.on{box-shadow:none;background:#1b4f9c}
+/* register */
+#regform{border-radius:var(--card-r);box-shadow:var(--card-sh)}
 </style>
 </head>
 <body class="present">
@@ -311,6 +398,11 @@ body.present #inboxframe{box-shadow:0 30px 90px rgba(0,0,0,.35)}
     <div id="regdone"><h2 id="reg-ok"></h2><p id="reg-sub"></p><iframe id="reg-preview" title="Generated email"></iframe></div>
   </section>
 
+  <section class="scene" id="s-qr">
+    <div id="qr-box"><img id="qr-img" alt="QR code to register"></div>
+    <div id="qr-txt"><h2 id="qr-h"></h2><p id="qr-p"></p><p id="qr-url"></p></div>
+  </section>
+
   <section class="scene" id="s-inbox"><iframe id="inboxframe" title="Rose's inbox" tabindex="0"></iframe></section>
 
   <section class="scene" id="s-close">
@@ -341,16 +433,17 @@ const CHD = window.CHD;
 /* ---------------- strings ---------------- */
 const UI = {
   en: {
-    open1: 'City Hall publishes everything.<span class="sub">Buried in PDFs, municipal codes, and fee schedules.</span>',
+    open1: 'Your city offers you benefits.<br><span class="acc">Why do you miss them?</span><span class="sub">City Hall Decoded delivers government notices where people actually look — their email.</span>',
     open2: 'What if you could <span class="q">just ask?</span>',
     story: { kicker: 'Illustrative scenario', h: 'Meet Rose. She’s 78 and has lived in Irvine for 30 years.', sub: 'The city talks to her every week. She never hears it.',
       items: [['event','📅','Senior center events','Posted in an online PDF calendar'],['alert','⚠','Police & safety alerts','Posted on social media she doesn’t use'],['deadline','⏰','Benefit & program deadlines','Buried in agency web pages and fee schedules']],
       missed: 'Missed', foot: 'It’s all public. None of it reaches her.' },
     reg: { h: 'Get notices where you look', email: 'Email address', zip: 'ZIP code', lang: 'Language', topics: 'Send me',
       t: {event:'Events', alert:'Alerts', deadline:'Deadlines', road:'Road work'}, btn: 'Start receiving notices', sending: 'Signing you up…',
-      okSent: e => `You’re in. Your first notice is on its way to ${e}.`, subSent: s => `Check your inbox for “${s}”.`,
+      okSent: e => `You’re in. Your notices are on their way to ${e}.`, subSent: s => `Check your inbox for “${s}”.`,
       okSaved: e => `You’re in. Your first notice for ${e} is ready.`, subSaved: 'Email not sent: no mail transport is configured on this machine. Here is the exact email that would arrive:',
       needServer: 'Registration needs the deck server (node deck/serve.js).' },
+    qr: { h: 'Try it now — scan to get Rose’s morning digest', p: 'Register with your email, watch your inbox.' },
     inputLabel: 'One sentence. That’s it.',
     chips: ['Permits','Community events','Public-safety notices','Deadlines','Local rules'],
     searching: 'Searching official sources', searchingLive: 'Searching official sources live',
@@ -384,6 +477,7 @@ const UI = {
       okSent: e => `登记成功。第一条通知正在发往 ${e}。`, subSent: s => `请查收邮件：“${s}”。`,
       okSaved: e => `登记成功。${e} 的第一条通知已生成。`, subSaved: '邮件未发送：本机未配置邮件发送服务。以下是将要收到的邮件原样：',
       needServer: '登记需要运行 deck 服务器（node deck/serve.js）。' },
+    qr: { h: '现在就试试 — 扫码获取 Rose 的每日早报', p: '用邮箱登记，然后查看你的收件箱。' },
     inputLabel: '只需一句话。',
     chips: ['许可证','社区活动','公共安全通知','截止日期','本地规定'],
     searching: '正在搜索官方来源', searchingLive: '正在实时搜索官方来源',
@@ -415,7 +509,7 @@ const S = {
   action: window.SAMPLE_ACTION, feed: window.SAMPLE_FEED,
   actionSrc: 'sample', feedSrc: 'sample',
   example: 'hero', lang: 'en', autoplay: false, paused: false, narrate: false,
-  beat: 0, beats: [], scene: null, timers: [], asking: false
+  beat: 0, beats: [], scene: null, timers: [], asking: false, qr: null
 };
 const L = () => UI[S.lang];
 const P = (o, k) => CHD.pick(o, k, S.lang);
@@ -452,10 +546,10 @@ async function loadFeed(){
 function buildBeats(){
   const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'open',sub:1,id:'open-1'},{scene:'input',sub:0,id:'input-0'},{scene:'input',sub:1,id:'input-1'}];
   S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i}));
-  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'register',sub:0,id:'register'},{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
+  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'register',sub:0,id:'register'},...(S.qr ? [{scene:'qr',sub:0,id:'qr'}] : []),{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
   S.beats = b;
 }
-const DUR = {register:15000, inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
+const DUR = {qr:15000, register:15000, inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
 
 /* ---------------- chrome ---------------- */
 function fmtTime(iso){ try { const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString(S.lang==='zh'?'zh-CN':'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){ return ''; } }
@@ -465,7 +559,7 @@ function updateBadge(){
   const el = $('#badge'); el.className = src;
   const lbl = {sample:L().sample, live:L().live, cached:L().cached}[src];
   const t = fmtTime(data.generated_at);
-  el.querySelector('span').textContent = lbl + (t ? ' · ' + L().gen + ' ' + t : '');
+  el.querySelector('span').textContent = lbl; el.title = t ? L().gen + ' ' + t : '';
 }
 function updateChrome(){
   $('#hint').innerHTML = L().hint;
@@ -570,7 +664,7 @@ function enterSteps(i, animate){
       <div class="fields">
         ${where ? `<div class="k reveal" style="animation-delay:.25s">${L().where}</div><div class="v reveal" style="animation-delay:.25s">${esc(where)}</div>` : ''}
         ${bring.length ? `<div class="k reveal" style="animation-delay:.4s">${L().bring}</div><div class="v bring reveal" style="animation-delay:.4s">${bring.map(b=>`<span>${esc(b)}</span>`).join('')}</div>` : ''}
-        <div class="k reveal" style="animation-delay:.55s">${L().fee}</div><div class="v reveal" style="animation-delay:.55s">${feeHTML(s)}</div>
+        <div class="k fee reveal" style="animation-delay:.55s">${L().fee}</div><div class="v fee reveal" style="animation-delay:.55s">${feeHTML(s)}</div>
         <div class="k reveal" style="animation-delay:.65s">${L().wait}</div><div class="v reveal" style="animation-delay:.65s">${esc(wait)}</div>
       </div>
       <div class="cta-row reveal" style="animation-delay:.8s">
@@ -708,11 +802,17 @@ async function submitRegister(){
   catch(e) { $('#reg-submit').disabled = false; $('#reg-submit').textContent = R.btn; $('#reg-err').textContent = e.message; return; }
   const sc = $('#s-register'); sc.classList.add('done');
   $('#reg-ok').textContent = j.sent ? R.okSent(email) : R.okSaved(email);
-  if (j.sent) { $('#reg-sub').textContent = R.subSent(j.subject); later(() => next(), 4500); }
+  if (j.sent) { $('#reg-sub').textContent = R.subSent(j.subject); if (!AUD) later(() => next(), 4500); }
   else { $('#reg-sub').textContent = R.subSaved; $('#reg-preview').src = j.preview; sc.classList.add('preview'); }
 }
 document.getElementById('regform').addEventListener('submit', e => { e.preventDefault(); submitRegister(); });
 window.__register = (email, zip) => { $('#reg-email').value = email; if (zip) $('#reg-zip').value = zip; return submitRegister(); };
+
+/* ---------------- scene: audience QR ---------------- */
+function enterQR(){
+  $('#qr-h').textContent = L().qr.h; $('#qr-p').textContent = L().qr.p;
+  if (S.qr) { $('#qr-url').textContent = S.qr.replace(/^https?:\/\//, ''); $('#qr-img').src = '/api/qr.svg?u=' + encodeURIComponent(S.qr); }
+}
 
 /* ---------------- scene: inbox ---------------- */
 function enterInbox(fresh){
@@ -769,6 +869,7 @@ function show(idx, opts){
   if (b.scene === 'summary') enterSummary();
   if (b.scene === 'feed') enterFeed();
   if (b.scene === 'register') enterRegister(sceneChanged || !!opts.rerender);
+  if (b.scene === 'qr') enterQR();
   if (b.scene === 'inbox') enterInbox(sceneChanged || !!opts.rerender);
   if (b.scene === 'close') enterClose();
   updateChrome();
@@ -868,7 +969,7 @@ async function submitAsk(sentence, inputBeat){
 
 /* ---------------- keyboard ---------------- */
 document.addEventListener('keydown', e => {
-  if (S.asking || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (AUD || S.asking || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (e.target && e.target.closest && e.target.closest('#regform')) { if (k === 'Escape') e.target.blur(); return; }
   if (S.beats[S.beat] && S.beats[S.beat].scene === 'inbox' && /^([1-6]|Escape| |p|P|Enter)$/.test(k)) {
@@ -916,9 +1017,19 @@ async function reload(announce){
 
 /* ---------------- boot ---------------- */
 const H = new URLSearchParams(location.hash.slice(1));   // e.g. #b=6&lang=zh  (debug/presenter jump)
+const AUD = H.has('register');                           // audience phone: <public-url>/deck/#register
 if (H.get('lang') === 'zh') S.lang = 'zh';
-buildFrags(); buildBeats(); show(+H.get('b') || 0);
-reload(false);
+buildFrags(); buildBeats();
+if (AUD) { document.documentElement.classList.add('aud'); show(S.beats.findIndex(b => b.scene === 'register')); }
+else {
+  show(+H.get('b') || 0);
+  reload(false);
+  // audience QR slide appears only when a public tunnel URL is configured (deck/.data/public-url.txt)
+  if (isHttp) fetch('/api/public-url').then(r => r.json()).then(j => {
+    if (!j.ok) return; S.qr = j.url; const sc = S.scene, id = S.beats[S.beat].id; buildBeats();
+    const idx = S.beats.findIndex(b => b.id === id); S.beat = idx >= 0 ? idx : S.beat; updateChrome();
+  }).catch(() => {});
+}
 if (window.speechSynthesis) speechSynthesis.getVoices();
 window.addEventListener('resize', () => { const b = S.beats[S.beat]; if (b.scene === 'steps') fitBox($('#card .right'), 1.5); if (b.scene === 'feed') document.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15)); });
 window.__deck = S; window.__show = (i, o) => show(i, o); // debug / recording

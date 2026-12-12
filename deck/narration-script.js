@@ -32,7 +32,7 @@
     const q = action.query || pick(action, 'goal', 'en');
     const out = [];
     out.push({ id: 'open-0', text: zh ? '市政府公开了一切信息。但它们埋在没人读得懂的PDF、法规和收费表里。'
-      : "City Hall publishes everything. But it's buried in PDFs, codes, and fee schedules almost no one can read." });
+      : 'Your city offers you benefits. Why do you miss them? City Hall Decoded delivers government notices where people actually look: their email.' });
     out.push({ id: 'story', text: zh ? '这是罗丝。她78岁，在尔湾住了30年。长者中心活动、警方警示、福利截止日期——市政府都发布了，却发布在她从来看不到的地方。'
       : "Meet Rose. She's 78, and she's lived in Irvine for thirty years. Senior center events, police alerts, benefit deadlines: the city posts them all, in places she never sees." });
     out.push({ id: 'open-1', text: zh ? '如果你只需要问一句话呢？' : 'What if you could just ask?' });
