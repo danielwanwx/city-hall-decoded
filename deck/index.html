@@ -200,9 +200,25 @@ a{color:inherit}
 #s-close.on .fine{animation:up .6s .9s ease both;opacity:0;transform:translateY(10px)}
 @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .lang-zh #s-close h1{font-size:calc(var(--u)*6.4)}
+/* ---------- presentation mode (default): subtraction, big type. P = full detail ---------- */
+body.present #card .right{justify-content:center}
+body.present #card h2{font-size:3.5em;line-height:1.05;margin-bottom:.6em}
+body.present #card .fields,body.present #card .cta-row .quote{display:none}
+body.present #card .cta-row{margin-top:.2em;padding-top:0}
+body.present #card .cta-row .btn{font-size:1.6em}
+body.present #card .verified{font-size:calc(var(--u)*1.25)}
+body.present #card:hover .fields,body.present #card.peek .fields{display:grid}
+body.present #card:hover .cta-row .quote,body.present #card.peek .cta-row .quote{display:block}
+body.present #card:hover h2,body.present #card.peek h2{font-size:2.5em}
+body.present .fc .btn,body.present .fc .morebtn{display:none}
+body.present .fc h3{font-size:2.75em;line-height:1.04}
+body.present .fc .ww{font-size:1.4em}
+body.present .fc .acts{margin-top:auto}
+body.present .fc{cursor:pointer}
+body.present #s-feed h2 span{display:none}
 </style>
 </head>
-<body>
+<body class="present">
 <div id="stage">
   <div class="brand">CITY HALL <em>DECODED</em></div>
   <div id="badge"><i></i><span>SAMPLE</span></div>
@@ -489,6 +505,7 @@ function enterSteps(i, animate){
         <div class="quote"><q>${esc(s.quote)}</q><a class="src" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(s.source_url)}</a></div>
       </div>
     </div>`;
+  card.onclick = e => { if (e.target.closest('a')) return; card.classList.toggle('peek'); fitBox(card.querySelector('.right'), 1.5); };
   if (animate !== false) card.classList.add('anim'); else card.querySelectorAll('.thunk').forEach(e => e.classList.remove('thunk'));
   fitBox(card.querySelector('.right'), 1.5);
 }
@@ -546,7 +563,9 @@ function enterFeed(){
   g.onclick = e => {
     const lb = e.target.closest('.listen');
     if (lb) { e.stopPropagation(); lb.blur(); playCard(items[+lb.dataset.i], lb); return; }
-    const b = e.target.closest('.morebtn'); if (!b) return;
+    let b = e.target.closest('.morebtn');
+    if (!b && document.body.classList.contains('present') && !e.target.closest('a')) { const fc = e.target.closest('.fc'); if (fc) b = fc.querySelector('.morebtn'); }
+    if (!b) return;
     e.stopPropagation(); b.blur();
     const card = b.closest('.fc'), open = !card.classList.contains('open');
     g.querySelectorAll('.fc.open').forEach(c => { c.classList.remove('open'); c.querySelector('.morebtn').textContent = L().more + ' ▾'; fitBox(c, 1.15); });
@@ -714,6 +733,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'Home') show(0);
   else if (k === 'End') show(S.beats.length - 1);
   else if (k === 'r' || k === 'R') { reload(true); }
+  else if (k === 'p' || k === 'P') { document.body.classList.toggle('present'); toast(document.body.classList.contains('present') ? 'Presentation mode' : 'Full detail'); const b = S.beats[S.beat]; if (b.scene === 'steps') fitBox($('#card .right'), 1.5); if (b.scene === 'feed') document.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15)); }
   else if (k === 'b' || k === 'B') { S.example = S.example === 'hero' ? 'backup' : 'hero'; if (S.example === 'hero') S.action = window.SAMPLE_ACTION, S.actionSrc = 'sample';
     toast(S.example === 'backup' ? 'Backup example: food truck' : 'Main example'); reloadExample(); }
 });
