@@ -837,13 +837,22 @@ document.addEventListener('keydown', e => {
   else if (k === '/' || k === '?') { e.preventDefault(); startAsk(); }
   else if (k === 'Home') show(0);
   else if (k === 'End') show(S.beats.length - 1);
-  else if (k === 'r' || k === 'R') { reload(true); }
+  else if (k === 'r' || k === 'R') { restoreHero(); }
   else if (k === 'p' || k === 'P') { document.body.classList.toggle('present'); toast(document.body.classList.contains('present') ? 'Presentation mode' : 'Full detail'); const b = S.beats[S.beat]; if (b.scene === 'steps') fitBox($('#card .right'), 1.5); if (b.scene === 'feed') document.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15)); }
   else if (k === 'b' || k === 'B') { S.example = S.example === 'hero' ? 'backup' : 'hero'; if (S.example === 'hero') S.action = window.SAMPLE_ACTION, S.actionSrc = 'sample';
     toast(S.example === 'backup' ? 'Backup example: food truck' : 'Main example'); reloadExample(); }
 });
 document.addEventListener('click', e => { if (e.target.closest('a')) return; });
 
+/* R: back to the hero example (placard cache), regardless of what a live question wrote to shared/ */
+async function restoreHero(){
+  S.example = 'hero'; S.action = window.SAMPLE_ACTION; S.actionSrc = 'sample';
+  if (isHttp) { try { const a = await getJSON('../pipeline/cache/ca-disabled-parking-placard.json'); if (okAction(a)) { S.action = a; S.actionSrc = 'cached'; } } catch(e) {} }
+  await loadFeed(); buildBeats();
+  const sc = S.beats[S.beat] ? S.beats[S.beat].scene : 'open';
+  let idx = S.beats.findIndex(b => b.scene === sc); if (sc === 'steps') idx = S.beats.findIndex(b => b.id === 'step-0');
+  show(Math.max(0, idx), {rerender:true}); toast('Main example restored');
+}
 async function reloadExample(){
   await loadAction(); buildBeats();
   const i = S.beats.findIndex(b => b.scene === 'input'); show(Math.max(0, S.beat >= i ? i : S.beat), {rerender:true});
