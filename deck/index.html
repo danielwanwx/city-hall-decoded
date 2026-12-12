@@ -216,6 +216,23 @@ body.present .fc .ww{font-size:1.4em}
 body.present .fc .acts{margin-top:auto}
 body.present .fc{cursor:pointer}
 body.present #s-feed h2 span{display:none}
+/* presentation polish: one accent per slide, more air, bigger heads */
+body.present #card .right{padding:calc(var(--u)*3) calc(var(--u)*4)}
+body.present #card .cta-row .btn{background:var(--gold);color:var(--ink);box-shadow:0 .2em 0 #b88a00}
+body.present #card .verified{color:rgba(255,255,255,.72)}
+body.present #rail .r.done{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+body.present #s-story h2{font-size:calc(var(--u)*3.5)}
+body.present #s-story .miss{gap:calc(var(--u)*1.8)}
+body.present #s-story .m{--c:#3B4E6B}
+body.present #s-story .foot{color:#fff}
+body.present #s-summary h2{font-size:calc(var(--u)*3.8);margin-bottom:calc(var(--u)*3)}
+body.present #s-summary .tile.ver .big{color:#fff}
+body.present #s-summary .plain{display:none}
+body.present #s-feed h2{font-size:calc(var(--u)*3.1)}
+body.present #feedgrid{gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*2.2)}
+body.present .fc{--c:#2E7BEA;padding:calc(var(--u)*1.6) calc(var(--u)*1.9)}
+body.present .fc .listen{font-size:1.65em}
+body.present #inboxframe{box-shadow:0 30px 90px rgba(0,0,0,.35)}
 </style>
 </head>
 <body class="present">
@@ -506,6 +523,7 @@ function enterSteps(i, animate){
       </div>
     </div>`;
   card.onclick = e => { if (e.target.closest('a')) return; card.classList.toggle('peek'); fitBox(card.querySelector('.right'), 1.5); };
+  card.onmouseenter = card.onmouseleave = () => requestAnimationFrame(() => fitBox(card.querySelector('.right'), 1.5));
   if (animate !== false) card.classList.add('anim'); else card.querySelectorAll('.thunk').forEach(e => e.classList.remove('thunk'));
   fitBox(card.querySelector('.right'), 1.5);
 }

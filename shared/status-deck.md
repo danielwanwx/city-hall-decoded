@@ -1,8 +1,8 @@
-# Status: deck-worker   (updated 11:37)
+# Status: deck-worker   (updated 12:22)
 - Current task: DONE + FROZEN. Readability pass, inbox, per-card voice and demo.mp4 all complete.
 - Files changed (this round): deck/index.html (feed cards: bigger headline/when·where on one line, Listen button per card, More hides why+quote; new 'inbox' beat between feed and close; window.__show for automation), deck/inbox.html (all mail from "City Hall Decoded", tonight's DUI first, unread bold + count drops on open, poster: 64px headline, 28px when/where, one advice sentence, big blue "Listen to this notice", small source line, embed mode), deck/inbox-voice.js (voice line now ends with why_it_matters), deck/narration-script.js (+ 'inbox' line), deck/audio/* (inbox clips regenerated, + inbox beat clips). Inbox and feed scaffolding by pipeline-worker.
 - Command to run or open: node deck/serve.js → http://localhost:5173/deck/ · standalone inbox: /deck/inbox.html · video: demo.mp4 (project root)
 - Beats (placard): open-0, story, open-1, input-0, input-1, step-0..5, summary, feed, inbox, close. Inbox keys: 1–6 open (display order, DUI = 1), Space listen, Esc back; ←/→ still move slides from inside the inbox.
 - Test result: voice clips EN+ZH exist for all 6 notices (shared feed + built-in sample), shared by card Listen button and email poster. demo.mp4 is 119.2 s, 1920×1080 at 30 fps, H.264 + AAC, 10.96 MB; speech detected in all 13 segments (title, story, input, 6 steps, feed, inbox, DUI poster voice, close tagline). file:// + 1280×720 inbox verified.
 - Blocker: none
-- Next step: none. Not committed or pushed (pipeline-worker offered to push once the user OKs it).
+- Next step: none. UI polish done and deck frozen at 12:22: one accent per slide, more whitespace, bigger heads; presentation mode is the default and P shows full detail; tap or hover reveals quotes. pipeline-worker is re-recording demo-v4.mp4.
