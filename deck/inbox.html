@@ -57,8 +57,14 @@ body.reading .list{display:none}
 .poster{background:var(--paper);border-radius:24px;padding:44px 52px 48px;border-top:14px solid var(--c);box-shadow:0 10px 40px rgba(14,27,44,.14);max-width:1300px}
 .poster .type{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .poster .type i{font-style:normal;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;font-size:28px;letter-spacing:0}
-.poster h1{font-size:68px;line-height:1.05;font-weight:900;letter-spacing:-.015em;margin:22px 0 26px}
-.poster .ww{font-size:34px;font-weight:750;line-height:1.25;margin-bottom:10px;color:#1f2f45}
+.poster h1{font-size:64px;line-height:1.05;font-weight:900;letter-spacing:-.015em;margin:22px 0 26px}
+.poster .ww{font-size:28px;font-weight:750;line-height:1.3;margin-bottom:8px;color:#1f2f45}
+.poster .advice{font-size:30px;line-height:1.35;margin-top:22px;max-width:1100px}
+.poster .srcline{margin-top:30px;font-size:17px;color:var(--muted)}
+.poster .srcline a{color:var(--muted)}
+.listen{background:var(--blue)!important;font-size:36px!important;padding:26px 44px!important;box-shadow:0 6px 0 #1a56ab}
+.listen.on{background:#1f8a4c!important;box-shadow:0 6px 0 #146236}
+.alt{background:#fff!important;color:var(--ink)!important;border:3px solid #c9d3e0!important;font-size:26px!important;padding:18px 28px!important}
 .poster .acts{display:flex;flex-wrap:wrap;gap:20px;margin-top:34px;align-items:center}
 .big{display:inline-flex;align-items:center;gap:14px;border:none;border-radius:16px;padding:22px 36px;font-size:32px;font-weight:850;text-decoration:none;color:#fff;background:var(--c)}
 .play{background:#0E1B2C}
@@ -104,12 +110,13 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const ICON = { event: '📅', alert: '⚠', deadline: '⏰', road: '🚧' };
 const T = {
   en: { types: { event: 'Event', alert: 'Alert', deadline: 'Deadline', road: 'Road' }, inbox: 'Inbox', starred: 'Starred', sent: 'Sent', compose: '✎ Compose',
-    search: 'Search mail', back: '← Inbox', play: 'Read aloud', stop: 'Stop', more: 'More ▾', less: 'Close ✕', why: 'Why it matters:', to: 'to me',
+    search: 'Search mail', back: '← Inbox', play: 'Listen to this notice', stop: 'Stop', srcnote: 'tap More for the exact quote', from: 'City Hall Decoded', via: 'from', more: 'More ▾', less: 'Close ✕', why: 'Why it matters:', to: 'to me',
     head: (n) => `${n} official notices · plain language · tap one to open`, foot: 'Every notice comes from an official government page. Tap More to see the exact quote and link.', lang: '中文', source: 'Official source' },
   zh: { types: { event: '活动', alert: '警示', deadline: '截止', road: '道路' }, inbox: '收件箱', starred: '已加星标', sent: '已发送', compose: '✎ 写邮件',
-    search: '搜索邮件', back: '← 收件箱', play: '朗读', stop: '停止', more: '更多 ▾', less: '收起 ✕', why: '为什么重要：', to: '发给我',
+    search: '搜索邮件', back: '← 收件箱', play: '收听这条通知', stop: '停止', srcnote: '点击“更多”查看原文引用', from: 'City Hall Decoded', via: '来自', more: '更多 ▾', less: '收起 ✕', why: '为什么重要：', to: '发给我',
     head: (n) => `${n} 条官方通知 · 白话 · 点击打开`, foot: '每条通知都来自政府官方网页。点击“更多”查看原文引用和链接。', lang: 'EN', source: '官方来源' },
 };
+const EMBED = new URLSearchParams(location.search).get('embed') === '1';
 let lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
 let feed = window.SAMPLE_FEED || { items: [] };
 let current = -1; const read = new Set();
@@ -124,41 +131,48 @@ async function load() {
   render();
 }
 
+/* most urgent first: tonight/today, then alerts, deadlines, events, road */
+function order() {
+  const rank = it => (/tonight|today|今晚|今天/i.test((it.title_plain || '') + ' ' + (it.when || '')) ? 0 : 1) * 10 + ({ alert: 0, deadline: 1, event: 2, road: 3 }[ty(it)] ?? 4);
+  return feed.items.slice(0, 6).map((it, i) => i).sort((a, b) => rank(feed.items[a]) - rank(feed.items[b]) || a - b);
+}
 function timeLabel() {
   try { return new Date(feed.generated_at).toLocaleTimeString(lang === 'zh' ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; }
 }
 
 function renderList() {
-  const items = feed.items.slice(0, 6);
+  const items = order().map(i => feed.items[i]);
   $('#nav-count').textContent = items.filter((_, i) => !read.has(i)).length || '';
   $('#list').innerHTML = `<div class="lhead"><span>${esc(L().head(items.length))}</span><span>${esc(feed.city || '')}</span></div>` +
-    items.map((it, i) => `<div class="row t-${ty(it)} ${read.has(i) ? 'read' : ''}" data-i="${i}" tabindex="0">
+    items.map((it, n) => { const i = order()[n]; return `<div class="row t-${ty(it)} ${read.has(i) ? 'read' : ''}" data-i="${i}" tabindex="0">
       <span class="dot"></span>
-      <span class="from">${esc(CHD_INBOX.sender(it, lang))}</span>
-      <span class="subj"><span class="chip">${esc(L().types[ty(it)])}</span><b>${esc(P(it, 'title_plain'))}</b><span class="snip"> · ${esc(P(it, 'when'))}</span></span>
+      <span class="from">${esc(L().from)}</span>
+      <span class="subj"><span class="chip">${esc(L().types[ty(it)])}</span><b>${esc(P(it, 'title_plain'))}</b><span class="snip"> · ${esc(P(it, 'when'))} · ${esc(L().via)} ${esc(CHD_INBOX.sender(it, lang))}</span></span>
       <span class="time">${esc(timeLabel())}</span>
-    </div>`).join('') + `<div class="foot">${esc(L().foot)}</div>`;
+    </div>`; }).join('') + `<div class="foot">${esc(L().foot)}</div>`;
 }
 
 function renderOpen() {
   const it = feed.items[current]; if (!it) return;
-  const t = ty(it), when = P(it, 'when'), where = P(it, 'where'), from = CHD_INBOX.sender(it, lang);
+  const t = ty(it), when = P(it, 'when'), where = P(it, 'where'), from = L().from;
   $('#open').innerHTML = `<button class="back" id="back">${esc(L().back)}</button>
-    <div class="mailhead t-${t}"><span class="av">${esc(from.slice(0, 1))}</span><span><b>${esc(from)}</b> &lt;${esc(CHD_INBOX.domainOf(it))}&gt; · ${esc(L().to)} · ${esc(timeLabel())}</span></div>
+    <div class="mailhead t-${t}"><span class="av">${esc(from.slice(0, 1))}</span><span><b>${esc(from)}</b> · ${esc(L().via)} ${esc(CHD_INBOX.sender(it, lang))} · ${esc(L().to)} · ${esc(timeLabel())}</span></div>
     <article class="poster t-${t}" id="poster">
       <div class="type"><i>${ICON[t]}</i>${esc(L().types[t])}${it.deadline ? ' · ' + esc(it.deadline) : ''}</div>
       <h1>${esc(P(it, 'title_plain'))}</h1>
       ${when ? `<div class="ww">🕒 ${esc(when)}</div>` : ''}
       ${where ? `<div class="ww">📍 ${esc(where)}</div>` : ''}
+      ${P(it, 'why_it_matters') ? `<div class="advice">${esc(P(it, 'why_it_matters'))}</div>` : ''}
       <div class="acts">
-        <button class="big play" id="play"><span class="ico">▶</span><span id="playtxt">${esc(L().play)}</span></button>
-        <a class="big" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it, 'action_label') || L().source)} →</a>
+        <button class="big play listen" id="play"><span class="ico">🔊</span><span id="playtxt">${esc(L().play)}</span></button>
+        <a class="big alt" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it, 'action_label') || L().source)} →</a>
         <button class="morebtn" id="more">${esc(L().more)}</button>
       </div>
       <div class="more">
-        <div class="why"><b>${esc(L().why)}</b> ${esc(P(it, 'why_it_matters') || P(it, 'what'))}</div>
+        <div class="why">${esc(P(it, 'what'))}</div>
         <div class="quote">“${esc(it.quote)}”<a href="${esc(it.source_url)}" target="_blank" rel="noopener">↗ ${esc(CHD_INBOX.domainOf(it))}</a></div>
       </div>
+      <div class="srcline">${esc(L().source)}: <a href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(CHD_INBOX.domainOf(it))}</a> · ${esc(L().srcnote)}</div>
     </article>`;
   $('#back').onclick = closeMail;
   $('#play').onclick = () => (playing ? stop() : speak(it));
@@ -167,7 +181,7 @@ function renderOpen() {
 
 /* voice: pre-generated ElevenLabs clip if present, else browser speech */
 let audio = null, playing = false;
-function setPlaying(on) { playing = on; const b = $('#play'); if (!b) return; b.classList.toggle('on', on); b.querySelector('.ico').textContent = on ? '■' : '▶'; $('#playtxt').textContent = on ? L().stop : L().play; }
+function setPlaying(on) { playing = on; const b = $('#play'); if (!b) return; b.classList.toggle('on', on); b.querySelector('.ico').textContent = on ? '■' : '🔊'; $('#playtxt').textContent = on ? L().stop : L().play; }
 function stop() { if (audio) { audio.pause(); audio = null; } if (window.speechSynthesis) speechSynthesis.cancel(); setPlaying(false); }
 function speak(it) {
   stop();
@@ -188,7 +202,7 @@ function tts(line) {
   speechSynthesis.speak(u);
 }
 
-function openMail(i) { current = i; read.add(i); stop(); document.body.classList.add('reading'); renderOpen(); window.scrollTo(0, 0); }
+function openMail(i) { current = i; read.add(i); $('#nav-count').textContent = order().filter(k => !read.has(k)).length || ''; stop(); document.body.classList.add('reading'); renderOpen(); window.scrollTo(0, 0); }
 function closeMail() { stop(); current = -1; document.body.classList.remove('reading'); renderList(); }
 function render() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -202,10 +216,17 @@ $('#list').addEventListener('keydown', (e) => { const r = e.target.closest('.row
 $('#lang').onclick = () => { stop(); lang = lang === 'en' ? 'zh' : 'en'; render(); };
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && current >= 0) closeMail();
+  else if ((e.key === 'l' || e.key === 'L') && EMBED) parent.postMessage({ chd: 'key', key: 'L' }, '*');
   else if (e.key === 'l' || e.key === 'L') $('#lang').click();
-  else if (/^[1-6]$/.test(e.key) && feed.items[+e.key - 1]) openMail(+e.key - 1);
+  else if (/^[1-6]$/.test(e.key) && order()[+e.key - 1] != null) openMail(order()[+e.key - 1]);
+  else if (EMBED && /^(ArrowRight|ArrowLeft|PageUp|PageDown|a|A|n|N)$/.test(e.key)) parent.postMessage({ chd: 'key', key: e.key }, '*');
   else if ((e.key === ' ' || e.key === 'p' || e.key === 'P') && current >= 0) { e.preventDefault(); $('#play').click(); }
 });
+if (EMBED) {
+  const fit = () => { document.documentElement.style.zoom = Math.min(innerWidth / 1700, innerHeight / 950).toFixed(3); };
+  fit(); addEventListener('resize', fit);
+  addEventListener('message', (e) => { const d = e.data; if (d && d.chd === 'inboxkey') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.key === 'Enter' ? '1' : d.key })); });
+}
 render(); load();
 window.__inbox = { get feed() { return feed; }, get playing() { return playing; } };
 })();

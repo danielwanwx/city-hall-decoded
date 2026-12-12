@@ -62,6 +62,8 @@
     out.push({ id: 'feed', text: zh
       ? '现在，通知会主动找到罗丝，用白话读给她听。这里有 ' + items.length + ' 条本地更新：' + items.slice(0, 4).map(it => pick(it, 'title_plain', 'zh')).join('；') + '。'
       : 'Now the notices find Rose, in plain words, read aloud. ' + items.length + ' updates: ' + items.slice(0, 4).map(it => it.title_plain).join('. ') + '.' });
+    out.push({ id: 'inbox', text: zh ? '罗丝打开她的邮箱。最紧急的通知排在最上面。她点开一封，按下按钮，就能听到。'
+      : 'Rose opens her email. The most urgent notice is on top. She taps it, presses one button, and hears it.' });
     out.push({ id: 'close', text: zh ? '政府，翻译成你听得懂的话。' : 'Government, translated.' });
     return out.map(o => Object.assign(o, { lang: lang, key: fnv(lang + '|' + o.text) }));
   }

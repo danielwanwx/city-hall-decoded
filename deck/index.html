@@ -169,10 +169,12 @@ a{color:inherit}
 #s-feed.on .fc{animation:up .5s ease forwards}
 .fc .type{display:flex;align-items:center;gap:.5em;font-size:.95em;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .fc .type i{font-style:normal;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--c);color:#fff;font-size:1.05em;letter-spacing:0}
-.fc h3{font-size:2.35em;line-height:1.06;font-weight:900;margin:.3em 0 .35em;letter-spacing:-.01em}
-.fc .ww{font-size:1.35em;color:#1f2f45;font-weight:750;line-height:1.22;margin-bottom:.2em}
+.fc h3{font-size:2.9em;line-height:1.06;font-weight:900;margin:.3em 0 .35em;letter-spacing:-.01em}
+.fc .ww{font-size:1.7em;color:#1f2f45;font-weight:750;line-height:1.22;margin-bottom:.2em}
 .fc .acts{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:.5em}
-.fc .btn{font-size:1.3em;box-shadow:none;background:var(--c);margin:0}
+.fc .btn{font-size:1.5em;box-shadow:none;background:var(--c);margin:0}
+.fc .listen{font:inherit;font-size:1.5em;font-weight:850;color:#fff;background:#2E7BEA;border:0;border-radius:.45em;padding:.45em .9em;cursor:pointer;box-shadow:0 .2em 0 #1a56ab}
+.fc .listen.on{background:#1f8a4c;box-shadow:0 .2em 0 #146236}
 .fc .morebtn{font:inherit;font-size:1.15em;font-weight:800;color:#3d4d63;background:transparent;border:.12em solid #b9c5d4;border-radius:99px;padding:.3em .95em;cursor:pointer}
 .fc .more{display:none;margin-top:.6em}
 .fc.open{position:absolute;inset:0;z-index:5;opacity:1;transform:none;animation:none!important;box-shadow:0 1em 3em rgba(0,0,0,.45)}
@@ -182,6 +184,10 @@ a{color:inherit}
 .fc .why b{color:var(--c)}
 .fc .quote{font-size:.95em}
 .t-event{--c:#2E7BEA} .t-alert{--c:#D63D3D} .t-deadline{--c:#D9820F} .t-road{--c:#7A5AF0}
+
+/* ---------- scene 5b: inbox (embedded deck/inbox.html) ---------- */
+#s-inbox{padding:calc(var(--u)*3.6) calc(var(--u)*2.2) calc(var(--u)*2.6)}
+#inboxframe{width:100%;height:100%;border:0;border-radius:calc(var(--u)*1);background:#f6f8fc;box-shadow:0 30px 90px rgba(0,0,0,.5)}
 
 /* ---------- scene 6: close ---------- */
 #s-close{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -229,6 +235,8 @@ a{color:inherit}
     <div id="feedgrid"></div>
   </section>
 
+  <section class="scene" id="s-inbox"><iframe id="inboxframe" title="Rose's inbox" tabindex="0"></iframe></section>
+
   <section class="scene" id="s-close">
     <h1 id="close-h"></h1>
     <p id="close-p"></p>
@@ -243,6 +251,8 @@ a{color:inherit}
 <script src="sample-data.js"></script>
 <script src="narration-script.js"></script>
 <script src="audio/manifest.js" onerror="void 0"></script>
+<script src="inbox-voice.js"></script>
+<script src="audio/inbox-manifest.js" onerror="void 0"></script>
 <script>
 window.addEventListener('error', e => { const t = document.getElementById('toast'); if (t) { t.textContent = 'JS error: ' + e.message; t.classList.add('show'); } console.error(e.error || e.message); });
 (function(){
@@ -273,10 +283,10 @@ const UI = {
     verifiedSm: (n, t) => `${n} of ${t} steps verified against official sources`,
     feedH: 'Notices that find Rose', feedSub: 'plain language · read aloud (N) · sourced',
     types: {event:'Event', alert:'Alert', deadline:'Deadline', road:'Road'},
-    why: 'Why it matters:', more: 'More', less: 'Close',
+    why: 'Why it matters:', more: 'More', less: 'Close', listen: 'Listen', stop: 'Stop',
     close1: 'Government, <em>translated.</em>', close2: 'A caseworker in every resident’s pocket.',
     closeFine: 'Every step quoted from an official source. We never invent fees, deadlines, or alerts.',
-    hint: '<b>← →</b> navigate · <b>Space</b> pause · <b>A</b> autoplay · <b>L</b> 中文 · <b>N</b> narration · <b>/</b> ask live · <b>B</b> backup example',
+    hint: '<b>← →</b> navigate · <b>Space</b> pause · <b>A</b> autoplay · <b>L</b> 中文 · <b>N</b> narration · <b>/</b> ask live · <b>B</b> backup example · inbox: <b>1–6</b> open · <b>Space</b> listen · <b>Esc</b> back',
     sample: 'SAMPLE', live: 'LIVE', cached: 'CACHED', gen: 'generated',
     askFail: 'Live search failed — showing cached result',
     askOk: 'Live result loaded',
@@ -301,10 +311,10 @@ const UI = {
     verifiedSm: (n, t) => `${t} 个步骤中 ${n} 个已与官方来源核实`,
     feedH: '主动找到罗丝的通知', feedSub: '白话 · 语音朗读 (N) · 有出处',
     types: {event:'活动', alert:'警示', deadline:'截止', road:'道路'},
-    why: '为什么重要：', more: '更多', less: '收起',
+    why: '为什么重要：', more: '更多', less: '收起', listen: '收听', stop: '停止',
     close1: '政府，<em>翻译成你的语言。</em>', close2: '每位居民口袋里的个案助理。',
     closeFine: '每一步都引自官方来源。我们从不编造费用、截止日期或警示。',
-    hint: '<b>← →</b> 切换 · <b>Space</b> 暂停 · <b>A</b> 自动播放 · <b>L</b> English · <b>N</b> 旁白 · <b>/</b> 实时提问 · <b>B</b> 备用示例',
+    hint: '<b>← →</b> 切换 · <b>Space</b> 暂停 · <b>A</b> 自动播放 · <b>L</b> English · <b>N</b> 旁白 · <b>/</b> 实时提问 · <b>B</b> 备用示例 · 收件箱：<b>1–6</b> 打开 · <b>Space</b> 收听 · <b>Esc</b> 返回',
     sample: '示例', live: '实时', cached: '缓存', gen: '生成于',
     askFail: '实时搜索失败——显示缓存结果',
     askOk: '已载入实时结果',
@@ -354,10 +364,10 @@ async function loadFeed(){
 function buildBeats(){
   const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'open',sub:1,id:'open-1'},{scene:'input',sub:0,id:'input-0'},{scene:'input',sub:1,id:'input-1'}];
   S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i}));
-  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'close',sub:0,id:'close'});
+  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
   S.beats = b;
 }
-const DUR = {story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
+const DUR = {inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
 
 /* ---------------- chrome ---------------- */
 function fmtTime(iso){ try { const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString(S.lang==='zh'?'zh-CN':'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){ return ''; } }
@@ -525,9 +535,8 @@ function enterFeed(){
     return `<div class="fc t-${ty}" style="animation-delay:${.1+i*.14}s">
       <div class="type"><i>${TYPE_ICON[ty]}</i>${esc(L().types[ty])}${it.deadline ? ` · ${esc(it.deadline)}` : ''}</div>
       <h3>${esc(P(it,'title_plain'))}</h3>
-      ${when ? `<div class="ww">🕒 ${esc(when)}</div>` : ''}
-      ${where ? `<div class="ww">📍 ${esc(where)}</div>` : ''}
-      <div class="acts"><a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it,'action_label') || 'Open source')} →</a><button class="morebtn" type="button">${esc(L().more)} ▾</button></div>
+      ${when || where ? `<div class="ww">${[when ? '🕒 ' + esc(when) : '', where ? '📍 ' + esc(where) : ''].filter(Boolean).join(' · ')}</div>` : ''}
+      <div class="acts"><button class="listen" type="button" data-i="${i}">🔊 ${esc(L().listen)}</button><a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it,'action_label') || 'Open source')} →</a><button class="morebtn" type="button">${esc(L().more)} ▾</button></div>
       <div class="more">
         <div class="why"><b>${esc(L().why)}</b> ${esc(P(it,'why_it_matters') || P(it,'what'))}</div>
         <div class="quote"><q>${esc(it.quote)}</q><a class="src" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(it.source_domain || it.source_url)}</a></div>
@@ -535,12 +544,41 @@ function enterFeed(){
     </div>`; }).join('');
   g.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15));
   g.onclick = e => {
+    const lb = e.target.closest('.listen');
+    if (lb) { e.stopPropagation(); lb.blur(); playCard(items[+lb.dataset.i], lb); return; }
     const b = e.target.closest('.morebtn'); if (!b) return;
     e.stopPropagation(); b.blur();
     const card = b.closest('.fc'), open = !card.classList.contains('open');
     g.querySelectorAll('.fc.open').forEach(c => { c.classList.remove('open'); c.querySelector('.morebtn').textContent = L().more + ' ▾'; fitBox(c, 1.15); });
     if (open) { card.classList.add('open'); b.textContent = L().less + ' ✕'; fitBox(card, 1.8); }
   };
+}
+
+/* ---------------- scene: inbox ---------------- */
+function enterInbox(fresh){
+  const f = $('#inboxframe');
+  const src = 'inbox.html?embed=1' + (S.lang === 'zh' ? '&lang=zh' : '');
+  if (fresh || f.getAttribute('src') !== src) f.setAttribute('src', src);
+  later(() => { try { f.focus(); f.contentWindow.focus(); } catch(e) {} }, 300);
+}
+/* inbox.html (embedded) forwards deck keys it doesn't use */
+window.addEventListener('message', e => {
+  const d = e.data; if (!d || d.chd !== 'key') return;
+  if (d.key === 'ArrowRight' || d.key === 'PageDown') next();
+  else if (d.key === 'ArrowLeft' || d.key === 'PageUp') prev();
+  else if (d.key === 'a' || d.key === 'A' || d.key === 'n' || d.key === 'N') document.dispatchEvent(new KeyboardEvent('keydown', {key: d.key}));
+});
+
+/* per-card voice: ElevenLabs inbox clip (same line as the email poster), else browser speech */
+function playCard(it, btn){
+  const wasOn = btn.classList.contains('on');
+  stopSpeech(); document.querySelectorAll('.fc .listen.on').forEach(x => { x.classList.remove('on'); x.textContent = '🔊 ' + L().listen; });
+  if (wasOn) return;
+  const line = window.CHD_INBOX.inboxLine(it, S.lang), file = (window.INBOX_AUDIO || {})[line.key];
+  const done = () => { btn.classList.remove('on'); btn.textContent = '🔊 ' + L().listen; };
+  btn.classList.add('on'); btn.textContent = '■ ' + L().stop;
+  if (file) { audio = new Audio('audio/' + file); audio.onended = done; audio.onerror = () => { audio = null; tts(line); done(); }; audio.play().catch(() => { audio = null; tts(line); }); }
+  else { tts(line); }
 }
 
 /* ---------------- scene: close ---------------- */
@@ -566,6 +604,7 @@ function show(idx, opts){
   if (b.scene === 'steps') enterSteps(b.sub, !opts.still);
   if (b.scene === 'summary') enterSummary();
   if (b.scene === 'feed') enterFeed();
+  if (b.scene === 'inbox') enterInbox(sceneChanged || !!opts.rerender);
   if (b.scene === 'close') enterClose();
   updateChrome();
   speak(b);
@@ -662,6 +701,9 @@ async function submitAsk(sentence, inputBeat){
 document.addEventListener('keydown', e => {
   if (S.asking || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
+  if (S.beats[S.beat] && S.beats[S.beat].scene === 'inbox' && /^([1-6]|Escape| |p|P|Enter)$/.test(k)) {
+    e.preventDefault(); try { $('#inboxframe').contentWindow.postMessage({chd:'inboxkey', key:k}, '*'); } catch(err) {} return;
+  }
   if (k === 'ArrowRight' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
   else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
   else if (k === ' ') { e.preventDefault(); setPaused(!S.paused); }
@@ -699,7 +741,7 @@ buildFrags(); buildBeats(); show(+H.get('b') || 0);
 reload(false);
 if (window.speechSynthesis) speechSynthesis.getVoices();
 window.addEventListener('resize', () => { const b = S.beats[S.beat]; if (b.scene === 'steps') fitBox($('#card .right'), 1.5); if (b.scene === 'feed') document.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15)); });
-window.__deck = S; // debug
+window.__deck = S; window.__show = (i, o) => show(i, o); // debug / recording
 })();
 </script>
 </body>

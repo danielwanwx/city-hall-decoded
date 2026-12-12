@@ -19,10 +19,11 @@
   }
   function inboxLine(it, lang) {
     const P = (k) => g.CHD.pick(it, k, lang) || '';
-    const title = P('title_plain'), when = P('when'), where = P('where');
+    const title = P('title_plain'), when = P('when'), where = P('where'), why = P('why_it_matters');
+    const dot = (x) => x.replace(/[.。]\s*$/, '');
     const text = lang === 'zh'
-      ? title + '。' + (when ? '时间：' + when + '。' : '') + (where ? '地点：' + where + '。' : '')
-      : title + '. ' + (when ? 'When: ' + when + '. ' : '') + (where ? 'Where: ' + where + '.' : '');
+      ? dot(title) + '。' + (when ? '时间：' + dot(when) + '。' : '') + (where ? '地点：' + dot(where) + '。' : '') + (why ? dot(why) + '。' : '')
+      : dot(title) + '. ' + (when ? 'When: ' + dot(when) + '. ' : '') + (where ? 'Where: ' + dot(where) + '. ' : '') + (why ? dot(why) + '.' : '');
     return { text: text.trim(), lang, key: 'inbox-' + g.CHD.fnv('inbox|' + lang + '|' + text.trim()) };
   }
   g.CHD_INBOX = { inboxLine, sender, domainOf };
