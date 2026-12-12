@@ -414,6 +414,26 @@ body #stage #card.glass.enter .quote mark.qk,body #stage #card.glass.step .quote
   body #stage #card.glass,body #stage #card.glass .right,body #stage #card.glass .wm,body #stage #card.glass .quote mark.qk{animation:none!important}
   body #stage #card.glass .wm.out{display:none}
 }
+
+/* ===== notices slide: same frosted-glass system as the step cards ===== */
+#s-feed::before{content:'';position:absolute;inset:-10%;z-index:0;pointer-events:none;filter:blur(calc(var(--u)*5));
+  background:radial-gradient(36% 44% at 14% 30%, rgba(46,123,234,.5), transparent 70%),radial-gradient(34% 42% at 88% 76%, rgba(20,163,127,.38), transparent 70%),radial-gradient(28% 30% at 60% 8%, rgba(91,155,255,.24), transparent 70%)}
+#s-feed > *{position:relative;z-index:1}
+body.present #s-feed h2{font-size:calc(var(--u)*3.4);font-weight:650;letter-spacing:-.025em}
+#s-feed h2 .cta{font-size:calc(var(--u)*1.35);font-weight:650;color:#0b0f17;background:#fff;border-radius:99px;padding:.55em 1.2em;align-self:center;box-shadow:0 .3em 1em rgba(0,0,0,.25)}
+body.present #feedgrid{gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*2.4)}
+body #stage .fc{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-top:1px solid rgba(255,255,255,.18);border-radius:calc(var(--u)*1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,8,24,.35), inset 0 1px 0 rgba(255,255,255,.14);padding:calc(var(--u)*1.9) calc(var(--u)*2.1)}
+body #stage .fc .type{font-size:.95em;font-weight:650;letter-spacing:.14em;color:rgba(255,255,255,.62)}
+body #stage .fc .type i{display:none}
+body.present #stage .fc h3,body #stage .fc h3{font-size:2.35em;font-weight:650;line-height:1.08;letter-spacing:-.02em;color:#fff;margin:.45em 0 .5em}
+body.present #stage .fc .ww,body #stage .fc .ww{font-size:1.3em;font-weight:500;line-height:1.35;color:rgba(255,255,255,.85);margin-bottom:.4em}
+body #stage .fc .ww span{display:block}
+body #stage .fc .ww .w2{color:rgba(255,255,255,.6);margin-top:.15em}
+body #stage .fc .voices{gap:.45em}
+body.present #stage .fc .listen,body #stage .fc .listen{font-size:1.1em;font-weight:650;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:.42em .95em;box-shadow:none}
+body #stage .fc .listen.on{background:#fff;color:#0A1C36;border-color:#fff}
+body #stage .fc .listen:hover{background:rgba(255,255,255,.2)}
 </style>
 </head>
 <body class="present">
@@ -889,9 +909,9 @@ function enterFeed(){
     const ty = ['event','alert','deadline','road'].includes(it.type) ? it.type : 'event';
     const when = P(it,'when'), where = P(it,'where');
     return `<div class="fc t-${ty}" style="animation-delay:${.1+i*.14}s">
-      <div class="type"><i>${TYPE_ICON[ty]}</i>${esc(L().types[ty])}${it.deadline ? ` · ${esc(it.deadline)}` : ''}</div>
+      <div class="type">${esc(L().types[ty])}${it.deadline ? ` · ${esc(it.deadline)}` : ''}</div>
       <h3>${esc(P(it,'title_plain'))}</h3>
-      ${when || where ? `<div class="ww">${[when ? '🕒 ' + esc(when) : '', where ? '📍 ' + esc(where) : ''].filter(Boolean).join(' · ')}</div>` : ''}
+      ${when || where ? `<div class="ww">${when ? `<span class="w1">${esc(when)}</span>` : ''}${where ? `<span class="w2">${esc(where)}</span>` : ''}</div>` : ''}
       <div class="acts"><span class="voices">${VLANGS.map(([lg, lb]) => `<button class="listen" type="button" data-i="${i}" data-lang="${lg}">🔊 ${lb}</button>`).join('')}</span><a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(P(it,'action_label') || 'Open source')} →</a><button class="morebtn" type="button">${esc(L().more)} ▾</button></div>
       <div class="more">
         <div class="why"><b>${esc(L().why)}</b> ${esc(P(it,'why_it_matters') || P(it,'what'))}</div>
