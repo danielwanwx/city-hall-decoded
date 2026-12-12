@@ -348,6 +348,18 @@ body.present .fc{--c:var(--accent)}
 .sv-voices .listen.on{box-shadow:none;background:#1b4f9c}
 /* register */
 #regform{border-radius:var(--card-r);box-shadow:var(--card-sh)}
+/* live-first ask screen */
+#badge{display:none!important}
+#s-input .label{font-size:calc(var(--u)*4.4);font-weight:850;letter-spacing:-.02em;text-transform:none;color:#fff;margin-bottom:calc(var(--u)*2.4)}
+#askbox input::placeholder{color:#9aa8bb;font-weight:500}
+#askbox input:disabled{color:var(--ink);background:transparent}
+#askbox .caret{display:none}
+#askbox #typed{flex:1;display:flex;min-width:0}
+#askbox #typed input{width:100%;min-width:0}
+.chip{font:inherit;font-size:calc(var(--u)*1.5);font-weight:600;cursor:pointer;color:#e6eefa;padding:calc(var(--u)*.7) calc(var(--u)*1.6)}
+.chip:hover{background:rgba(91,155,255,.18);border-color:var(--accent-lt)}
+#searching{height:auto;min-height:calc(var(--u)*8)}
+#searching .err{font-size:calc(var(--u)*1.5)}
 </style>
 </head>
 <body class="present">
@@ -444,8 +456,8 @@ const UI = {
       okSaved: e => `You’re in. Your first notice for ${e} is ready.`, subSaved: 'Email not sent: no mail transport is configured on this machine. Here is the exact email that would arrive:',
       needServer: 'Registration needs the deck server (node deck/serve.js).' },
     qr: { h: 'Try it now — scan to get Rose’s morning digest', p: 'Register with your email, watch your inbox.' },
-    inputLabel: 'One sentence. That’s it.',
-    chips: ['Permits','Community events','Public-safety notices','Deadlines','Local rules'],
+    inputLabel: 'Ask anything about your city',
+    chips: ['Block party permit','Home bakery','ADU','Disabled parking placard'],
     searching: 'Searching official sources', searchingLive: 'Searching official sources live',
     checking: 'Checking every quote word-for-word',
     step: 'Step', of: 'of', where: 'Where', bring: 'Bring', fee: 'Fee', wait: 'Wait',
@@ -463,7 +475,7 @@ const UI = {
     closeFine: 'Every step quoted from an official source. We never invent fees, deadlines, or alerts.',
     hint: '<b>← →</b> navigate · <b>Space</b> pause · <b>A</b> autoplay · <b>L</b> 中文 · <b>N</b> narration · <b>/</b> ask live · <b>B</b> backup example · inbox: <b>1–6</b> open · <b>Space</b> listen · <b>Esc</b> back',
     sample: 'SAMPLE', live: 'LIVE', cached: 'CACHED', gen: 'generated',
-    askFail: 'Live search failed — showing cached result',
+    askFail: 'Live search did not finish — please try again',
     askOk: 'Live result loaded',
   },
   zh: {
@@ -478,8 +490,8 @@ const UI = {
       okSaved: e => `登记成功。${e} 的第一条通知已生成。`, subSaved: '邮件未发送：本机未配置邮件发送服务。以下是将要收到的邮件原样：',
       needServer: '登记需要运行 deck 服务器（node deck/serve.js）。' },
     qr: { h: '现在就试试 — 扫码获取 Rose 的每日早报', p: '用邮箱登记，然后查看你的收件箱。' },
-    inputLabel: '只需一句话。',
-    chips: ['许可证','社区活动','公共安全通知','截止日期','本地规定'],
+    inputLabel: '关于你的城市，尽管问',
+    chips: ['街区派对许可','家庭烘焙','ADU 附属住宅','残疾人停车牌'],
     searching: '正在搜索官方来源', searchingLive: '正在实时搜索官方来源',
     checking: '逐字核对每一句引文',
     step: '第', of: '/', where: '地点', bring: '携带', fee: '费用', wait: '等待',
@@ -509,7 +521,7 @@ const S = {
   action: window.SAMPLE_ACTION, feed: window.SAMPLE_FEED,
   actionSrc: 'sample', feedSrc: 'sample',
   example: 'hero', lang: 'en', autoplay: false, paused: false, narrate: false,
-  beat: 0, beats: [], scene: null, timers: [], asking: false, qr: null
+  beat: 0, beats: [], scene: null, timers: [], asking: false, qr: null, answerReady: false
 };
 const L = () => UI[S.lang];
 const P = (o, k) => CHD.pick(o, k, S.lang);
@@ -544,12 +556,13 @@ async function loadFeed(){
 
 /* ---------------- beats ---------------- */
 function buildBeats(){
-  const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'open',sub:1,id:'open-1'},{scene:'input',sub:0,id:'input-0'},{scene:'input',sub:1,id:'input-1'}];
-  S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i}));
-  b.push({scene:'summary',sub:0,id:'summary'},{scene:'feed',sub:0,id:'feed'},{scene:'register',sub:0,id:'register'},...(S.qr ? [{scene:'qr',sub:0,id:'qr'}] : []),{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
+  // live-first: title → story → Ask → (answer: only after a live answer, or R / B backups) → register QR → inbox → close
+  const b = [{scene:'open',sub:0,id:'open-0'},{scene:'story',sub:0,id:'story'},{scene:'input',sub:0,id:'input-0'}];
+  if (S.answerReady) { S.action.steps.forEach((s,i) => b.push({scene:'steps',sub:i,id:'step-'+i})); b.push({scene:'summary',sub:0,id:'summary'}); }
+  b.push(...(S.qr && !AUD ? [{scene:'qr',sub:0,id:'qr'}] : [{scene:'register',sub:0,id:'register'}]),{scene:'inbox',sub:0,id:'inbox'},{scene:'close',sub:0,id:'close'});
   S.beats = b;
 }
-const DUR = {qr:15000, register:15000, inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
+const DUR = {input:36e5, qr:15000, register:15000, inbox:14000, story:9000, open:5500, input:4500, steps:8000, summary:8000, feed:11000, close:6000};
 
 /* ---------------- chrome ---------------- */
 function fmtTime(iso){ try { const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleString(S.lang==='zh'?'zh-CN':'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){ return ''; } }
@@ -616,25 +629,35 @@ function enterStory(){
 /* ---------------- scene: input ---------------- */
 let typeTimer = null;
 function queryText(){ return (S.lang === 'zh' && S.action.query_zh) || S.action.query || P(S.action, 'goal'); }
+const ASK_EXAMPLES = ['How do I get a block party permit in Irvine?', 'How do I start a home bakery in Irvine?', 'How do I build an ADU in Irvine?', 'Help my 78-year-old mother get a disabled parking placard in California'];
 function enterInput(sub, fresh){
   $('#input-label').textContent = L().inputLabel;
-  if (fresh || !$('#chips').children.length) $('#chips').innerHTML = L().chips.map((c,i) => `<span class="chip" style="animation-delay:${.15+i*.08}s">${esc(c)}</span>`).join('');
-  const q = queryText(); const el = $('#typed');
+  if (fresh || !$('#chips').children.length) $('#chips').innerHTML = L().chips.map((c,i) => `<button type="button" class="chip" data-q="${esc(ASK_EXAMPLES[i] || c)}" style="animation-delay:${.15+i*.08}s">${esc(c)}</button>`).join('');
   if (S.asking) return;
-  if (sub === 0 && fresh) {
-    el.textContent = ''; let i = 0;
-    const tick = () => { if (i <= q.length) { el.textContent = q.slice(0, i++); later(tick, 38 + Math.random()*40); } };
-    later(tick, 350);
-  } else el.textContent = q;
-  const sr = $('#searching');
-  if (sub === 1) {
-    $('#search-st').textContent = L().searching; $('#search-err').textContent = '';
-    const ds = CHD.domains(S.action);
-    $('#domains').innerHTML = ds.map((d,i) => `<span class="dom" style="animation-delay:${.2+i*.22}s">${esc(d)} <b>✓</b></span>`).join('') +
-      `<span class="dom" style="animation-delay:${.2+ds.length*.22}s">${esc(L().checking)} <b>✓</b></span>`;
-    sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
-  } else sr.classList.remove('show');
+  armAsk();
 }
+function armAsk(value){
+  if (!$('#askinput')) {
+    $('#typed').innerHTML = '<input id="askinput" autocomplete="off" spellcheck="false">';
+    const inp = $('#askinput');
+    inp.addEventListener('keydown', e => {
+      const empty = !inp.value.trim();
+      if (empty && /^(ArrowRight|PageDown|ArrowLeft|PageUp)$/.test(e.key)) { inp.blur(); return; }   // clicker / arrows still navigate
+      e.stopPropagation();
+      if (e.key === 'Escape') inp.blur();
+      if (e.key === 'Enter' && !empty) submitAsk(inp.value.trim());
+    });
+  }
+  const inp = $('#askinput');
+  inp.placeholder = S.lang === 'zh' ? '例如：怎么申请街区派对许可？' : 'e.g. How do I get a block party permit?';
+  if (value != null) inp.value = value;
+  if (!$('#search-err').textContent) $('#searching').classList.remove('show');   // keep a visible error, otherwise a clean box
+  later(() => { if (S.scene === 'input' && !S.asking) inp.focus(); }, 80);
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('#chips .chip'); if (!c || S.asking || !isHttp) return;
+  armAsk(c.dataset.q); submitAsk(c.dataset.q);
+});
 
 /* ---------------- scene: steps ---------------- */
 function feeHTML(s){
@@ -925,19 +948,12 @@ function setPaused(p){
 function startAsk(){
   if (!isHttp) { toast('Live ask needs serve.js (http://localhost:5173/deck/)', 3000); return; }
   if (S.asking) return;
-  const inputBeat = S.beats.findIndex(b => b.scene === 'input' && b.sub === 0);
-  show(inputBeat);
-  S.asking = true; clearTimers();
-  const box = $('#typed'); box.innerHTML = '<input id="askinput" autocomplete="off" spellcheck="false" placeholder="I want to …">';
-  const inp = $('#askinput'); inp.focus();
-  inp.addEventListener('keydown', e => {
-    e.stopPropagation();
-    if (e.key === 'Escape') { S.asking = false; show(inputBeat, {rerender:true}); }
-    if (e.key === 'Enter' && inp.value.trim()) submitAsk(inp.value.trim(), inputBeat);
-  });
+  show(S.beats.findIndex(b => b.scene === 'input'));
 }
-async function submitAsk(sentence, inputBeat){
-  $('#typed').textContent = sentence;
+async function submitAsk(sentence){
+  if (S.asking) return;
+  S.asking = true; clearTimers(); S.example = 'hero';
+  const inp = $('#askinput'); if (inp) { inp.value = sentence; inp.blur(); inp.disabled = true; }
   const sr = $('#searching'); $('#search-st').textContent = L().searchingLive; $('#search-err').textContent = '';
   $('#domains').innerHTML = `<span class="dom" id="elapsed" style="animation-delay:0s">0s</span>`;
   sr.classList.remove('show'); void sr.offsetWidth; sr.classList.add('show');
@@ -956,14 +972,14 @@ async function submitAsk(sentence, inputBeat){
   if (loaded && S.action !== before) {
     S.action.query = S.action.query || sentence;
     S.action.live = !!voiceId; S.voiceJob = voiceId; S.liveVoice = null;
-    buildBeats(); S.asking = false; toast(L().askOk);
+    S.answerReady = true; buildBeats(); S.asking = false; if (inp) inp.disabled = false;
     show(S.beats.findIndex(b => b.scene === 'steps'), {rerender:true});
     console.log(`[ask] card shown ${Date.now() - t0}ms after submit`);
     if (voiceId) pollVoice(voiceId, Date.now());
   } else {
+    $('#search-st').textContent = ''; $('#domains').innerHTML = '';
     $('#search-err').textContent = L().askFail + (msg ? ' (' + msg + ')' : '');
-    await loadAction(); buildBeats(); S.asking = false;
-    later(() => show(S.beats.findIndex(b => b.scene === 'steps'), {rerender:true}), 2600);
+    S.asking = false; if (inp) { inp.disabled = false; inp.focus(); }   // stay on the Ask screen, question kept
   }
 }
 
@@ -987,7 +1003,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'r' || k === 'R') { restoreHero(); }
   else if (k === 'p' || k === 'P') { document.body.classList.toggle('present'); toast(document.body.classList.contains('present') ? 'Presentation mode' : 'Full detail'); const b = S.beats[S.beat]; if (b.scene === 'steps') fitBox($('#card .right'), 1.5); if (b.scene === 'feed') document.querySelectorAll('.fc').forEach(el => fitBox(el, 1.15)); }
   else if (k === 'b' || k === 'B') { S.example = S.example === 'hero' ? 'backup' : 'hero'; if (S.example === 'hero') S.action = window.SAMPLE_ACTION, S.actionSrc = 'sample';
-    toast(S.example === 'backup' ? 'Backup example: food truck' : 'Main example'); reloadExample(); }
+    reloadExample(); }
 });
 document.addEventListener('click', e => { if (e.target.closest('a')) return; });
 
@@ -995,14 +1011,12 @@ document.addEventListener('click', e => { if (e.target.closest('a')) return; });
 async function restoreHero(){
   S.example = 'hero'; S.action = window.SAMPLE_ACTION; S.actionSrc = 'sample';
   if (isHttp) { try { const a = await getJSON('../pipeline/cache/ca-disabled-parking-placard.json'); if (okAction(a)) { S.action = a; S.actionSrc = 'cached'; } } catch(e) {} }
-  await loadFeed(); buildBeats();
-  const sc = S.beats[S.beat] ? S.beats[S.beat].scene : 'open';
-  let idx = S.beats.findIndex(b => b.scene === sc); if (sc === 'steps') idx = S.beats.findIndex(b => b.id === 'step-0');
-  show(Math.max(0, idx), {rerender:true}); toast('Main example restored');
+  await loadFeed(); S.answerReady = true; buildBeats();
+  show(Math.max(0, S.beats.findIndex(b => b.id === 'step-0')), {rerender:true});
 }
 async function reloadExample(){
-  await loadAction(); buildBeats();
-  const i = S.beats.findIndex(b => b.scene === 'input'); show(Math.max(0, S.beat >= i ? i : S.beat), {rerender:true});
+  await loadAction(); S.answerReady = true; buildBeats();
+  show(Math.max(0, S.beats.findIndex(b => b.id === 'step-0')), {rerender:true});
 }
 async function reload(announce){
   const a = S.action, f = S.feed;
