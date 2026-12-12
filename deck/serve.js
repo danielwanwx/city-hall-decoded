@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import { buildNoticeEmail, sendMail, smtpConfigured } from './mailer.js';
+import { buildDigestEmail, sendMail, smtpConfigured } from './mailer.js';
 try { await import('dotenv/config'); } catch { /* optional: SMTP_* may also come from the environment */ }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,7 +42,7 @@ function register(req, res) {
     const reg = { id, email, zip, lang, topics: topics.length ? topics : ['event', 'alert', 'deadline', 'road'], created_at: new Date().toISOString() };
     fs.appendFileSync(path.join(DATA, 'registrations.jsonl'), JSON.stringify(reg) + '\n');
     let mail;
-    try { mail = buildNoticeEmail({ feed, reg, deckDir: path.join(ROOT, 'deck'), from: process.env.SMTP_FROM || (process.env.SMTP_USER ? `City Hall Decoded <${process.env.SMTP_USER}>` : undefined) }); }
+    try { mail = buildDigestEmail({ feed, reg, deckDir: path.join(ROOT, 'deck'), from: process.env.SMTP_FROM || (process.env.SMTP_USER ? `City Hall Decoded <${process.env.SMTP_USER}>` : undefined) }); }
     catch (e) { return send(res, 500, { ok: false, error: 'email generation failed: ' + e.message }); }
     fs.writeFileSync(path.join(DATA, 'outbox', id + '.eml'), mail.raw);
     fs.writeFileSync(path.join(DATA, 'outbox', id + '.html'), mail.html);
@@ -52,7 +52,7 @@ function register(req, res) {
       catch (e) { reason = e.message; transport = 'SMTP ' + process.env.SMTP_HOST; }
     } else reason = 'No mail transport configured on this machine (set SMTP_HOST, SMTP_PORT=465, SMTP_USER, SMTP_PASS in .env).';
     console.log(`[register] ${id} zip=${zip} lang=${lang} → ${sent ? 'SENT via ' + transport : 'saved only (' + reason.slice(0, 80) + ')'}`);
-    send(res, 200, { ok: true, id, sent, transport, reason, subject: mail.subject, notice: mail.notice, voice_attached: mail.voice, preview: `/api/outbox/${id}.html` });
+    send(res, 200, { ok: true, id, sent, transport, reason, subject: mail.subject, notice: mail.notice, voice_attached: mail.voice, notices: mail.notices, preview: `/api/outbox/${id}.html` });
   });
 }
 
