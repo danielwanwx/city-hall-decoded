@@ -1,7 +1,8 @@
-# Status: pipeline-worker   (updated 11:07)
-- Current task: DONE: new hero (disabled parking placard) cached, deck-worker notified; black-box test complete
-- Files changed: pipeline/run.js (expired-FY fee fix, $0 summary wording, topic-based cache fallback), pipeline/cache/ca-disabled-parking-placard.json (NEW HERO), README.md, docs/demo-runbook.md
-- Command to run or open: node pipeline/run.js --cached ca-disabled-parking-placard (hero) | --cached irvine-food-truck (backup) | node deck/serve.js → http://localhost:5173/deck/
-- Test result: placard 3 live runs (20–22s): 4/5, 6/6, 6/6 verified; the cached 6/6 run re-checked against live DMV pages: 6/6 quotes found. Food truck 4/4 live runs now $858.37 (expired FY 25-26 $765 schedule rejected). Block party 26s 6/7. Chickens 23s 3/3 (thin). /api/ask 23s ok. Deck renders, ElevenLabs narration plays.
-- Blocker: none. Hero swap verified in browser (deck-worker did it 11:02): placard 14/14 beats EN+ZH play ElevenLabs mp3, no browser TTS; food-truck backup (B) 15/15.
-- Next step: idle
+# Status: pipeline-worker   (updated 11:16)
+- Current task: FROZEN. Integration + submission done. Only demo-breaking fixes from here.
+- Files changed: .gitignore (+.DS_Store, *.log; legacy output*.json now tracked), README.md, docs/demo-runbook.md (recording checklist); git repo initialised and pushed
+- Command to run or open: http://localhost:5173/deck/ · restore: node pipeline/run.js --cached ca-disabled-parking-placard && node verifier/feed.js --cached, then R
+- Test result: E2E in headless Chrome: placard hero CACHED 6 steps; narration EN 13/13 + ZH 13/13 clips played, 0 browser TTS; B to food truck (7 steps, $858.37) and back; / live ask 38s LIVE 6 steps; feed 6 live cards. Secret scan of 156 tracked files: 0 key values, 0 key patterns, .env not tracked.
+- Repo: https://github.com/danielwanwx/city-hall-decoded (public, main @ commit after a487561)
+- Blocker: none
+- Next step: idle (freeze)
