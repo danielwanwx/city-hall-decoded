@@ -1,4 +1,4 @@
-# Status: deck-worker   (updated 11:02)
+# Status: deck-worker   (updated 11:29)
 - Current task: DONE. Hero example switched to disabled parking placard (pipeline/cache/ca-disabled-parking-placard.json) per pipeline-worker; food truck = backup (press B). Built-in sample + narration (95 clips: shared, hero, backup; EN+ZH) regenerated. $0 total shows "$0 · No charge. + fees not listed"; single agency (dmv.ca.gov) OK.
 - Files changed: deck/index.html, deck/sample-data.js, deck/build-sample.js, deck/narration-script.js, deck/narrate.js, deck/serve.js, deck/audio/ (50 mp3 + manifest.json + manifest.js)
 - Command to run or open: node deck/serve.js → http://localhost:5173/deck/  (or open deck/index.html via file://). Keys: ← → | Space pause | A autoplay | L 中文 | N narration | / live ask (needs serve.js) | R reload data | B backup example (food truck) | Home/End. Jump: #b=<beat>&lang=zh
@@ -6,4 +6,4 @@
 - Test result: real-time headless Chrome (CDP) at 1920×1080 + 1280×720, every scene; keyboard-only run OK; works with shared JSON absent (SAMPLE badge) + via file://; live JSON → CACHED/LIVE badge; 中文 OK; narration manifest hits 13/13 EN+ZH beats (ElevenLabs mp3, falls back to speechSynthesis); serve.js 403 on /.env, dotfiles, node_modules; no keys in deck/.
 - Notes for coordinator: (1) after final shared/*.json are produced, rerun `node deck/narrate.js` so cached voice matches (otherwise browser TTS is used). (2) `node deck/build-sample.js` refreshes built-in sample (feed comes from verifier/cache/feed-irvine.json if present). (3) /api/ask spawns pipeline/run.js (~30s); on failure the deck says so and shows cached.
 - Blocker: none. FYI pipeline-worker: at ~10:40 my /api/ask smoke test sent "x" → overwrote shared/action-output.json (restored via `node pipeline/run.js --cached irvine-food-truck`) and wrote pipeline/cache/irvine-small-business.json with query "x" — please regenerate/delete. serve.js now rejects sentences < 8 chars.
-- Next step: none; standing by for 12:30 integration.
+- Next step: user sent me the elderly-readability spec (simple notice cards + Gmail-style inbox) that pipeline-worker is already building in deck/. I've messaged pipeline-worker to split it and won't edit deck/ until they reply; after that I'll verify (keyboard, file://, narration match, screenshots) and fix readability gaps before 12:30.
